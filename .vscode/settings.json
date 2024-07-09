@@ -1,0 +1,7 @@
+{
+  "editor.formatOnSave": true,
+  "editor.formatOnPaste": true,
+  "[jsonc][javascript][javascriptreact][typescript][typescriptreact][css]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "version": "0.2",
+  "language": "en",
+  "useGitignore": true,
+  "enableGlobDot": false,
+  "ignorePaths": ["**.svg", "public/**", "pnpm-lock.yaml"],
+  "dictionaries": [
+    "bash",
+    "typescript",
+    "node",
+    "en_US",
+    "misc",
+    "packages",
+    "project",
+    "softwareTerms",
+    "tools",
+    "typescript"
+  ],
+  "dictionaryDefinitions": [
+    {
+      "name": "typescript.txt",
+      "path": ".cspell/typescript.txt.txt"
+    },
+    {
+      "name": "misc",
+      "path": ".cspell/misc.txt"
+    },
+    {
+      "name": "packages",
+      "path": ".cspell/packages.txt"
+    },
+    {
+      "name": "project",
+      "path": ".cspell/project.txt"
+    },
+    {
+      "name": "tools",
+      "path": ".cspell/tools.txt"
+    }
+  ]
+}

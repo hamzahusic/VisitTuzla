@@ -1,0 +1,11 @@
+bitnami
+cirruslabs
+cobertura
+commitlint
+coverde
+genhtml
+intellij
+kaniko
+lcov
+nproc
+signoff

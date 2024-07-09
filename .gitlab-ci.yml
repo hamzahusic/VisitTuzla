@@ -1,12 +1,13 @@
 variables:
   API_TOKEN: $DEPLOYMENT_TOKEN_STAGING
   APP_PATH: $CI_PROJECT_DIR
-  VERBOSE: "true"
+  VERBOSE: 'true'
   NEXT_TELEMETRY_DISABLED: 1
   NEXT_FORCE_EDGE_IMAGES: 1
   SKIP_ENV_VALIDATION: 1
 
 stages:
+  - test
   - build
   - deploy
 
@@ -20,6 +21,13 @@ cache:
   paths:
     - .pnpm-store
   policy: pull-push
+
+codespell:
+  stage: test
+  image:
+    name: $CI_REGISTRY/tools/cspell:latest
+  script:
+    - cspell .
 
 build:
   rules:
