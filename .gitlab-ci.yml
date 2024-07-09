@@ -25,9 +25,10 @@ cache:
 codespell:
   stage: test
   image:
-    name: $CI_REGISTRY/tools/cspell:latest
+    name: ghcr.io/streetsidesoftware/cspell:latest
+    entrypoint: [""]
   script:
-    - cspell .
+    - cspell-cli .
 
 build:
   rules:
