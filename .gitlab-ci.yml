@@ -1,0 +1,48 @@
+variables:
+  API_TOKEN: $DEPLOYMENT_TOKEN_STAGING
+  APP_PATH: $CI_PROJECT_DIR
+  VERBOSE: "true"
+  NEXT_TELEMETRY_DISABLED: 1
+  NEXT_FORCE_EDGE_IMAGES: 1
+  SKIP_ENV_VALIDATION: 1
+
+stages:
+  - build
+  - deploy
+
+before_script:
+  - corepack enable
+  - corepack prepare pnpm@latest-9 --activate
+  - pnpm config set store-dir .pnpm-store
+
+cache:
+  key: $CI_COMMIT_REF_SLUG
+  paths:
+    - .pnpm-store
+  policy: pull-push
+
+build:
+  rules:
+    - if: $CI_PIPELINE_SOURCE != "trigger"
+  image: node:20
+  stage: build
+  tags:
+    - test
+  script:
+    - pnpm install --frozen-lockfile
+    - pnpm run build
+    - echo "App built successfully."
+
+deploy:
+  image: node:20
+  stage: deploy
+  environment:
+    name: production
+    # url: https://your-url-here.com
+  only:
+    - main
+  script:
+    # - npm install netlify-cli -g
+    # - pnpm install --frozen-lockfile
+    # - netlify deploy --site $NETLIFY_SITE_ID --auth $NETLIFY_AUTH_TOKEN --prod --build
+    - echo "App deployed is deactivated."
