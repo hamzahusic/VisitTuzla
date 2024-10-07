@@ -1,6 +1,4 @@
-# debacode Website Template
-
-This is based on [T3 Stack](https://create.t3.gg/) project bootstrapped with `create-t3-app`.
+# Visit Tuzla
 
 ## Getting Started
 
@@ -22,6 +20,8 @@ You can start editing the page by modifying `pages/index.tsx`. The page auto-upd
 
 ## Structure
 
+- `src/app`
+  - Page Routes
 - `src/app/api`
   - API Routes
 - `src/components`
