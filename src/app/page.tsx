@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from 'next/link'
 
 export default function HomePage() {
   return (
@@ -19,6 +19,26 @@ export default function HomePage() {
               database and authentication.
             </div>
           </Link>
+          <div className="grid gap-2">
+            <Link href="/login" className="rounded-md bg-white p-3 text-black">
+              Go to Login
+            </Link>
+            <Link
+              href="/register"
+              className="rounded-md bg-white p-3 text-black"
+            >
+              Go to Register
+            </Link>
+            <Link
+              href="/get-around"
+              className="rounded-md bg-white p-3 text-black"
+            >
+              Go to Get Around Page
+            </Link>
+            <Link href="/map" className="rounded-md bg-white p-3 text-black">
+              Go to Map Page
+            </Link>
+          </div>
           <Link
             className="flex max-w-xs flex-col gap-4 rounded-xl bg-white/10 p-4 text-white hover:bg-white/20"
             href="https://create.t3.gg/en/introduction"
@@ -33,5 +53,5 @@ export default function HomePage() {
         </div>
       </div>
     </main>
-  );
+  )
 }
