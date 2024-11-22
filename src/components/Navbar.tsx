@@ -15,7 +15,7 @@ const Navbar = () => {
             type="search"
             name="search-bar"
             placeholder="Search best coffee..."
-            className="bg-transparent text-lg placeholder-black/50 outline-none md:flex-1"
+            className="w-full bg-transparent text-lg placeholder-black/50 outline-none md:flex-1"
           />
         </div>
       </div>
