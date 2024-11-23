@@ -1,15 +1,76 @@
+'use client'
+
 import Place from '@/components/Place'
 import cafeIcon from '../assets/icons/cafe.png'
+import bakeryIcon from '../assets/icons/bakery.png'
+import restaurantIcon from '../assets/icons/restaurant.png'
+import souvenirsIcon from '../assets/icons/souvenirs.png'
+import useEmblaCarousel from 'embla-carousel-react'
+import { useCallback } from 'react'
+import Arrow from '../assets/icons/arrow.png'
+import Image from 'next/image'
 
 const MapFilterDesktop = () => {
+  const [emblaRef, emblaApi] = useEmblaCarousel({ skipSnaps: true })
+
+  const scrollPrev = useCallback(() => {
+    if (emblaApi) emblaApi.scrollPrev()
+  }, [emblaApi])
+
+  const scrollNext = useCallback(() => {
+    if (emblaApi) emblaApi.scrollNext()
+  }, [emblaApi])
+
   return (
-    <div className="hidden max-w-[362px] pl-[20px] pr-[25px] md:block">
+    <section className="hidden max-w-[362px] pl-[20px] pr-[25px] md:block">
       <h2 className="mb-[18px] mt-[10px] text-lg">Places</h2>
-      <div className="grid grid-cols-[146px_146px] gap-[25px]">
-        <Place icon={cafeIcon} description={'Cafe'} active={false} />
-        <Place icon={cafeIcon} description={'Cafe'} active={true} />
-        <Place icon={cafeIcon} description={'Cafe'} active={false} />
-        <Place icon={cafeIcon} description={'Cafe'} active={false} />
+      <div className="relative">
+        <div className="embla" ref={emblaRef}>
+          <div className="embla__container">
+            <div className="embla__slide">
+              <div className="grid grid-cols-[146px_146px] gap-[25px_20px]">
+                <Place icon={cafeIcon} description={'Cafe'} active={false} />
+                <Place icon={bakeryIcon} description={'Bakery'} active={true} />
+                <Place
+                  icon={restaurantIcon}
+                  description={'Restaurant'}
+                  active={false}
+                />
+                <Place
+                  icon={souvenirsIcon}
+                  description={'Souvenirs'}
+                  active={false}
+                />
+              </div>
+            </div>
+            <div className="embla__slide">
+              <div className="grid grid-cols-[146px_146px] gap-[25px_20px]">
+                <Place icon={cafeIcon} description={'Cafe'} active={false} />
+                <Place icon={cafeIcon} description={'Cafe'} active={true} />
+                <Place icon={cafeIcon} description={'Cafe'} active={false} />
+                <Place icon={cafeIcon} description={'Cafe'} active={false} />
+              </div>
+            </div>
+          </div>
+        </div>
+        <button
+          className="embla__prev absolute left-[-10px] top-[40%] rounded-full border border-black/20 bg-black/5 p-[12px_14px_12px_12px]"
+          onClick={scrollPrev}
+        >
+          <Image src={Arrow} width={30} height={30} alt="Arrow icon left" />
+        </button>
+        <button
+          className="embla__next absolute right-[-10px] top-[40%] rounded-full border border-black/20 bg-black/5 p-[12px_12px_12px_14px]"
+          onClick={scrollNext}
+        >
+          <Image
+            src={Arrow}
+            width={30}
+            height={30}
+            alt="Arrow icon right"
+            className="rotate-180"
+          />
+        </button>
       </div>
       <div className="mb-[35px] mt-[13px]">
         <p className="text-lg">Average price (BAM)</p>
@@ -35,7 +96,7 @@ const MapFilterDesktop = () => {
       <button className="w-full rounded-[20px] bg-black py-[14px] text-[15px] text-white">
         Apply filters
       </button>
-    </div>
+    </section>
   )
 }
 
