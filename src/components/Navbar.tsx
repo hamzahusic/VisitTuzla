@@ -19,7 +19,7 @@ const Navbar = () => {
           />
         </div>
       </div>
-      <button className="hidden rounded-full border border-black/20 bg-black/5 p-[10px] md:block">
+      <button className="hidden rounded-full border border-black/20 bg-black/5 p-[10px] sm:block">
         <Image src={light} width={25} height={25} alt="Light mode icon" />
       </button>
       <div className="flex items-center gap-[10px] text-[17px] lg:gap-4">

@@ -1,0 +1,72 @@
+import Image from 'next/image'
+import starIcon from '../assets/icons/star.png'
+import arrowIcon from '../assets/icons/arrow.png'
+
+type LocationCardProps = {
+  img: string
+  name: string
+  address: string
+  isOpen: boolean
+  time: string
+  rating: number
+  price: number
+}
+
+const LocationCard = ({
+  img,
+  name,
+  address,
+  isOpen,
+  time,
+  rating,
+  price,
+}: LocationCardProps) => {
+  return (
+    <div className="mb-5 cursor-pointer border-b border-[#C9C9C9]/50 pb-5">
+      <img
+        src={img}
+        width={344}
+        height={180}
+        className="max-h-[180px] max-w-[344px] rounded-[20px] object-cover"
+        alt="Location image"
+      />
+      <div className="mt-[15px] flex items-center justify-between">
+        <div>
+          <h3 className="font-semibold">{name}</h3>
+          <p className="text-sm text-black/80">{address}</p>
+          <p className="text-sm">
+            {isOpen && <span className="text-[#118FF0]">Open </span>}
+            {!isOpen && <span className="text-[#F01115]">Closed </span>}
+            {time}
+          </p>
+          <div className="flex items-center gap-2">
+            <button className="flex items-center gap-1 font-semibold">
+              Open comments
+              <Image
+                src={arrowIcon}
+                width={15}
+                height={15}
+                alt="Open comments icon"
+                className="-rotate-90"
+              />
+            </button>
+            <p className="flex items-center">
+              <Image
+                src={starIcon}
+                width={20}
+                height={20}
+                alt="Review star icon"
+              />
+              {rating}
+            </p>
+          </div>
+        </div>
+        <p className="rounded-[20px] bg-[#D9D9D9]/30 p-5">
+          <span className="font-bold">Avg.</span> {price}KM
+        </p>
+      </div>
+    </div>
+  )
+}
+
+export default LocationCard

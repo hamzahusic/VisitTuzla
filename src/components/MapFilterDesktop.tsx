@@ -23,7 +23,7 @@ const MapFilterDesktop = () => {
 
   return (
     <section className="hidden max-w-[362px] pl-[20px] pr-[25px] md:block">
-      <h2 className="mb-[18px] mt-[10px] text-lg">Places</h2>
+      <h2 className="mb-[18px] mt-[10px] text-lg">Establishments</h2>
       <div className="relative">
         <div className="embla" ref={emblaRef}>
           <div className="embla__container">
