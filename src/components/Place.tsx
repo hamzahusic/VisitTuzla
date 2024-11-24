@@ -3,7 +3,7 @@ import Image, { StaticImageData } from 'next/image'
 type PlaceProps = {
   icon: StaticImageData
   description: string
-  active: Boolean
+  active: boolean
 }
 
 const Place = ({ icon, description, active }: PlaceProps) => {
