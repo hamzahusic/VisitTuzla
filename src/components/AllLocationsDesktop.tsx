@@ -2,7 +2,7 @@ import LocationCard from './LocationCard'
 
 const AllLocationsDesktop = () => {
   return (
-    <div className="hidden max-w-[390px] pl-[20px] pr-[25px] lg:block">
+    <div className="hidden max-w-[390px] pl-[20px] pr-[25px] xl:block">
       <div className="mb-[18px] mt-[10px] flex items-start justify-between">
         <h2 className="text-lg">All locations</h2>
         <div>
