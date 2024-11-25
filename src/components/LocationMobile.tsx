@@ -1,5 +1,6 @@
 'use client'
 
+/* cspell:ignore embla */
 import Image from 'next/image'
 import starIcon from '../assets/icons/star.png'
 import arrowIcon from '../assets/icons/arrow.png'

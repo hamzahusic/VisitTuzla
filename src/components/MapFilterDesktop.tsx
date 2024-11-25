@@ -1,5 +1,6 @@
 'use client'
 
+/* cspell:ignore embla */
 import Place from '@/components/Place'
 import cafeIcon from '../assets/icons/cafe.png'
 import bakeryIcon from '../assets/icons/bakery.png'
