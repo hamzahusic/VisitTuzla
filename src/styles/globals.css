@@ -2,8 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* cspell:ignore embla */
-
 .scrollbar-hide {
   -ms-overflow-style: none;
   /* IE and Edge */
