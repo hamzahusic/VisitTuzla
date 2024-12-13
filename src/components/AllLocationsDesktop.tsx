@@ -35,7 +35,7 @@ const AllLocationsDesktop = () => {
         />
         <LocationCard
           img={
-            'https://scontent.ftzl2-1.fna.fbcdn.net/v/t39.30808-6/398405103_827761465811631_4744891284945814316_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=833d8c&_nc_ohc=bxGdw7cQ8isQ7kNvgHxWP7N&_nc_zt=23&_nc_ht=scontent.ftzl2-1.fna&_nc_gid=Ay2cW1zBOuoNHRWH63wEpBw&oh=00_AYBddX7xTeY_hFUH83K5M87Ov77aCAy6wY6TeIlDCHj8kA&oe=6747D811'
+            'https://korpa.ba/restaurant_uploads/xPmRQhTtJ22lDRkP9J2FRimwfnmZxHiD.jpg'
           }
           name={'Pekara Hukic'}
           address={'Gradska 57, Tuzla 75000'}
@@ -46,7 +46,7 @@ const AllLocationsDesktop = () => {
         />
         <LocationCard
           img={
-            'https://tztz.ba/ba/wp-content/uploads/2023/05/PANSION-HUKIC%CC%81-5.jpg'
+            'https://tuzlanski.ba/wp-content/uploads/2021/09/hukic-pizze-3-1.jpg'
           }
           name={'Pekara Hukic'}
           address={'Gradska 57, Tuzla 75000'}
@@ -57,7 +57,7 @@ const AllLocationsDesktop = () => {
         />
         <LocationCard
           img={
-            'https://tztz.ba/ba/wp-content/uploads/2023/05/PANSION-HUKIC%CC%81-5.jpg'
+            'https://tuzlanski.ba/wp-content/uploads/2021/09/hukic-pizze-5.jpg'
           }
           name={'Pekara Hukic'}
           address={'Gradska 57, Tuzla 75000'}
