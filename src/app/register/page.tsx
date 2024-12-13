@@ -24,21 +24,21 @@ const Register = () => {
         <div className="md:w-1/2 top-0 left-0 absolute md:mt-0 hidden md:block"> 
             <TextComponent /> 
         </div>
-        {/*za mobitel*/}
+        {/*small*/}
         <div className="md:w-1/2 relative block md:hidden"> 
           <TextComponent /> 
         </div>
         <div className="md:w-1/3 lg:w-1/4 absolute md:mt-60 hidden md:block md:ml-5"> 
           <Divider /> 
         </div>
-        {/*za mobitel*/}
+        {/*small*/}
         <div className="md:w-1/3 md:mt-50 relative block md:hidden px-5"> 
           <Divider /> 
         </div>
         <div className="md:w-1/3 absolute md:mt-80 md:ml-24 lg:ml-52 lg:w-1/4 hidden md:block"> 
           <RegisterForm/> 
         </div>
-         {/*za mobitel*/}
+         {/*small*/}
         <div className="w-full px-5 md:mt-50 relative block md:hidden"> 
           <RegisterForm /> 
         </div>
@@ -52,7 +52,7 @@ const Register = () => {
         <div className="md:w-1/3 absolute md:mt-72 md:ml-24 lg:ml-52 lg:w-1/4 hidden md:block"> 
           <RegisterLink/> 
         </div>
-           {/*za mobitel*/}
+           {/*small*/}
         <div className="w-full px-5 md:mt-50 mt-2 relative block md:hidden"> 
           <RegisterLink /> 
         </div>

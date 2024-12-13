@@ -1,6 +1,6 @@
 
 import LogoImage from '@/assets/icons/logo.png';
-import Image from 'next/image'; // Pretpostavljamo da koristiš Next.js
+import Image from 'next/image';
 
 const Logo = () => {
   return (
