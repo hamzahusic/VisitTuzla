@@ -3,7 +3,17 @@
   "language": "en",
   "useGitignore": true,
   "enableGlobDot": false,
-  "ignorePaths": ["**.svg", "public/**", "pnpm-lock.yaml"],
+  "ignorePaths": [
+    "**.svg",
+    "public/**",
+    "pnpm-lock.yaml"
+  ],
+  "ignoreWords": [
+    "Tuzla",
+    "E-mail",
+    "email",
+    "Re-enter"
+  ],
   "dictionaries": [
     "bash",
     "typescript",
