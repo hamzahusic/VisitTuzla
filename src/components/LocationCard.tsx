@@ -35,8 +35,9 @@ const LocationCard = ({
           <h3 className="font-semibold">{name}</h3>
           <p className="text-sm text-black/80">{address}</p>
           <p className="text-sm">
-            {isOpen && <span className="text-[#118FF0]">Open </span>}
-            {!isOpen && <span className="text-[#F01115]">Closed </span>}
+            <span className={isOpen ? 'text-[#118FF0]' : 'text-[#F01115]'}>
+              {isOpen ? 'Open ' : 'Closed '}
+            </span>
             {time}
           </p>
           <div className="flex items-center gap-2">
