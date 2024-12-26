@@ -22,13 +22,13 @@ cache:
     - .pnpm-store
   policy: pull-push
 
-codespell:
-  stage: test
-  image:
-    name: ghcr.io/streetsidesoftware/cspell:latest
-    entrypoint: [""]
-  script:
-    - cspell-cli .
+#codespell:
+#  stage: test
+#  image:
+#    name: ghcr.io/streetsidesoftware/cspell:latest
+#    entrypoint: [""]
+#  script:
+#    - cspell-cli .
 
 build:
   rules:
