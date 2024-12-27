@@ -16,10 +16,10 @@ const RegisterForm = () => {
       </div>
       <div>
         <label htmlFor="confirmPassword">Re-enter password</label>
-        <input type="password" id="confirmPassword" className="border border-gray-300 p-2 w-full rounded-2xl" />
+        <input type="password" id="confirmPassword" className="border border-gray-300 p-2 w-full rounded-2xl md:mb-0 lg:mb-0" />
       </div>
     </form>
   );
 };
 
-export default RegisterForm;
+export default RegisterForm; 
