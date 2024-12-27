@@ -46,7 +46,7 @@ const Register = () => {
           <RegisterForm /> 
         </div>
      
-          {/*za mobitel*/}
+          {/*small*/}
         <div className="w-full mr-5 px-5 mt-4 relative block md:hidden"> 
           <RegisterButton /> 
         </div>
