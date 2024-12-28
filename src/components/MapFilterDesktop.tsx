@@ -6,19 +6,40 @@ import bakeryIcon from '../assets/icons/bakery.png'
 import restaurantIcon from '../assets/icons/restaurant.png'
 import souvenirsIcon from '../assets/icons/souvenirs.png'
 import useEmblaCarousel from 'embla-carousel-react'
-import { useCallback } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import Arrow from '../assets/icons/arrow.png'
 import Image from 'next/image'
 
 const MapFilterDesktop = () => {
   const [emblaRef, emblaApi] = useEmblaCarousel({ skipSnaps: true })
+  const [canScrollPrev, setCanScrollPrev] = useState(false)
+  const [canScrollNext, setCanScrollNext] = useState(false)
+
+  const updateScrollButtons = () => {
+    if (emblaApi) {
+      setCanScrollPrev(emblaApi.canScrollPrev())
+      setCanScrollNext(emblaApi.canScrollNext())
+    }
+  }
 
   const scrollPrev = useCallback(() => {
-    if (emblaApi) emblaApi.scrollPrev()
+    if (emblaApi) {
+      emblaApi.scrollPrev()
+      updateScrollButtons()
+    }
   }, [emblaApi])
 
   const scrollNext = useCallback(() => {
-    if (emblaApi) emblaApi.scrollNext()
+    if (emblaApi) {
+      emblaApi.scrollNext()
+      updateScrollButtons()
+    }
+  }, [emblaApi])
+
+  useEffect(() => {
+    if (emblaApi) {
+      updateScrollButtons()
+    }
   }, [emblaApi])
 
   return (
@@ -53,24 +74,28 @@ const MapFilterDesktop = () => {
             </div>
           </div>
         </div>
-        <button
-          className="embla__prev absolute left-[-10px] top-[40%] rounded-full border border-black/20 bg-black/5 p-[12px_14px_12px_12px]"
-          onClick={scrollPrev}
-        >
-          <Image src={Arrow} width={30} height={30} alt="Arrow icon left" />
-        </button>
-        <button
-          className="embla__next absolute right-[-10px] top-[40%] rounded-full border border-black/20 bg-black/5 p-[12px_12px_12px_14px]"
-          onClick={scrollNext}
-        >
-          <Image
-            src={Arrow}
-            width={30}
-            height={30}
-            alt="Arrow icon right"
-            className="rotate-180"
-          />
-        </button>
+        {canScrollPrev && (
+          <button
+            className="embla__prev absolute left-[-10px] top-[40%] rounded-full border border-black/20 bg-black/5 p-[12px_14px_12px_12px]"
+            onClick={scrollPrev}
+          >
+            <Image src={Arrow} width={30} height={30} alt="Arrow icon left" />
+          </button>
+        )}
+        {canScrollNext && (
+          <button
+            className="embla__next absolute right-[-10px] top-[40%] rounded-full border border-black/20 bg-black/5 p-[12px_12px_12px_14px]"
+            onClick={scrollNext}
+          >
+            <Image
+              src={Arrow}
+              width={30}
+              height={30}
+              alt="Arrow icon right"
+              className="rotate-180"
+            />
+          </button>
+        )}
       </div>
       <div className="mb-[35px] mt-[13px]">
         <p className="text-lg">Average price (BAM)</p>

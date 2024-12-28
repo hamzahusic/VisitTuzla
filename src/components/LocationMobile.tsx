@@ -63,8 +63,9 @@ const LocationMobile = ({
           <h3 className="text-lg font-semibold">{name}</h3>
           <p className="my-1 text-sm text-black/80">{address}</p>
           <p className="flex items-center gap-1 text-sm">
-            {isOpen && <span className="text-[#118FF0]">Open </span>}
-            {!isOpen && <span className="text-[#F01115]">Closed </span>}
+            <span className={isOpen ? 'text-[#118FF0]' : 'text-[#F01115]'}>
+              {isOpen ? 'Open ' : 'Closed '}
+            </span>
             {time}
             <span className="flex items-center">
               <Image
