@@ -1,11 +1,11 @@
-import React from 'react'
+import { Dispatch, FC } from 'react'
 
 interface LoginFormProps {
-  setEmail: React.Dispatch<React.SetStateAction<string>>
-  setPassword: React.Dispatch<React.SetStateAction<string>>
+  setEmail: Dispatch<React.SetStateAction<string>>
+  setPassword: Dispatch<React.SetStateAction<string>>
 }
 
-const LoginForm: React.FC<LoginFormProps> = ({ setEmail, setPassword }) => {
+const LoginForm: FC<LoginFormProps> = ({ setEmail, setPassword }) => {
   return (
     <form className="space-y-2">
       <div>

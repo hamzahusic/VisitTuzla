@@ -1,6 +1,6 @@
 'use client'
 import '@/styles/globals.css'
-import React, { useState, useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 
 import Divider from '@/components/dividerLine'
 import Logo from '@/components/logoRegister'
@@ -23,7 +23,7 @@ const Login = () => {
     if (session) {
       router.push('/map')
     }
-  }, [session, router])
+  }, [session, status])
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()

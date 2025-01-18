@@ -15,10 +15,6 @@ const Map = () => {
     return <div>Loading...</div>
   }
 
-  if (!session) {
-    return <div>You need to be logged in to view this page.</div>
-  }
-
   return (
     <>
       <Navbar />
