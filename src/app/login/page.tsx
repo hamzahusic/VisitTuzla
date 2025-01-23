@@ -23,7 +23,7 @@ const Login = () => {
     if (session) {
       router.push('/map')
     }
-  }, [session, status])
+  }, [session, router])
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()

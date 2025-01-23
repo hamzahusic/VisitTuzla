@@ -1,7 +1,11 @@
 import { createClient, getAllCookies } from '@/utils/supabase/server'
-import NextAuth from 'next-auth'
-import { NextAuthOptions } from 'next-auth'
+import NextAuth, { type NextAuthOptions } from 'next-auth'
 import CredentialsProvider from 'next-auth/providers/credentials'
+
+interface Credentials {
+  email: string
+  password: string
+}
 
 const authOptions: NextAuthOptions = {
   providers: [
@@ -11,8 +15,7 @@ const authOptions: NextAuthOptions = {
         email: { label: 'Email', type: 'email' },
         password: { label: 'Password', type: 'password' },
       },
-      async authorize(credentials, req) {
-        // Use cookies from next/headers
+      async authorize(credentials: Credentials | undefined) {
         const cookieHeader = getAllCookies()
         const client = createClient(cookieHeader)
 
@@ -28,10 +31,11 @@ const authOptions: NextAuthOptions = {
         })
 
         if (error) {
-          throw error
+          console.error('Supabase sign in error:', error)
+          return null
         }
 
-        if (!user) {
+        if (!user || !user.user) {
           return null
         }
 
@@ -44,6 +48,6 @@ const authOptions: NextAuthOptions = {
   },
 }
 
-const handler = NextAuth(authOptions)
+const authHandler = NextAuth(authOptions)
 
-export { handler as GET, handler as POST }
+export { authHandler as GET, authHandler as POST }

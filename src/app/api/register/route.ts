@@ -1,11 +1,16 @@
-import { NextRequest, NextResponse } from 'next/server'
+import type { NextRequest } from 'next/server'
+import { NextResponse } from 'next/server'
 import { createClient } from '@/utils/supabase/server'
 
 export async function POST(req: NextRequest) {
   try {
-    const { username, email, password } = await req.json()
+    const { username, email, password } = (await req.json()) as {
+      username: string
+      email: string
+      password: string
+    }
 
-    const client = createClient(req.headers.get('cookie') || '')
+    const client = createClient(req.headers.get('cookie') ?? '')
 
     const { data, error } = await client.auth.signUp({
       email,
@@ -22,7 +27,7 @@ export async function POST(req: NextRequest) {
       .from('users')
       .update({
         first_name: full_name[0],
-        last_name: full_name[1] || null,
+        last_name: full_name[1] ?? null,
       })
       .eq('id', data.user?.id)
       .select()

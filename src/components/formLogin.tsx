@@ -1,4 +1,4 @@
-import { Dispatch, FC } from 'react'
+import type { Dispatch, FC } from 'react'
 
 interface LoginFormProps {
   setEmail: Dispatch<React.SetStateAction<string>>

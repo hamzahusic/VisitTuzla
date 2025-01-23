@@ -13,10 +13,10 @@ import { useRouter } from 'next/navigation'
 import { useSession } from 'next-auth/react'
 
 const Register = () => {
-  const [username, setUsername] = useState('')
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [confirmPassword, setConfirmPassword] = useState('')
+  const [username, setUsername] = useState<string>('')
+  const [email, setEmail] = useState<string>('')
+  const [password, setPassword] = useState<string>('')
+  const [confirmPassword, setConfirmPassword] = useState<string>('')
 
   const router = useRouter()
   const { data: session, status } = useSession()
@@ -25,7 +25,7 @@ const Register = () => {
     if (session) {
       router.push('/map')
     }
-  }, [session, status])
+  }, [session, status, router])
 
   if (status === 'loading') {
     return <div>Loading...</div>
@@ -69,7 +69,15 @@ const Register = () => {
       }),
     })
 
-    const data = await response.json()
+    const data: {
+      user: {
+        id: string
+        first_name: string
+        last_name: string
+        email: string
+        img: string | null
+      }
+    } = await response.json()
 
     if (response.ok) {
       console.log(response)

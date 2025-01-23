@@ -9,7 +9,7 @@ import Navbar from '@/components/Navbar'
 import { useSession } from 'next-auth/react'
 
 const Map = () => {
-  const { data: session, status } = useSession()
+  const { status } = useSession()
 
   if (status === 'loading') {
     return <div>Loading...</div>
