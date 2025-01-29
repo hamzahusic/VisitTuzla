@@ -37,16 +37,7 @@
     "**/*.tsx",
     "**/*.cjs",
     "**/*.js",
-    ".next/types/**/*.ts",
-    "src/components/PhraseCard.jsx",
-    "src/components/ModalContent.jsx",
-    "src/components/Modal.jsx",
-    "src/components/InformationCardsSection.jsx",
-    "src/components/InformationCard.jsx",
-    "src/components/HeroSection.jsx",
-    "src/components/Header.jsx",
-    "src/components/Dropdown.jsx",
-    "src/components/CurrencyConverter.jsx"
+    ".next/types/**/*.ts"
   ],
   "exclude": ["node_modules"]
 }
