@@ -1,7 +1,13 @@
 import React from 'react'
 import InformationCard from './InformationCard'
 
-const InformationCardsSection = ({ handleCardClick }) => {
+interface InformationCardsSectionProps {
+  handleCardClick: (id: string) => void
+}
+
+const InformationCardsSection: React.FC<InformationCardsSectionProps> = ({
+  handleCardClick,
+}) => {
   return (
     <div className="grid w-full grid-cols-1 gap-4">
       <InformationCard

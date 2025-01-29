@@ -1,6 +1,18 @@
 import React from 'react'
 
-const InformationCard = ({ title, description, iconSrc, onClick }) => {
+interface InformationCardProps {
+  title: string
+  description: string
+  iconSrc: string
+  onClick?: () => void
+}
+
+const InformationCard: React.FC<InformationCardProps> = ({
+  title,
+  description,
+  iconSrc,
+  onClick,
+}) => {
   return (
     <div
       className="flex cursor-pointer items-center rounded-b-2xl rounded-t-2xl bg-gray-200 p-4 shadow-md"

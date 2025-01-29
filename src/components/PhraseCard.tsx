@@ -1,6 +1,18 @@
 import React from 'react'
 
-const PhraseCard = ({ phrase, translation, audio, onSpeakerClick }) => {
+interface PhraseCardProps {
+  phrase: string
+  translation: string
+  audio: string
+  onSpeakerClick: (phrase: string) => void
+}
+
+const PhraseCard: React.FC<PhraseCardProps> = ({
+  phrase,
+  translation,
+  audio,
+  onSpeakerClick,
+}) => {
   const handleSpeakerClick = () => {
     if (audio) {
       const audioInstance = new Audio(audio)

@@ -1,7 +1,12 @@
 import React from 'react'
 import Link from 'next/link'
 
-const Header = ({ toggleDropdown, isDropdownOpen }) => {
+interface HeaderProps {
+  toggleDropdown: () => void
+  isDropdownOpen: boolean
+}
+
+const Header: React.FC<HeaderProps> = ({ toggleDropdown, isDropdownOpen }) => {
   return (
     <header className="relative flex items-center justify-between bg-white p-4">
       {/* Logo Section */}

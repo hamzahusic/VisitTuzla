@@ -4,7 +4,7 @@ const CurrencyConverter = () => {
   const [fromCurrency, setFromCurrency] = useState('USD')
   const [amount, setAmount] = useState('')
   const [convertedValue, setConvertedValue] = useState('')
-  const [exchangeRates, setExchangeRates] = useState({})
+  const [exchangeRates, setExchangeRates] = useState<Record<string, number>>({})
 
   useEffect(() => {
     const fetchExchangeRates = async () => {
@@ -20,8 +20,10 @@ const CurrencyConverter = () => {
   }, [])
 
   const handleConvert = () => {
-    if (amount && fromCurrency && exchangeRates[fromCurrency]) {
-      const converted = (amount / exchangeRates[fromCurrency]).toFixed(2)
+    const numericAmount = parseFloat(amount)
+
+    if (!isNaN(numericAmount) && fromCurrency && exchangeRates[fromCurrency]) {
+      const converted = (numericAmount / exchangeRates[fromCurrency]).toFixed(2)
       setConvertedValue(converted)
     } else {
       alert('Please enter a valid amount and select a currency.')

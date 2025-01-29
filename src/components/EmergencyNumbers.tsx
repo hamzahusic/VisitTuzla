@@ -11,10 +11,7 @@ const EmergencyNumbers = () => {
       <h2 className="mb-6 text-2xl font-bold">Emergency numbers</h2>
       {emergencyNumbers.map((item, index) => (
         <div key={item.number}>
-          {/* Gray line above each entry */}
           {index > 0 && <hr className="mb-2 border-t border-gray-300" />}
-
-          {/* Phone icon, number, and label */}
           <div className="flex items-center space-x-4 py-2">
             <img src="/phone.png" alt="Phone Icon" className="h-6 w-6" />
             <span className="text-2xl font-bold">{item.number}</span>

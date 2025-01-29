@@ -1,7 +1,17 @@
 import React from 'react'
 import PhraseCard from './PhraseCard'
 
-const ModalContent = ({ selectedCard, closeModal, handleSpeakerClick }) => {
+interface ModalContentProps {
+  selectedCard: any
+  closeModal: () => void
+  handleSpeakerClick: (id: string) => void
+}
+
+const ModalContent: React.FC<ModalContentProps> = ({
+  selectedCard,
+  closeModal,
+  handleSpeakerClick,
+}) => {
   const phrases = [
     { phrase: 'Hello', translation: 'Zdravo', audio: '/zdravo.mp3' },
     {
