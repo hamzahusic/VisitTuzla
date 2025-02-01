@@ -35,7 +35,7 @@ const authOptions: NextAuthOptions = {
           return null
         }
 
-        if (!user || !user.user) {
+        if (!user) {
           return null
         }
 

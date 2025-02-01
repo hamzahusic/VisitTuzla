@@ -69,6 +69,10 @@ const Register = () => {
       }),
     })
 
+    if (!response.ok) {
+      console.error('Failed to register user')
+    }
+
     const data: {
       user: {
         id: string
@@ -79,13 +83,8 @@ const Register = () => {
       }
     } = await response.json()
 
-    if (response.ok) {
-      console.log(response)
-      console.log(data)
-      router.push('/login')
-    } else {
-      console.error('Failed to register user')
-    }
+    console.log(data)
+    router.push('/login')
   }
 
   return !session ? (
