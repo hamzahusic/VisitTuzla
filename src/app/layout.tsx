@@ -1,7 +1,12 @@
-'use client'
-
+import Providers from '@/components/Providers'
 import '@/styles/globals.css'
-import { SessionProvider } from 'next-auth/react'
+import { type Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Visit Tuzla',
+  description: 'Best place to find about Tuzla!',
+  icons: [{ rel: 'icon', url: '/favicon.ico' }],
+}
 
 export default function RootLayout({
   children,
@@ -9,7 +14,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <SessionProvider>{children}</SessionProvider>
+        <Providers>{children}</Providers>
       </body>
     </html>
   )

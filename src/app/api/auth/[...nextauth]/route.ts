@@ -2,11 +2,6 @@ import { createClient, getAllCookies } from '@/utils/supabase/server'
 import NextAuth, { type NextAuthOptions } from 'next-auth'
 import CredentialsProvider from 'next-auth/providers/credentials'
 
-interface Credentials {
-  email: string
-  password: string
-}
-
 const authOptions: NextAuthOptions = {
   providers: [
     CredentialsProvider({
@@ -15,7 +10,7 @@ const authOptions: NextAuthOptions = {
         email: { label: 'Email', type: 'email' },
         password: { label: 'Password', type: 'password' },
       },
-      async authorize(credentials: Credentials | undefined) {
+      async authorize(credentials) {
         const cookieHeader = getAllCookies()
         const client = createClient(cookieHeader)
 
@@ -25,13 +20,14 @@ const authOptions: NextAuthOptions = {
 
         const { email, password } = credentials
 
-        const { data: user, error } = await client.auth.signInWithPassword({
-          email,
-          password,
-        })
+        const { data: user, error: loginError } =
+          await client.auth.signInWithPassword({
+            email,
+            password,
+          })
 
-        if (error) {
-          console.error('Supabase sign in error:', error)
+        if (loginError) {
+          console.error('Supabase sign in error:', loginError)
           return null
         }
 
@@ -44,9 +40,55 @@ const authOptions: NextAuthOptions = {
     }),
   ],
   secret: process.env.NEXTAUTH_SECRET,
+  session: {
+    strategy: 'jwt',
+  },
   pages: {
     signIn: '/login',
   },
+  callbacks: {
+    async session({ session, token }) {
+      const cookieHeader = getAllCookies()
+      const client = createClient(cookieHeader)
+
+      const { data: userData, error } = await client
+        .from('users')
+        .select('first_name, last_name, email, img')
+        .eq('email', token.email)
+
+      if (userData && userData[0]) {
+        session.user = {
+          ...session.user,
+          first_name: userData[0].first_name,
+          last_name: userData[0].last_name,
+          img: userData[0].img,
+        }
+      }
+
+      return session
+    },
+    async jwt({ token, user }) {
+      if (user) {
+        token.id = user.id
+        token.email = user.email
+      }
+      return token
+    },
+  },
+}
+
+declare module 'next-auth' {
+  interface Session {
+    user: {
+      id?: string
+      email?: string
+      name?: string
+      image?: string
+      first_name?: string
+      last_name?: string
+      img?: string
+    }
+  }
 }
 
 const authHandler = NextAuth(authOptions)
