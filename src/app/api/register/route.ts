@@ -36,7 +36,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: user_error.message }, { status: 400 })
     }
 
-    return NextResponse.json({ user: user_data[0] }, { status: 201 })
+    return NextResponse.json(
+      { user: user_data[0] as string[] },
+      { status: 201 }
+    )
   } catch (error) {
     return NextResponse.json({ error: 'Server error' }, { status: 500 })
   }

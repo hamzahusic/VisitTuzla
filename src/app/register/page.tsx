@@ -71,17 +71,10 @@ const Register = () => {
 
     if (!response.ok) {
       console.error('Failed to register user')
+      return
     }
 
-    const data: {
-      user: {
-        id: string
-        first_name: string
-        last_name: string
-        email: string
-        img: string | null
-      }
-    } = await response.json()
+    const data: unknown = await response.json()
 
     console.log(data)
     router.push('/login')

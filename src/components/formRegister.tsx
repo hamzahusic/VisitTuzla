@@ -1,4 +1,4 @@
-import { Dispatch, FC } from 'react'
+import { type Dispatch, type FC } from 'react'
 
 interface RegisterFormProps {
   setUsername: Dispatch<React.SetStateAction<string>>
