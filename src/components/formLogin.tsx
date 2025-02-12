@@ -1,17 +1,33 @@
+import type { Dispatch, FC } from 'react'
 
-const LoginForm = () => {
+interface LoginFormProps {
+  setEmail: Dispatch<React.SetStateAction<string>>
+  setPassword: Dispatch<React.SetStateAction<string>>
+}
+
+const LoginForm: FC<LoginFormProps> = ({ setEmail, setPassword }) => {
   return (
     <form className="space-y-2">
       <div>
         <label htmlFor="email">E-mail</label>
-        <input type="email" id="email" className="border border-gray-300 p-2 w-full rounded-2xl" />
+        <input
+          type="email"
+          id="email"
+          className="w-full rounded-2xl border border-gray-300 p-2"
+          onChange={(e) => setEmail(e.target.value)}
+        />
       </div>
       <div>
         <label htmlFor="password">Password</label>
-        <input type="password" id="password" className="border border-gray-300 p-2 w-full rounded-2xl" />
+        <input
+          type="password"
+          id="password"
+          className="w-full rounded-2xl border border-gray-300 p-2"
+          onChange={(e) => setPassword(e.target.value)}
+        />
       </div>
     </form>
-  );
-};
+  )
+}
 
-export default LoginForm;
+export default LoginForm
