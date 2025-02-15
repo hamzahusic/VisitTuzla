@@ -9,6 +9,7 @@ import Link from 'next/link'
 import { signOut, useSession } from 'next-auth/react'
 import UserProfile from './UserProfile'
 import { useState } from 'react'
+import LoginAndRegisterLinks from './LoginRegisterLinks'
 
 const Navbar = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
@@ -38,15 +39,7 @@ const Navbar = () => {
         <Image src={light} width={25} height={25} alt="Light mode icon" />
       </button>
       {!session?.user ? (
-        <div className="flex items-center gap-[10px] text-[17px] lg:gap-4">
-          <Link href={'/login'}>Login</Link>
-          <Link
-            href={'/register'}
-            className="rounded-[20px] bg-black px-[11px] py-[10px] text-white md:px-[23px] md:py-[13px]"
-          >
-            Register
-          </Link>
-        </div>
+        <LoginAndRegisterLinks />
       ) : (
         <UserProfile
           toggleDropdown={toggleDropdown}
