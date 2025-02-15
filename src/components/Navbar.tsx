@@ -4,13 +4,19 @@ import Image from 'next/image'
 import logo from '../assets/icons/logo.png'
 import search from '../assets/icons/search.png'
 import light from '../assets/icons/light.png'
-import LogoutIcon from '../assets/icons/logout.png'
 import Link from 'next/link'
 
 import { signOut, useSession } from 'next-auth/react'
+import UserProfile from './UserProfile'
+import { useState } from 'react'
 
 const Navbar = () => {
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false)
   const { data: session } = useSession()
+
+  const toggleDropdown = () => {
+    setIsDropdownOpen(!isDropdownOpen)
+  }
 
   console.log(session)
 
@@ -42,24 +48,13 @@ const Navbar = () => {
           </Link>
         </div>
       ) : (
-        <div className="flex items-center gap-[10px] text-[17px] lg:gap-4">
-          <div className="flex items-center gap-2">
-            <img
-              src={session.user.img}
-              alt="User image"
-              className="h-12 w-12 rounded-full border-2 border-black/50 object-cover"
-            />
-            <p className="text-[17px]">
-              {session.user.first_name} {session.user.last_name}
-            </p>
-          </div>
-          <button
-            onClick={() => signOut()}
-            className="rounded-full bg-red-600 pb-3 pl-4 pr-3 pt-3"
-          >
-            <Image src={LogoutIcon} alt="logout icon" width={22} />
-          </button>
-        </div>
+        <UserProfile
+          toggleDropdown={toggleDropdown}
+          isDropdownOpen={isDropdownOpen}
+          img={session?.user.img}
+          name={session?.user.first_name + ' ' + session?.user.last_name}
+          signOut={signOut}
+        />
       )}
     </nav>
   )
