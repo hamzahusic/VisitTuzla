@@ -35,7 +35,7 @@ const UserProfile = ({
           <p className="text-xl font-semibold text-white">{img_initials}</p>
         </div>
       )}
-      <span className="text-[17px]">{name ? name : ''}</span>
+      <span className="hidden text-[17px] sm:block">{name ? name : ''}</span>
       <img
         src="/settings.png"
         alt="Settings"
