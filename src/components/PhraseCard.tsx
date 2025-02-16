@@ -14,10 +14,24 @@ const PhraseCard: React.FC<PhraseCardProps> = ({
   onSpeakerClick,
 }) => {
   const handleSpeakerClick = () => {
-    if (audio) {
-      const audioInstance = new Audio(audio)
-      audioInstance.play()
+    const playAudio = () => {
+      if (audio) {
+        const audioInstance = new Audio(audio)
+        console.log('Playing audio:', audio)
+
+        const playPromise = audioInstance.play()
+
+        if (playPromise instanceof Promise) {
+          playPromise
+            .then(() => console.log('Audio played successfully'))
+            .catch((error) => console.error('Audio play failed:', error))
+        } else {
+          console.log('Audio played successfully')
+        }
+      }
     }
+
+    playAudio()
     onSpeakerClick(phrase)
   }
 

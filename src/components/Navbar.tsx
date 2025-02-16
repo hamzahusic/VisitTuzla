@@ -4,7 +4,6 @@ import Image from 'next/image'
 import logo from '../assets/icons/logo.png'
 import search from '../assets/icons/search.png'
 import light from '../assets/icons/light.png'
-import Link from 'next/link'
 
 import { signOut, useSession } from 'next-auth/react'
 import UserProfile from './UserProfile'

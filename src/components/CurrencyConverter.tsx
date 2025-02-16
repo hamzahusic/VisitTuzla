@@ -1,6 +1,10 @@
 import React, { useState, useEffect } from 'react'
 
-const CurrencyConverter = () => {
+interface ExchangeRatesResponse {
+  rates: Record<string, number>
+}
+
+const CurrencyConverter: React.FC = () => {
   const [fromCurrency, setFromCurrency] = useState('USD')
   const [amount, setAmount] = useState('')
   const [convertedValue, setConvertedValue] = useState('')
@@ -10,13 +14,13 @@ const CurrencyConverter = () => {
     const fetchExchangeRates = async () => {
       try {
         const response = await fetch('https://open.er-api.com/v6/latest/BAM')
-        const data = await response.json()
+        const data = (await response.json()) as ExchangeRatesResponse
         setExchangeRates(data.rates)
       } catch (error) {
         console.error('Error fetching exchange rates:', error)
       }
     }
-    fetchExchangeRates()
+    void fetchExchangeRates()
   }, [])
 
   const handleConvert = () => {
