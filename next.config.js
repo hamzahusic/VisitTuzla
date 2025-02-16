@@ -2,22 +2,24 @@
  * Run `build` or `dev` with `SKIP_ENV_VALIDATION` to skip env validation. This is especially useful
  * for Docker builds.
  */
-import { withPlausibleProxy } from "next-plausible";
-import { fileURLToPath } from "node:url";
-import createJiti from "jiti";
-const jiti = createJiti(fileURLToPath(import.meta.url));
+import { withPlausibleProxy } from 'next-plausible'
+import { fileURLToPath } from 'node:url'
+import createJiti from 'jiti'
+const jiti = createJiti(fileURLToPath(import.meta.url))
 
-jiti("./src/env.ts");
+jiti('./src/env.ts')
 
 const plausibleSettings = {
-  subdirectory: "plausible",
-  scriptName: "script",
-  customDomain: "https://plausible.debacode.de",
-};
+  subdirectory: 'plausible',
+  scriptName: 'script',
+  customDomain: 'https://plausible.debacode.de',
+}
 
 /** @type {import("next").NextConfig} */
-const config = {};
+const config = {
+  reactStrictMode: true,
+}
 
-const configWithPlausible = withPlausibleProxy(plausibleSettings)(config);
+const configWithPlausible = withPlausibleProxy(plausibleSettings)(config)
 
-export default configWithPlausible;
+export default configWithPlausible

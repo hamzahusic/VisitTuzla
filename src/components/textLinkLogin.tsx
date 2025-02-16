@@ -1,12 +1,17 @@
+import Link from 'next/link'
+
 const RegisterLink = () => {
   return (
-    <div className="text-center text-sm text-black md:mt-72 md:mb-5 lg:mb-5 mb-5">
-      Already have an account? 
-      <a href="/login" className="font-bold text-black hover:text-blue-500 md:ml-1 ml-1">
-          Login
-      </a>
+    <div className="mb-5 text-center text-sm text-black md:mb-5 md:mt-72 lg:mb-5">
+      Already have an account?
+      <Link
+        href="/login"
+        className="ml-1 font-bold text-black hover:text-blue-500 md:ml-1"
+      >
+        Login
+      </Link>
     </div>
-  );
-};
+  )
+}
 
-export default RegisterLink;
+export default RegisterLink

@@ -1,18 +1,18 @@
-import React from 'react';
+import React from 'react'
 
 interface LoginButtonProps {
-  onClick?: () => void; 
+  onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void
 }
 
 const LoginButton: React.FC<LoginButtonProps> = ({ onClick }) => {
   return (
-    <button 
-      className="bg-black hover:bg-gray-800 text-white font-bold py-2 px-4 rounded-2xl w-full h-1/3 md:mt-96 mt-5 " 
+    <button
+      className="mt-5 h-1/3 w-full rounded-2xl bg-black px-4 py-2 font-bold text-white hover:bg-gray-800 md:mt-96"
       onClick={onClick}
     >
       Login
     </button>
-  );
-};
+  )
+}
 
-export default LoginButton;
+export default LoginButton
