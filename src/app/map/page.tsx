@@ -1,11 +1,20 @@
+'use client'
+
 import AllLocationsDesktop from '@/components/AllLocationsDesktop'
 import LocationMobile from '@/components/LocationMobile'
 import LocationsMap from '@/components/LocationsMap'
 import MapFilterDesktop from '@/components/MapFilterDesktop'
 import MapFilterMobile from '@/components/MapFilterMobile'
 import Navbar from '@/components/Navbar'
+import { useSession } from 'next-auth/react'
 
 const Map = () => {
+  const { status } = useSession()
+
+  if (status === 'loading') {
+    return <div>Loading...</div>
+  }
+
   return (
     <>
       <Navbar />
