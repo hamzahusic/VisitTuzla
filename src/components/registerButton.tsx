@@ -1,18 +1,18 @@
-import React from 'react';
+import React from 'react'
 
 interface RegisterButtonProps {
-  onClick?: () => void; 
+  onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void
 }
 
 const RegisterButton: React.FC<RegisterButtonProps> = ({ onClick }) => {
   return (
-    <button 
-      className="bg-black hover:bg-gray-800 text-white font-bold py-2 px-4 rounded-2xl w-full md:mt-96" 
+    <button
+      className="w-full rounded-2xl bg-black px-4 py-2 font-bold text-white hover:bg-gray-800 md:mt-96"
       onClick={onClick}
     >
       Register
     </button>
-  );
-};
+  )
+}
 
-export default RegisterButton;
+export default RegisterButton

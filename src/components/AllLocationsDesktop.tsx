@@ -2,7 +2,7 @@ import LocationCard from './LocationCard'
 
 const AllLocationsDesktop = () => {
   return (
-    <div className="hidden max-w-[390px] pl-[20px] pr-[25px] xl:block">
+    <div className="hidden max-w-[400px] pl-[20px] pr-[25px] xl:block">
       <div className="mb-[18px] mt-[10px] flex items-start justify-between">
         <h2 className="text-lg">All locations</h2>
         <div>
@@ -21,7 +21,7 @@ const AllLocationsDesktop = () => {
           </select>
         </div>
       </div>
-      <div className="scrollbar-hide max-h-[700px] overflow-y-scroll">
+      <div className="custom-scrollbar max-h-[700px] w-fit overflow-y-scroll pr-2">
         <LocationCard
           img={
             'https://tztz.ba/ba/wp-content/uploads/2023/05/PANSION-HUKIC%CC%81-5.jpg'
