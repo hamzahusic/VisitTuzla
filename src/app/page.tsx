@@ -38,6 +38,18 @@ export default function HomePage() {
             <Link href="/map" className="rounded-md bg-white p-3 text-black">
               Go to Map Page
             </Link>
+            <Link
+              href="/welcome"
+              className="rounded-md bg-white p-3 text-black"
+            >
+              Go to Welcome Page
+            </Link>
+            <Link
+              href="/forgot-password"
+              className="rounded-md bg-white p-3 text-black"
+            >
+              Go to ForgotPassword Page
+            </Link>
           </div>
           <Link
             className="flex max-w-xs flex-col gap-4 rounded-xl bg-white/10 p-4 text-white hover:bg-white/20"
