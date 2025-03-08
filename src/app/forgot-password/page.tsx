@@ -1,11 +1,6 @@
-'use client'
-import '@/styles/globals.css'
-import React from 'react'
-
 import Logo from '@/components/logoForgot'
 import TextForgot from '@/components/textForgot'
 import ForgotForm from '@/components/formForgot'
-import SendButton from '@/components/sendButton'
 import BackToLoginLink from '@/components/backToLogin'
 
 const ForgotPassword = () => {
@@ -21,8 +16,6 @@ const ForgotPassword = () => {
         <TextForgot />
 
         <ForgotForm />
-
-        <SendButton />
 
         <BackToLoginLink />
       </div>

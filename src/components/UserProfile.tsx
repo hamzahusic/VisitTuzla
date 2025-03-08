@@ -17,10 +17,10 @@ const UserProfile = ({
   name,
   signOut,
 }: UserData) => {
-  const default_img: string[] = name.split(' ')
-  const img_initials =
-    (default_img[0]?.substring(0, 1) ?? '') +
-    (default_img[1]?.substring(0, 1) ?? '')
+  const default_name: string[] = name.split(' ')
+  const name_initials =
+    (default_name[0]?.substring(0, 1).toUpperCase() ?? '') +
+    (default_name[1]?.substring(0, 1).toUpperCase() ?? '')
 
   return (
     <div className="relative flex cursor-pointer items-center space-x-2">
@@ -32,7 +32,7 @@ const UserProfile = ({
         />
       ) : (
         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#6B9AC4]">
-          <p className="text-xl font-semibold text-white">{img_initials}</p>
+          <p className="text-xl font-semibold text-white">{name_initials}</p>
         </div>
       )}
       <span className="hidden text-[17px] sm:block">{name ? name : ''}</span>
@@ -56,7 +56,7 @@ const UserProfile = ({
             ) : (
               <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#6B9AC4]">
                 <p className="text-base font-semibold text-white">
-                  {img_initials}
+                  {name_initials}
                 </p>
               </div>
             )}
