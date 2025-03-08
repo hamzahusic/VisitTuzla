@@ -12,9 +12,7 @@ const Dropdown = () => {
       <button onClick={toggleDropdown}>
         {isDropdownOpen ? 'Close Dropdown' : 'Open Dropdown'}
       </button>
-      {isDropdownOpen && (
-        <div className="dropdown-content">Dropdown content here</div>
-      )}
+      {isDropdownOpen && <div className="dropdown-content"> </div>}
     </div>
   )
 }

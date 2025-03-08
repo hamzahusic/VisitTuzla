@@ -2,7 +2,7 @@ import React from 'react'
 import PhraseCard from './PhraseCard'
 
 interface ModalContentProps {
-  selectedCard: any
+  selectedCard: string | null
   closeModal: () => void
   handleSpeakerClick: (id: string) => void
 }

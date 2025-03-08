@@ -6,7 +6,6 @@ import CurrencyConverter from '../../components/CurrencyConverter'
 import InformationCardsSection from '../../components/InformationCardsSection'
 import ModalContent from '../../components/ModalContent'
 import EmergencyNumbers from '../../components/EmergencyNumbers'
-import Link from 'next/link'
 
 const GetAroundPage: React.FC = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
@@ -27,7 +26,9 @@ const GetAroundPage: React.FC = () => {
     setSelectedCard(null)
   }
 
-  const handleSpeakerClick = () => {}
+  const handleSpeakerClick = () => {
+    //komentar
+  }
 
   return (
     <div className="bg-white-100 min-h-screen p-4 py-0">

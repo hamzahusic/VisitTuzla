@@ -1,6 +1,12 @@
 import React from 'react'
 
-const Modal = ({ selectedCard, closeModal }) => {
+const Modal = ({
+  selectedCard,
+  closeModal,
+}: {
+  selectedCard: string | null
+  closeModal: () => void
+}) => {
   return (
     <div className={`modal ${selectedCard ? 'open' : ''}`}>
       <div className="modal-content">
