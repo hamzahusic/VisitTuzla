@@ -1,12 +1,15 @@
 'use client'
 
 import Link from 'next/link'
+import { useState } from 'react'
+import EditProfilePictureModal from './EditProfilePictureModal'
 
 interface UserData {
   toggleDropdown: () => void
   isDropdownOpen: boolean
   img?: string
   name: string
+  email: string // Added email for profile picture update
   signOut: () => void
 }
 
@@ -15,8 +18,12 @@ const UserProfile = ({
   isDropdownOpen,
   img,
   name,
+  email,
   signOut,
 }: UserData) => {
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [profileImg, setProfileImg] = useState(img)
+
   const default_img: string[] = name.split(' ')
   const img_initials =
     (default_img[0]?.substring(0, 1) ?? '') +
@@ -24,9 +31,9 @@ const UserProfile = ({
 
   return (
     <div className="relative flex cursor-pointer items-center space-x-2">
-      {img ? (
+      {profileImg ? (
         <img
-          src={img}
+          src={profileImg}
           alt="User profile image"
           className="h-12 w-12 rounded-full border-2 border-black/50 object-cover object-top"
         />
@@ -47,9 +54,9 @@ const UserProfile = ({
       {isDropdownOpen && (
         <div className="absolute right-0 top-full z-50 mt-2 w-48 rounded-md border border-[rgba(0,_0,_0,_0.1)] bg-white">
           <div className="flex items-center space-x-2 px-4 py-2 font-bold text-gray-800">
-            {img ? (
+            {profileImg ? (
               <img
-                src={img}
+                src={profileImg}
                 alt="User profile image"
                 className="h-8 w-8 rounded-full border-2 border-black/50 object-cover object-top"
               />
@@ -65,12 +72,12 @@ const UserProfile = ({
           <hr className="mx-4 mb-2 border-gray-300" />
           <ul className="space-y-1">
             <li>
-              <Link
-                href="#"
-                className="block cursor-pointer px-4 py-2 hover:bg-gray-100"
+              <button
+                onClick={() => setIsModalOpen(true)}
+                className="block w-full px-4 py-2 text-left hover:bg-gray-100"
               >
                 Edit profile picture
-              </Link>
+              </button>
             </li>
             <li>
               <Link
@@ -116,13 +123,12 @@ const UserProfile = ({
             </li>
             <hr className="mx-4 my-2 border-gray-300" />
             <li>
-              <Link
-                href="#"
-                className="text-black-600 block cursor-pointer px-4 py-2 font-bold hover:bg-gray-100"
+              <button
                 onClick={() => signOut()}
+                className="block w-full px-4 py-2 text-left font-bold hover:bg-gray-100"
               >
                 Sign out
-              </Link>
+              </button>
             </li>
             <li>
               <Link
@@ -134,6 +140,15 @@ const UserProfile = ({
             </li>
           </ul>
         </div>
+      )}
+
+      {/* Edit Profile Picture Modal */}
+      {isModalOpen && (
+        <EditProfilePictureModal
+          userEmail={email}
+          onClose={() => setIsModalOpen(false)}
+          onUpdate={(newImgUrl) => setProfileImg(newImgUrl)}
+        />
       )}
     </div>
   )
