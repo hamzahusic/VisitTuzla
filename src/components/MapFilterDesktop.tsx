@@ -10,7 +10,14 @@ import { useCallback, useEffect, useState } from 'react'
 import Arrow from '../assets/icons/arrow.png'
 import Image from 'next/image'
 
-const MapFilterDesktop = () => {
+interface MapFilterDesktopProps {
+  userLocation: {
+    latitude?: number
+    longitude?: number
+  } | null
+}
+
+const MapFilterDesktop = ({ userLocation }: MapFilterDesktopProps) => {
   const [emblaRef, emblaApi] = useEmblaCarousel({ skipSnaps: true })
   const [canScrollPrev, setCanScrollPrev] = useState(false)
   const [canScrollNext, setCanScrollNext] = useState(false)
@@ -109,12 +116,18 @@ const MapFilterDesktop = () => {
       <div>
         <p className="text-lg">Maximum distance</p>
         <div className="mb-[40px] flex items-center justify-between gap-5">
-          <input type="range" name="distance" className="flex-1 accent-black" />
+          <input
+            type="range"
+            name="distance"
+            className="flex-1 accent-black"
+            disabled={userLocation ? false : true}
+          />
           <input
             type="number"
             name="distance_number"
             placeholder="200m"
-            className="max-w-[85px] rounded-[10px] border border-black p-[6px]"
+            className={`max-w-[85px] rounded-[10px] border ${userLocation ? 'border-black' : 'border-gray-200'} p-[6px]`}
+            disabled={userLocation ? false : true}
           />
         </div>
       </div>
