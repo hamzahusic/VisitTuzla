@@ -1,6 +1,7 @@
 'use client'
 
 import AllLocationsDesktop from '@/components/AllLocationsDesktop'
+import { LocationProvider } from '@/components/LocationContext'
 import LocationMobile from '@/components/LocationMobile'
 import LocationPermission from '@/components/LocationPermision'
 import MapFilterDesktop from '@/components/MapFilterDesktop'
@@ -8,7 +9,6 @@ import MapFilterMobile from '@/components/MapFilterMobile'
 import Navbar from '@/components/Navbar'
 import { useSession } from 'next-auth/react'
 import dynamic from 'next/dynamic'
-import { useState } from 'react'
 
 const LocationsMap = dynamic(() => import('@/components/LocationsMap'), {
   ssr: false,
@@ -17,23 +17,21 @@ const LocationsMap = dynamic(() => import('@/components/LocationsMap'), {
 const Map = () => {
   const { status } = useSession()
 
-  const [userLocation, setUserLocation] = useState<{
-    latitude?: number
-    longitude?: number
-  } | null>(null)
-
   if (status === 'loading') {
-    return <div>Loading...</div>
+    return (
+      <div className="flex h-screen w-full items-center justify-center">
+        <div className="loader"></div>
+      </div>
+    )
   }
-  console.log('User location : ', userLocation)
 
   return (
-    <>
-      <LocationPermission setUserLocation={setUserLocation} />
+    <LocationProvider>
+      <LocationPermission />
       <Navbar />
       <MapFilterMobile />
       <div className="mx-auto grid max-w-[1440px] grid-cols-1 md:grid-cols-[auto_1fr] lg:grid-cols-[auto_2fr_auto]">
-        <MapFilterDesktop userLocation={userLocation} />
+        <MapFilterDesktop />
         <div className="absolute bottom-0 left-0 right-0 top-0 z-0 pt-[140px] md:relative md:z-auto md:pt-[10px] lg:w-full lg:max-w-[40vw]">
           <LocationsMap />
         </div>
@@ -57,7 +55,7 @@ const Map = () => {
         />
         <AllLocationsDesktop />
       </div>
-    </>
+    </LocationProvider>
   )
 }
 

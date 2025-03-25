@@ -1,20 +1,11 @@
-import { useState, useEffect, Dispatch, SetStateAction } from 'react'
+import { useState, useEffect } from 'react'
 import ModalContainer from './ModalContainer'
 import Image from 'next/image'
-import { useGeoLocation } from '@/utils/useGeolocations'
+import { useLocationContext } from './LocationContext'
 
-interface LocationPermisionProps {
-  setUserLocation: Dispatch<
-    SetStateAction<{
-      latitude?: number
-      longitude?: number
-    } | null>
-  >
-}
-
-const LocationPermission = ({ setUserLocation }: LocationPermisionProps) => {
+const LocationPermission = () => {
   const [modal, setModal] = useState<boolean>(false)
-  const { location, error, refresh } = useGeoLocation()
+  const { error, refresh } = useLocationContext()
 
   useEffect(() => {
     console.log(error)
@@ -22,12 +13,6 @@ const LocationPermission = ({ setUserLocation }: LocationPermisionProps) => {
       setModal(true)
     }
   }, [error])
-
-  useEffect(() => {
-    if (location) {
-      setUserLocation(location)
-    }
-  }, [location])
 
   const handleCloseModal = () => {
     setModal(false)

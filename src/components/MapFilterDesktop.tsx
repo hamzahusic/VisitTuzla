@@ -9,18 +9,13 @@ import useEmblaCarousel from 'embla-carousel-react'
 import { useCallback, useEffect, useState } from 'react'
 import Arrow from '../assets/icons/arrow.png'
 import Image from 'next/image'
+import { useLocationContext } from './LocationContext'
 
-interface MapFilterDesktopProps {
-  userLocation: {
-    latitude?: number
-    longitude?: number
-  } | null
-}
-
-const MapFilterDesktop = ({ userLocation }: MapFilterDesktopProps) => {
+const MapFilterDesktop = () => {
   const [emblaRef, emblaApi] = useEmblaCarousel({ skipSnaps: true })
   const [canScrollPrev, setCanScrollPrev] = useState(false)
   const [canScrollNext, setCanScrollNext] = useState(false)
+  const { location } = useLocationContext()
 
   const updateScrollButtons = () => {
     if (emblaApi) {
@@ -120,14 +115,14 @@ const MapFilterDesktop = ({ userLocation }: MapFilterDesktopProps) => {
             type="range"
             name="distance"
             className="flex-1 accent-black"
-            disabled={userLocation ? false : true}
+            disabled={location ? false : true}
           />
           <input
             type="number"
             name="distance_number"
             placeholder="200m"
-            className={`max-w-[85px] rounded-[10px] border ${userLocation ? 'border-black' : 'border-gray-200'} p-[6px]`}
-            disabled={userLocation ? false : true}
+            className={`max-w-[85px] rounded-[10px] border ${location ? 'border-black' : 'border-gray-200'} p-[6px]`}
+            disabled={location ? false : true}
           />
         </div>
       </div>
