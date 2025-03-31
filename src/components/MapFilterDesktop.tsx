@@ -24,6 +24,8 @@ const MapFilterDesktop = () => {
     }
   }
 
+  console.log(location)
+
   const scrollPrev = useCallback(() => {
     if (emblaApi) {
       emblaApi.scrollPrev()
