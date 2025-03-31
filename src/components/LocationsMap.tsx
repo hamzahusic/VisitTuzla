@@ -2,20 +2,13 @@
 
 import React, { useEffect, useRef, useState } from 'react'
 import L from 'leaflet'
-import {
-  MapContainer,
-  TileLayer,
-  Marker,
-  LayersControl,
-  Popup,
-  useMap,
-} from 'react-leaflet'
+import { MapContainer, TileLayer, LayersControl, useMap } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
 import 'leaflet-routing-machine/dist/leaflet-routing-machine.css'
 import { useEstablishmentContext } from './EstablishmentsContext'
 import { useLocationContext } from './LocationContext'
 
-import { Establishment } from '../types/types'
+import { type Establishment } from '../types/types'
 
 const MapConsumer: React.FC<{ setMap: (map: L.Map) => void }> = ({
   setMap,

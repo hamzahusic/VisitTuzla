@@ -38,7 +38,7 @@ const AllLocationsDesktop = () => {
             onClick={() => setCurrentEstablishment(establishment)}
           >
             <LocationCard
-              img={establishment.images[0] as string}
+              img={String(establishment.images[0])}
               name={establishment.name}
               address={establishment.address}
               isOpen={isOpen(establishment.close_time)}

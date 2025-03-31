@@ -1,14 +1,14 @@
 'use client'
 
-import { Establishment } from '@/types/types'
+import { type Establishment } from '@/types/types'
 import { createClient } from '@/utils/supabase/client'
 import {
   createContext,
   useContext,
-  ReactNode,
+  type ReactNode,
   useState,
-  Dispatch,
-  SetStateAction,
+  type Dispatch,
+  type SetStateAction,
   useEffect,
 } from 'react'
 
