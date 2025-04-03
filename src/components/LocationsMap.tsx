@@ -1,159 +1,174 @@
-'use client';
+'use client'
 
-import React, { useRef, useEffect, useState } from 'react';
-import L from 'leaflet';
-//import dynamic from 'next/dynamic';
-import 'leaflet/dist/leaflet.css';
-import 'leaflet-routing-machine/dist/leaflet-routing-machine.css';
+import React, { useEffect, useRef, useState } from 'react'
+import L from 'leaflet'
+import { MapContainer, TileLayer, LayersControl, useMap } from 'react-leaflet'
+import 'leaflet/dist/leaflet.css'
+import 'leaflet-routing-machine/dist/leaflet-routing-machine.css'
+import { useEstablishmentContext } from './EstablishmentsContext'
+import { useLocationContext } from './LocationContext'
 
-//const L = typeof window !== 'undefined' ? require('leaflet') : null;
+import { type Establishment } from '../types/types'
 
-import 'leaflet-routing-machine';
+const MapConsumer: React.FC<{ setMap: (map: L.Map) => void }> = ({
+  setMap,
+}) => {
+  const map = useMap()
+  useEffect(() => {
+    setMap(map)
+  }, [map, setMap])
+  return null
+}
 
-import { MapContainer, TileLayer, Marker, LayersControl } from 'react-leaflet';
-import 'leaflet/dist/leaflet.css';
-import 'leaflet-routing-machine';
-import 'leaflet-routing-machine/dist/leaflet-routing-machine.css';
-import { createClient } from '@/utils/supabase/client.ts';
-import { Popup } from 'react-leaflet';
+const initializeRoutingMachine = async () => {
+  if (typeof window !== 'undefined') {
+    await import('leaflet-routing-machine')
+    return true
+  }
+  return false
+}
 
-type Establishment = {
-  id: number;
-  name: string;
-  type: string;
-  latitude: number;
-  longitude: number;
-};
+const LocationsMap: React.FC = () => {
+  const { establishments, currentEstablishment } = useEstablishmentContext()
+  const { location } = useLocationContext()
 
-const LocationsMap = () => {
-  const [establishments, setLocations] = useState<Establishment[]>([]);
-  const [map, setMap] = useState<L.Map | null>(null);
-  const [routingMachine, setRoutingMachine] = useState<L.Routing.Control | null>(null);
+  const [map, setMap] = useState<L.Map | null>(null)
+  const routingMachineRef = useRef<L.Routing.Control | null>(null)
+  const [routingMachineLoaded, setRoutingMachineLoaded] = useState(false)
 
-  const getIcon = (type: string) => {
+  // Load routing machine on component mount
+  useEffect(() => {
+    const loadRoutingMachine = async () => {
+      const loaded = await initializeRoutingMachine()
+      setRoutingMachineLoaded(loaded)
+    }
+    void loadRoutingMachine()
+  }, [])
+
+  const getIcon = (type: string): L.Icon => {
     const icons: Record<string, string> = {
-      bakery: 'mapPinBakery.png',
-      cafe: 'mapPinCaffe.png',
-      restaurant: 'mapPinRestaurant.png',
-    };
-    
-    return L.icon({
-      iconUrl: icons[type.toLowerCase()] ?? 'defaultPin.png',
-      iconSize: [150, 150],
-      iconAnchor: [25, 50],
-      popupAnchor: [0, -50],
-    });
-  };
-
-  const fetchLocations = async () => {
-    const supabase = createClient();
-    const { data, error } = await supabase.from('establishments').select('*');
-
-    if (error) {
-      console.error('Greška pri preuzimanju lokacija:', error);
-      return;
+      bakery: '/mapPinBakery.png',
+      cafe: '/mapPinCaffe.png',
+      restaurant: '/mapPinRestaurant.png',
     }
 
-    setLocations(data);
-  };
-
-useEffect(() => {
-  void fetchLocations();
-}, []);
-
-
-
-useEffect(() => {
-  if (!map || establishments.length < 2) return;
-
-  if (routingMachine) {
-    map.removeControl(routingMachine);
-    setRoutingMachine(null);
+    return L.icon({
+      iconUrl: icons[type.toLowerCase()] ?? '/defaultPin.png',
+      iconSize: [150, 150], // Reduced size to be more reasonable
+      iconAnchor: [20, 40], // Adjusted to center the icon appropriately
+      popupAnchor: [0, 0],
+    })
   }
 
-  const routingControl = L.Routing.control({
-    waypoints: establishments.map(loc => L.latLng(loc.latitude, loc.longitude)),
-    lineOptions: { 
-      styles: [{ color: '#757de8', weight: 5 }], 
-      extendToWaypoints: true,
-      missingRouteTolerance: 10 
-    },
-    addWaypoints: false, 
-    show: false 
-  });
+  const calculateDirections = (isVisible: boolean): void => {
+    if (!map || !location || !currentEstablishment || !routingMachineLoaded)
+      return
 
-  routingControl.addTo(map);
-  setRoutingMachine(routingControl);
+    if (routingMachineRef.current) {
+      map.removeControl(routingMachineRef.current)
+      routingMachineRef.current = null
+    }
 
-  establishments.forEach(loc => {
-    L.marker([loc.latitude, loc.longitude], { icon: getIcon(loc.type) }).addTo(map);
-  });
+    map.eachLayer((layer) => {
+      if (layer instanceof L.Marker) {
+        map.removeLayer(layer)
+      }
+    })
 
-}, [map, establishments]);
+    const createMarker = (
+      i: number,
+      waypoint: L.Routing.Waypoint,
+      n: number
+    ) => {
+      // i is the waypoint index (0 = start, 1 = end for a simple route)
+      const icon =
+        i === 0 ? getIcon('default') : getIcon(currentEstablishment.type)
+      const title = i === 0 ? 'Your Location' : currentEstablishment.name
 
+      const marker = L.marker(waypoint.latLng, { icon })
+      marker.bindPopup(`<strong>${title}</strong>`)
 
-const updateRoute = () => {
-  if (routingMachine && establishments.length >= 2) {
-    routingMachine.setWaypoints(establishments.map(loc => L.latLng(loc.latitude, loc.longitude)));
+      return marker
+    }
+
+    const plan = new L.Routing.Plan(
+      [
+        L.latLng(location?.latitude ?? 0, location?.longitude ?? 0),
+        L.latLng(
+          currentEstablishment?.latitude ?? 0,
+          currentEstablishment?.longitude ?? 0
+        ),
+      ],
+      {
+        createMarker,
+        draggableWaypoints: false,
+        addWaypoints: isVisible,
+      }
+    )
+
+    const routingControl = L.Routing.control({
+      plan,
+      waypoints: [
+        L.latLng(location?.latitude ?? 0, location?.longitude ?? 0),
+        L.latLng(
+          currentEstablishment?.latitude ?? 0,
+          currentEstablishment?.longitude ?? 0
+        ),
+      ],
+      lineOptions: {
+        styles: [{ color: '#0000FF', weight: 5 }],
+        extendToWaypoints: true,
+        missingRouteTolerance: 10,
+      },
+      addWaypoints: isVisible,
+      show: isVisible,
+    })
+
+    routingControl.addTo(map)
+    routingMachineRef.current = routingControl
   }
-};
 
-const mapRef = useRef<L.Map | null>(null);
+  useEffect(() => {
+    if (!map) return
+
+    map.eachLayer((layer) => {
+      if (layer instanceof L.Marker) {
+        map.removeLayer(layer)
+      }
+    })
+
+    establishments.forEach((loc: Establishment) => {
+      L.marker([loc.latitude, loc.longitude], {
+        icon: getIcon(loc.type),
+      })
+        .bindPopup(`<strong>${loc.name}</strong><br />${loc.type}`)
+        .addTo(map)
+    })
+  }, [map, establishments])
+
+  useEffect(() => {
+    if (currentEstablishment && routingMachineLoaded) {
+      calculateDirections(true)
+    }
+  }, [currentEstablishment, routingMachineLoaded, location])
 
   return (
-    <>
-      <MapContainer
-        center={[44.533, 18.667]}
-        zoom={13}
-        style={{ height: '100vh', width: '100%' }}
-        whenReady={() => {
-          if (mapRef.current) return; 
-          mapRef.current = map; 
-          setMap(mapRef.current);
-  }}
-      >
-        <LayersControl position="topright">
-          <LayersControl.BaseLayer checked name="Mapa">
-            <TileLayer
-              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-            />
-          </LayersControl.BaseLayer>
-        </LayersControl>
-
-        {establishments.map(loc => (
-          <Marker key={loc.id} position={[loc.latitude, loc.longitude]} icon={getIcon(loc.type)}>
-            <Popup>
-              <strong>{loc.name}</strong>
-              <br />
-              {loc.type}
-            </Popup>
-          </Marker>
-        ))}
-      </MapContainer>
-    </>
-  );
-};
-
-export default LocationsMap;
-
-
-
-/*import Image from 'next/image'
-import MapImage from '../assets/Map.png'
-const LocationsMap = () => {
-  return (
-    <div className="ml-0 mt-0 h-screen overflow-hidden rounded-none object-cover sm:mt-5 md:ml-3 md:max-h-[900px] md:max-w-[680px] md:rounded-[20px] lg:ml-4 xl:ml-0 xl:mt-0">
-      <Image
-        src={MapImage}
-        width={undefined}
-        height={undefined}
-        alt="Image of map"
-        className="h-full w-full object-cover"
-      />
-    </div>
+    <MapContainer
+      center={[44.5387, 18.6753]}
+      zoom={15}
+      style={{ height: '100%', width: '100%', padding: 0 }}
+    >
+      <MapConsumer setMap={setMap} />
+      <LayersControl>
+        <LayersControl.BaseLayer checked name="Map">
+          <TileLayer
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          />
+        </LayersControl.BaseLayer>
+      </LayersControl>
+    </MapContainer>
   )
 }
 
 export default LocationsMap
-*/

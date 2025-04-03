@@ -1,34 +1,42 @@
 'use client'
 
 import AllLocationsDesktop from '@/components/AllLocationsDesktop'
+import { EstablishmentProvider } from '@/components/EstablishmentsContext'
+import { LocationProvider } from '@/components/LocationContext'
 import LocationMobile from '@/components/LocationMobile'
-//import LocationsMap from '@/components/LocationsMap'
+import LocationPermission from '@/components/LocationPermision'
 import MapFilterDesktop from '@/components/MapFilterDesktop'
 import MapFilterMobile from '@/components/MapFilterMobile'
 import Navbar from '@/components/Navbar'
 import { useSession } from 'next-auth/react'
-import dynamic from 'next/dynamic';
+import dynamic from 'next/dynamic'
 
 const LocationsMap = dynamic(() => import('@/components/LocationsMap'), {
-  ssr: false, 
-});
+  ssr: false,
+})
 
 const Map = () => {
   const { status } = useSession()
 
   if (status === 'loading') {
-    return <div>Loading...</div>
+    return (
+      <div className="flex h-screen w-full items-center justify-center">
+        <div className="loader"></div>
+      </div>
+    )
   }
 
   return (
-    <>
-      <Navbar/>
-      <MapFilterMobile />
-      <div className="mx-auto grid max-w-[1440px] grid-cols-1 md:grid-cols-[auto_1fr] lg:grid-cols-[auto_2fr_auto]">
-        <MapFilterDesktop />
-        <div className="absolute top-0 left-0 right-0 bottom-0 z-0 md:z-auto md:relative md:pt-[10px] pt-[140px] lg:max-w-[40vw] lg:w-full">
-          <LocationsMap />
-        </div>
+    <LocationProvider>
+      <LocationPermission />
+      <Navbar />
+      <EstablishmentProvider>
+        <MapFilterMobile />
+        <div className="mx-auto grid max-w-[1440px] grid-cols-1 md:grid-cols-[auto_1fr] lg:grid-cols-[auto_2fr_auto]">
+          <MapFilterDesktop />
+          <div className="absolute bottom-0 left-0 right-0 top-0 z-0 min-w-[-webkit-fill-available] overflow-hidden rounded-xl pt-[140px] md:relative md:z-auto md:pt-[10px] lg:w-full">
+            <LocationsMap />
+          </div>
           <LocationMobile
             img={
               'https://korpa.ba/restaurant_uploads/xPmRQhTtJ22lDRkP9J2FRimwfnmZxHiD.jpg'
@@ -47,9 +55,10 @@ const Map = () => {
               'https://korpa.ba/restaurant_uploads/xPmRQhTtJ22lDRkP9J2FRimwfnmZxHiD.jpg',
             ]}
           />
-        <AllLocationsDesktop />
-      </div>
-    </>
+          <AllLocationsDesktop />
+        </div>
+      </EstablishmentProvider>
+    </LocationProvider>
   )
 }
 

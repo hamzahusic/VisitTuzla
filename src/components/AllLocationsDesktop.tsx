@@ -1,6 +1,17 @@
+import { useEstablishmentContext } from './EstablishmentsContext'
 import LocationCard from './LocationCard'
 
 const AllLocationsDesktop = () => {
+  const { establishments, setCurrentEstablishment } = useEstablishmentContext()
+  console.log(establishments)
+
+  const isOpen = (time: string): boolean => {
+    if (new Date().getHours() > new Date('1970-01-01T' + time).getHours()) {
+      return false
+    }
+    return true
+  }
+
   return (
     <div className="hidden max-w-[400px] pl-[20px] pr-[25px] xl:block">
       <div className="mb-[18px] mt-[10px] flex items-start justify-between">
@@ -15,57 +26,33 @@ const AllLocationsDesktop = () => {
             className="border-none outline-none"
             defaultValue={'newest'}
           >
-            <option value="newest">newest</option>
             <option value="low_to_high">price lowest</option>
             <option value="high_to_low">price highest</option>
           </select>
         </div>
       </div>
       <div className="custom-scrollbar max-h-[700px] w-fit overflow-y-scroll pr-2">
-        <LocationCard
-          img={
-            'https://tztz.ba/ba/wp-content/uploads/2023/05/PANSION-HUKIC%CC%81-5.jpg'
-          }
-          name={'Pekara Hukic'}
-          address={'Gradska 57, Tuzla 75000'}
-          isOpen={true}
-          time={'until 10PM'}
-          rating={4.7}
-          price={10}
-        />
-        <LocationCard
-          img={
-            'https://korpa.ba/restaurant_uploads/xPmRQhTtJ22lDRkP9J2FRimwfnmZxHiD.jpg'
-          }
-          name={'Pekara Hukic'}
-          address={'Gradska 57, Tuzla 75000'}
-          isOpen={false}
-          time={'until 7AM'}
-          rating={3.9}
-          price={10}
-        />
-        <LocationCard
-          img={
-            'https://tuzlanski.ba/wp-content/uploads/2021/09/hukic-pizze-3-1.jpg'
-          }
-          name={'Pekara Hukic'}
-          address={'Gradska 57, Tuzla 75000'}
-          isOpen={true}
-          time={'until 10PM'}
-          rating={4.7}
-          price={10}
-        />
-        <LocationCard
-          img={
-            'https://tuzlanski.ba/wp-content/uploads/2021/09/hukic-pizze-5.jpg'
-          }
-          name={'Pekara Hukic'}
-          address={'Gradska 57, Tuzla 75000'}
-          isOpen={true}
-          time={'until 10PM'}
-          rating={4.7}
-          price={10}
-        />
+        {establishments.map((establishment) => (
+          <div
+            key={establishment.id}
+            onClick={() => setCurrentEstablishment(establishment)}
+          >
+            <LocationCard
+              img={String(establishment.images[0])}
+              name={establishment.name}
+              address={establishment.address}
+              isOpen={isOpen(establishment.close_time)}
+              time={
+                'until ' +
+                (isOpen(establishment.close_time)
+                  ? String(establishment.close_time).slice(0, 5) + 'PM'
+                  : String(establishment.open_time).slice(0, 5) + 'AM')
+              }
+              rating={establishment.rating}
+              price={establishment.average_price}
+            />
+          </div>
+        ))}
       </div>
     </div>
   )

@@ -1,6 +1,6 @@
 'use client'
 
-import { FormEvent, useState } from 'react'
+import { type FormEvent, useState } from 'react'
 import { createClient } from '@/utils/supabase/client'
 import SendButton from '@/components/sendButton'
 import Link from 'next/link'
