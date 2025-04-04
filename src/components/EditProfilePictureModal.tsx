@@ -1,5 +1,8 @@
 import { useState } from 'react'
-import supabase from '../supabaseClient' // Ensure correct path
+//import supabase from '../supabaseClient'
+import { createClient } from '../utils/supabase/client'
+
+const supabase = createClient()
 
 interface EditProfilePictureModalProps {
   userEmail: string
