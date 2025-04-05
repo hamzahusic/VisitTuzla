@@ -29,7 +29,7 @@ const initializeRoutingMachine = async () => {
 }
 
 const LocationsMap: React.FC = () => {
-  const { establishments, currentEstablishment } = useEstablishmentContext()
+  const { establishments, currentEstablishment, setEstablishmentsOverview } = useEstablishmentContext()
   const { location } = useLocationContext()
 
   const [map, setMap] = useState<L.Map | null>(null)
@@ -142,6 +142,9 @@ const LocationsMap: React.FC = () => {
         icon: getIcon(loc.type),
       })
         .bindPopup(`<strong>${loc.name}</strong><br />${loc.type}`)
+        .on('click', () => {
+          setEstablishmentsOverview(loc)
+        })
         .addTo(map)
     })
   }, [map, establishments])

@@ -18,7 +18,7 @@ const ModalContainer = ({
 }: ModalContainerProps) => {
   return (
     <div
-      className={`inset-0 z-[9999] flex items-center justify-center bg-gray-900 bg-opacity-50 ${modalState ? 'fixed' : 'hidden'}`}
+      className={`px-[10px] inset-0 z-[9999] flex items-center justify-center bg-gray-900 bg-opacity-50 ${modalState ? 'fixed' : 'hidden'}`}
     >
       <div className="w-fit rounded-2xl bg-white p-5">
         <div className="flex w-full items-center justify-between">
