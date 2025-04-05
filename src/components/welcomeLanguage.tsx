@@ -12,7 +12,7 @@ const LanguageSelector = () => {
   }
 
   const navigateToGetAround = () => {
-    window.location.href = '/getaround' // Redirect to the Get Around page
+    window.location.href = '/get-around' // Redirect to the Get Around page
   }
 
   return (
