@@ -46,7 +46,7 @@ const LocationMobile = ({
 
   return (
     <div
-      className={`fixed bottom-0 left-0 right-0 shadow shadow-black ${isLocationView ? 'max-h-fit' : 'max-h-[100px]'} rounded-[20px_20px_0_0] bg-white p-5 transition-all duration-300 ease-in-out md:hidden`}
+      className={`fixed bottom-0 left-0 right-0 shadow shadow-black ${isLocationView ? 'max-h-fit' : 'max-h-[100px]'} rounded-[20px_20px_0_0] bg-white p-5 transition-all duration-300 ease-in-out dark:bg-slate-800 md:hidden`}
     >
       <button className="flex items-center gap-2" onClick={setMobileView}>
         <Image
@@ -54,7 +54,7 @@ const LocationMobile = ({
           width={20}
           height={20}
           alt="Open location"
-          className={`${isLocationView ? '-rotate-90' : 'rotate-90'}`}
+          className={`${isLocationView ? '-rotate-90' : 'rotate-90'} dark:invert`}
         />
         {isLocationView ? 'Close' : 'Open'}
       </button>
@@ -101,13 +101,19 @@ const LocationMobile = ({
         </div>
         <div>
           <button
-            className={`embla__prev absolute left-[10px] top-[55%] rounded-full border border-black/50 bg-white p-[12px_14px_12px_12px] ${isLocationView ? 'block' : 'hidden'}`}
+            className={`embla__prev absolute left-[10px] top-[55%] rounded-full border border-black/50 bg-white p-[12px_14px_12px_12px] ${isLocationView ? 'block' : 'hidden'} dark:border-white/30 dark:bg-white/20`}
             onClick={scrollPrev}
           >
-            <Image src={Arrow} width={30} height={30} alt="Arrow icon left" />
+            <Image
+              src={Arrow}
+              width={30}
+              height={30}
+              alt="Arrow icon left"
+              className="dark:invert"
+            />
           </button>
           <button
-            className={`embla__next absolute right-[10px] top-[55%] rounded-full border border-black/50 bg-white p-[12px_12px_12px_14px] ${isLocationView ? 'block' : 'hidden'}`}
+            className={`embla__next absolute right-[10px] top-[55%] rounded-full border border-black/50 bg-white p-[12px_12px_12px_14px] ${isLocationView ? 'block' : 'hidden'} dark:border-white/30 dark:bg-white/20`}
             onClick={scrollNext}
           >
             <Image
@@ -115,7 +121,7 @@ const LocationMobile = ({
               width={30}
               height={30}
               alt="Arrow icon right"
-              className="rotate-180"
+              className="rotate-180 dark:invert"
             />
           </button>
         </div>
@@ -128,7 +134,7 @@ const LocationMobile = ({
           width={15}
           height={15}
           alt="Open comments icon"
-          className="-rotate-90"
+          className="-rotate-90 dark:invert"
         />
       </button>
 
