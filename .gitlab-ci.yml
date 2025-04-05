@@ -48,11 +48,10 @@ deploy:
   stage: deploy
   environment:
     name: production
-    # url: https://your-url-here.com
+    url: https://visit-tuzla.netlify.app
   only:
     - main
   script:
-    # - npm install netlify-cli -g
-    # - pnpm install --frozen-lockfile
-    # - netlify deploy --site $NETLIFY_SITE_ID --auth $NETLIFY_AUTH_TOKEN --prod --build
-    - echo "App deployed is deactivated."
+    - npm install netlify-cli -g
+    - pnpm install --frozen-lockfile
+    - netlify deploy --site $NETLIFY_SITE_ID --auth $NETLIFY_AUTH_TOKEN --prod --build
