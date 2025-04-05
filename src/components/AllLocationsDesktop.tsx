@@ -2,7 +2,7 @@ import { useEstablishmentContext } from './EstablishmentsContext'
 import LocationCard from './LocationCard'
 
 const AllLocationsDesktop = () => {
-  const { establishments, setCurrentEstablishment } = useEstablishmentContext()
+  const { establishments, setEstablishmentsOverview } = useEstablishmentContext()
   console.log(establishments)
 
   const isOpen = (time: string): boolean => {
@@ -35,7 +35,7 @@ const AllLocationsDesktop = () => {
         {establishments.map((establishment) => (
           <div
             key={establishment.id}
-            onClick={() => setCurrentEstablishment(establishment)}
+            onClick={() => setEstablishmentsOverview(establishment)}
           >
             <LocationCard
               img={String(establishment.images[0])}
