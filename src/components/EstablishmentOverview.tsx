@@ -2,7 +2,7 @@
 
 import useEmblaCarousel from "embla-carousel-react";
 import Arrow from '@/assets/icons/arrow-white.png'
-import NavigationIcon from '@/assets/icons/Navigation.svg'
+import NavigationIcon from '@/assets/icons/Navigation.png'
 import { useCallback } from "react";
 import Image from "next/image";
 import { useEstablishmentContext } from "./EstablishmentsContext";
@@ -40,7 +40,7 @@ const   EstablishmentOverview = () => {
                                     <div className="embla__container">
                                         {
                                         establishmentOverview.images.map((establishment) => (
-                                                <div className="embla__slide">
+                                                <div className="embla__slide" key={establishment + new Date().getMilliseconds()}>
                                                     <img src={establishment} alt="establishment image" />
                                                 </div>
                                             ))
