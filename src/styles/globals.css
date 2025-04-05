@@ -35,3 +35,40 @@
   flex: 0 0 100%;
   min-width: 0;
 }
+
+/*Custom loader*/
+.loader {
+  --size: 2em;
+  --color: currentcolor;
+  --ghost-opacity: 0.1;
+  --ghost-color: color-mix(
+    in srgb,
+    currentcolor calc(var(--ghost-opacity) * 100%),
+    transparent
+  );
+  animation: loader var(--speed, 0.5s) infinite linear;
+  --_border-width: calc(var(--size) * 0.172);
+  position: relative;
+  display: inline-block;
+  width: var(--size);
+  aspect-ratio: 1;
+  border: var(--_border-width) solid;
+  border-color: var(--color) var(--ghost-color) var(--ghost-color) var(--color);
+  border-radius: 100%;
+}
+.loader::after {
+  content: '';
+  position: absolute;
+  background: var(--color);
+  width: var(--_border-width);
+  border-radius: 100%;
+}
+
+@keyframes loader {
+  0% {
+    rotate: 0deg;
+  }
+  100% {
+    rotate: 360deg;
+  }
+}
