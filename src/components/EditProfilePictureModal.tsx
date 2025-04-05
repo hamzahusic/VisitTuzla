@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-//import supabase from '../supabaseClient'
 import { createClient } from '../utils/supabase/client'
 
 const supabase = createClient()
@@ -28,7 +27,7 @@ const EditProfilePictureModal = ({
     setUploading(true)
     const filePath = `user_images/${userEmail}-${Date.now()}`
 
-    // Upload file to Supabase Storage
+    // Upload sliku na supabaye
     const { data, error } = await supabase.storage
       .from('images')
       .upload(filePath, file, { upsert: true })
@@ -39,10 +38,9 @@ const EditProfilePictureModal = ({
       return
     }
 
-    // Construct the image URL
     const newImgUrl = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/images/${filePath}`
 
-    // Update database
+    // Update bazu
     const { error: updateError, data: updatedUser } = await supabase
       .from('users')
       .update({ img: newImgUrl })
@@ -79,7 +77,6 @@ const EditProfilePictureModal = ({
 
     console.log('Generated Image URL:', newImgUrl)
 
-    // Update UI
     onUpdate(newImgUrl)
     setUploading(false)
     onClose()

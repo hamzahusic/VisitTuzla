@@ -9,7 +9,7 @@ interface UserData {
   isDropdownOpen: boolean
   img?: string
   name: string
-  email: string // Added email for profile picture update
+  email: string
   signOut: () => void
 }
 
@@ -142,7 +142,6 @@ const UserProfile = ({
         </div>
       )}
 
-      {/* Edit Profile Picture Modal */}
       {isModalOpen && (
         <EditProfilePictureModal
           userEmail={email}
