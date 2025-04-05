@@ -26,8 +26,8 @@ const EditProfilePictureModal = ({
 
     setUploading(true)
     const filePath = `user_images/${userEmail}-${Date.now()}`
+    console.log('email:', userEmail)
 
-    // Upload sliku na supabaye
     const { data, error } = await supabase.storage
       .from('images')
       .upload(filePath, file, { upsert: true })
@@ -40,12 +40,11 @@ const EditProfilePictureModal = ({
 
     const newImgUrl = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/images/${filePath}`
 
-    // Update bazu
-    const { error: updateError, data: updatedUser } = await supabase
+    const { data: updatedUser, error: updateError } = await supabase
       .from('users')
       .update({ img: newImgUrl })
       .eq('email', userEmail)
-      .select('*')
+      .select()
 
     if (updateError) {
       console.error('Database update error:', updateError)
@@ -53,9 +52,6 @@ const EditProfilePictureModal = ({
       console.log('Updated user:', updatedUser)
     }
 
-    //dodajem ovo
-
-    // Fetch the user again to confirm update
     const { data: refreshedUser, error: fetchError } = await supabase
       .from('users')
       .select('img')
@@ -66,8 +62,6 @@ const EditProfilePictureModal = ({
     } else {
       console.log('Updated img column value:', refreshedUser)
     }
-
-    // kraj dodavanja
 
     if (updateError) {
       console.error('Database update error:', updateError)
@@ -83,7 +77,7 @@ const EditProfilePictureModal = ({
   }
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
       <div className="rounded-md bg-white p-5 shadow-lg">
         <h2 className="text-lg font-semibold">Edit Profile Picture</h2>
         <input

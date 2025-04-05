@@ -8,7 +8,9 @@ const emergencyNumbers = [
 const EmergencyNumbers = () => {
   return (
     <div className="rounded-lg bg-white p-4 lg:w-[60%]">
-      <h2 className="mb-6 text-2xl font-bold">Emergency numbers</h2>
+      <h2 className="mb-6 whitespace-nowrap text-2xl font-bold">
+        Emergency numbers
+      </h2>
       {emergencyNumbers.map((item, index) => (
         <div key={item.number}>
           {index > 0 && <hr className="mb-2 border-t border-gray-300" />}

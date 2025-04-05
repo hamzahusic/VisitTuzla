@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useState } from 'react'
 import EditProfilePictureModal from './EditProfilePictureModal'
+import EditUsernameModal from './EditUsernameModal'
 
 interface UserData {
   toggleDropdown: () => void
@@ -21,10 +22,12 @@ const UserProfile = ({
   email,
   signOut,
 }: UserData) => {
-  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [isProfileModalOpen, setIsProfileModalOpen] = useState(false)
+  const [isUsernameModalOpen, setIsUsernameModalOpen] = useState(false)
   const [profileImg, setProfileImg] = useState(img)
+  const [userName, setUserName] = useState(name)
 
-  const default_img: string[] = name.split(' ')
+  const default_img: string[] = userName.split(' ')
   const img_initials =
     (default_img[0]?.substring(0, 1) ?? '') +
     (default_img[1]?.substring(0, 1) ?? '')
@@ -33,7 +36,7 @@ const UserProfile = ({
     <div className="relative flex cursor-pointer items-center space-x-2">
       {profileImg ? (
         <img
-          src={profileImg}
+          src={profileImg || '/placeholder.svg'}
           alt="User profile image"
           className="h-12 w-12 rounded-full border-2 border-black/50 object-cover object-top"
         />
@@ -42,7 +45,7 @@ const UserProfile = ({
           <p className="text-xl font-semibold text-white">{img_initials}</p>
         </div>
       )}
-      <span className="hidden text-[17px] sm:block">{name ? name : ''}</span>
+      <span className="hidden text-[17px] sm:block">{userName}</span>
       <img
         src="/settings.png"
         alt="Settings"
@@ -56,7 +59,7 @@ const UserProfile = ({
           <div className="flex items-center space-x-2 px-4 py-2 font-bold text-gray-800">
             {profileImg ? (
               <img
-                src={profileImg}
+                src={profileImg || '/placeholder.svg'}
                 alt="User profile image"
                 className="h-8 w-8 rounded-full border-2 border-black/50 object-cover object-top"
               />
@@ -67,25 +70,25 @@ const UserProfile = ({
                 </p>
               </div>
             )}
-            <span>{name ? name : ''}</span>
+            <span>{userName}</span>
           </div>
           <hr className="mx-4 mb-2 border-gray-300" />
           <ul className="space-y-1">
             <li>
               <button
-                onClick={() => setIsModalOpen(true)}
+                onClick={() => setIsProfileModalOpen(true)}
                 className="block w-full px-4 py-2 text-left hover:bg-gray-100"
               >
                 Edit profile picture
               </button>
             </li>
             <li>
-              <Link
-                href="#"
-                className="block cursor-pointer px-4 py-2 hover:bg-gray-100"
+              <button
+                onClick={() => setIsUsernameModalOpen(true)}
+                className="block w-full px-4 py-2 text-left hover:bg-gray-100"
               >
                 Edit username
-              </Link>
+              </button>
             </li>
             <hr className="mx-4 my-2 border-gray-300" />
             <li>
@@ -142,11 +145,20 @@ const UserProfile = ({
         </div>
       )}
 
-      {isModalOpen && (
+      {isProfileModalOpen && (
         <EditProfilePictureModal
           userEmail={email}
-          onClose={() => setIsModalOpen(false)}
+          onClose={() => setIsProfileModalOpen(false)}
           onUpdate={(newImgUrl) => setProfileImg(newImgUrl)}
+        />
+      )}
+
+      {isUsernameModalOpen && (
+        <EditUsernameModal
+          userEmail={email}
+          currentName={userName}
+          onClose={() => setIsUsernameModalOpen(false)}
+          onUpdate={(newName) => setUserName(newName)}
         />
       )}
     </div>
