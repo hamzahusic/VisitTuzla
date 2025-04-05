@@ -5,7 +5,7 @@ import BackToLoginLink from '@/components/backToLogin'
 
 const ForgotPassword = () => {
   return (
-    <div className="mt-0 flex h-screen flex-col items-center justify-center bg-gray-100 pt-0">
+    <div className="mt-0 flex h-screen flex-col items-center justify-center pt-0">
       {/* Logo u gornjem lijevom uglu */}
       <div className="absolute left-4 top-4">
         <Logo />
