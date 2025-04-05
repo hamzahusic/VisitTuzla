@@ -1,69 +1,57 @@
-import Link from 'next/link'
+'use client'
 
-export default function HomePage() {
+import '@/styles/globals.css'
+import Image from 'next/image'
+import WelcomeImage from '@/assets/welcome_image.jpg'
+import RoundedLogoBox from '@/components/welcomeLogo'
+import LanguageSelector from '@/components/welcomeLanguage'
+import BigText from '@/components/welcomeText'
+import Register from '@/components/welcomeRegister'
+import Login from '@/components/welcomeLogin'
+import Map from '@/components/welcomeGoToMap'
+import Footer from '@/components/welcomeFooter'
+
+const Welcome = () => {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-[#2e026d] to-[#15162c] text-white">
-      <div className="container flex flex-col items-center justify-center gap-12 px-4 py-16">
-        <h1 className="text-5xl font-extrabold tracking-tight text-white sm:text-[5rem]">
-          Create <span className="text-[hsl(280,100%,70%)]">T3</span> App
-        </h1>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-8">
-          <Link
-            className="flex max-w-xs flex-col gap-4 rounded-xl bg-white/10 p-4 text-white hover:bg-white/20"
-            href="https://create.t3.gg/en/usage/first-steps"
-            target="_blank"
-          >
-            <h3 className="text-2xl font-bold">First Steps →</h3>
-            <div className="text-lg">
-              Just the basics - Everything you need to know to set up your
-              database and authentication.
-            </div>
-          </Link>
-          <div className="grid gap-2">
-            <Link href="/login" className="rounded-md bg-white p-3 text-black">
-              Go to Login
-            </Link>
-            <Link
-              href="/register"
-              className="rounded-md bg-white p-3 text-black"
-            >
-              Go to Register
-            </Link>
-            <Link
-              href="/get-around"
-              className="rounded-md bg-white p-3 text-black"
-            >
-              Go to Get Around Page
-            </Link>
-            <Link href="/map" className="rounded-md bg-white p-3 text-black">
-              Go to Map Page
-            </Link>
-            <Link
-              href="/welcome"
-              className="rounded-md bg-white p-3 text-black"
-            >
-              Go to Welcome Page
-            </Link>
-            <Link
-              href="/forgot-password"
-              className="rounded-md bg-white p-3 text-black"
-            >
-              Go to ForgotPassword Page
-            </Link>
-          </div>
-          <Link
-            className="flex max-w-xs flex-col gap-4 rounded-xl bg-white/10 p-4 text-white hover:bg-white/20"
-            href="https://create.t3.gg/en/introduction"
-            target="_blank"
-          >
-            <h3 className="text-2xl font-bold">Documentation →</h3>
-            <div className="text-lg">
-              Learn more about Create T3 App, the libraries it uses, and how to
-              deploy it.
-            </div>
-          </Link>
+    <div className="relative flex h-screen w-screen flex-col justify-between">
+      {/* Pozadinska slika */}
+      <Image
+        src={WelcomeImage}
+        alt="Welcome background"
+        layout="fill"
+        objectFit="cover"
+        quality={100}
+        className="z-0"
+      />
+      <div className="z-5 absolute inset-0 bg-gray-800 bg-opacity-50"></div>
+
+      <div className="relative z-50">
+        <RoundedLogoBox />
+        <LanguageSelector />
+      </div>
+      <div className="absolute z-10 flex space-x-4">
+        <BigText />
+
+        <div className="absolute left-1/2 top-[30%] flex hidden -translate-x-1/2 transform space-x-4 md:block">
+          <Register />
+          <Login />
+        </div>
+        <div className="absolute left-1/2 top-[20%] flex -translate-x-1/2 transform flex-col items-center space-y-4 md:hidden">
+          <Register />
+          <Login />
+        </div>
+        <div className="bottom-50 absolute left-1/2 top-[75%] flex hidden -translate-x-1/2 transform space-y-0 md:block">
+          <Map />
+        </div>
+        <div className="bottom-50 absolute left-1/2 top-[73%] flex -translate-x-1/2 transform space-y-0 py-10 md:hidden">
+          <Map />
+        </div>
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 transform">
+          <Footer />
         </div>
       </div>
-    </main>
+    </div>
   )
 }
+
+export default Welcome
