@@ -15,7 +15,7 @@ const InformationCard: React.FC<InformationCardProps> = ({
 }) => {
   return (
     <div
-      className="flex cursor-pointer items-center rounded-b-2xl rounded-t-2xl bg-gray-200 p-4 shadow-md"
+      className="flex cursor-pointer items-center rounded-b-2xl rounded-t-2xl bg-gray-200 p-4 shadow-md dark:bg-white/10"
       onClick={onClick}
     >
       <img src={iconSrc} alt={`${title} Icon`} className="h-13 w-13 mr-4" />
