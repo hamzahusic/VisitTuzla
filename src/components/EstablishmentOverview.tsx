@@ -104,7 +104,8 @@ const EstablishmentOverview = () => {
               {/*#ffdf00*/}
               {session ? (
                 <div className="inline-flex items-center gap-2">
-                  <p>Leave star review :</p> <Review />
+                  <p>Leave star review :</p>{' '}
+                  <Review post={establishmentOverview} />
                 </div>
               ) : (
                 <ReviewBlur />
@@ -114,7 +115,7 @@ const EstablishmentOverview = () => {
         </div>
         {/* Comments*/}
         <div className="max-w-[422px] pt-[32px]">
-          <PostComments />
+          <PostComments post={establishmentOverview} />
         </div>
       </div>
       <div className="mt-3 flex justify-end md:mt-0">

@@ -19,8 +19,8 @@ type LocationContextType = {
   setEstablishments: Dispatch<SetStateAction<Establishment[]>>
   currentEstablishment: undefined | Establishment
   setCurrentEstablishment: Dispatch<SetStateAction<Establishment | undefined>>
-  establishmentOverview : Establishment | undefined
-  setEstablishmentsOverview : Dispatch<SetStateAction<Establishment | undefined>>
+  establishmentOverview: Establishment | undefined
+  setEstablishmentsOverview: Dispatch<SetStateAction<Establishment | undefined>>
 }
 
 // Create the context
@@ -32,9 +32,11 @@ const EstablishmentContext = createContext<LocationContextType | undefined>(
 export function EstablishmentProvider({ children }: { children: ReactNode }) {
   const [establishments, setEstablishments] = useState<Establishment[]>([])
   const [currentEstablishment, setCurrentEstablishment] = useState<
-    Establishment | undefined 
+    Establishment | undefined
   >(undefined)
-  const [establishmentOverview, setEstablishmentsOverview] = useState<Establishment | undefined>(undefined)
+  const [establishmentOverview, setEstablishmentsOverview] = useState<
+    Establishment | undefined
+  >(undefined)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -121,11 +123,16 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
         currentEstablishment,
         setCurrentEstablishment,
         establishmentOverview,
-        setEstablishmentsOverview
+        setEstablishmentsOverview,
       }}
     >
-      <ModalContainer modalState={establishmentOverview ? true : false} closeModal={() => setEstablishmentsOverview(undefined)} modalTitle='Location Details' modalIcon='/map-marker.png'>
-        <EstablishmentOverview/>
+      <ModalContainer
+        modalState={establishmentOverview ? true : false}
+        closeModal={() => setEstablishmentsOverview(undefined)}
+        modalTitle="Location Details"
+        modalIcon="/map-marker.png"
+      >
+        <EstablishmentOverview />
       </ModalContainer>
       {children}
     </EstablishmentContext.Provider>

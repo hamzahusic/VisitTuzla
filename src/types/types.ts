@@ -12,3 +12,15 @@ export type Establishment = {
   images: string[]
   rating: number
 }
+
+export interface CommentUser {
+  first_name: string
+  last_name: string
+  img: string | null
+}
+
+export interface Comments {
+  id: number
+  content: string
+  users: CommentUser
+}
