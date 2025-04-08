@@ -34,7 +34,7 @@ const Map = () => {
         <MapFilterMobile />
         <div className="mx-auto grid max-w-[1440px] grid-cols-1 md:grid-cols-[auto_1fr] lg:grid-cols-[auto_2fr_auto]">
           <MapFilterDesktop />
-          <div className="absolute bottom-0 left-0 right-0 top-0 z-0 min-w-[-webkit-fill-available] overflow-hidden rounded-xl pt-[140px] md:relative md:z-auto md:pt-[10px] lg:w-full">
+          <div className="min-w-[-webkit-fill-available] md:overflow-hidden rounded-xl z-50 w-full h-screen md:h-full">
             <LocationsMap />
           </div>
           <LocationMobile

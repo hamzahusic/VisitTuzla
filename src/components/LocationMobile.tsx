@@ -46,7 +46,7 @@ const LocationMobile = ({
 
   return (
     <div
-      className={`fixed bottom-0 left-0 right-0 shadow shadow-black ${isLocationView ? 'max-h-fit' : 'max-h-[100px]'} rounded-[20px_20px_0_0] bg-white p-5 transition-all duration-300 ease-in-out md:hidden`}
+      className={`fixed bottom-0 left-0 right-0 shadow shadow-black ${isLocationView ? 'max-h-fit' : 'max-h-[100px]'} rounded-[20px_20px_0_0] bg-white p-5 transition-all duration-300 ease-in-out md:hidden z-[999]`}
     >
       <button className="flex items-center gap-2" onClick={setMobileView}>
         <Image
