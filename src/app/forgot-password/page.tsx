@@ -7,7 +7,7 @@ const ForgotPassword = () => {
   return (
     <div className="mt-0 flex h-screen flex-col items-center justify-center pt-0">
       {/* Logo u gornjem lijevom uglu */}
-      <div className="absolute left-4 top-4">
+      <div className="absolute top-4 items-center">
         <Logo />
       </div>
 

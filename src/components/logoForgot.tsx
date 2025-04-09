@@ -4,7 +4,7 @@ import LogoDark from '@/assets/icons/welcome_logo.png'
 
 const Logo = () => {
   return (
-    <div className="ml-16 md:ml-0">
+    <div className="md:ml-0">
       {/* Light mode logo */}
       <Image
         src={LogoLight}
