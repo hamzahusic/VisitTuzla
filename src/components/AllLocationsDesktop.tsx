@@ -1,9 +1,13 @@
+import { createClient } from '@/utils/supabase/client'
 import { useEstablishmentContext } from './EstablishmentsContext'
 import LocationCard from './LocationCard'
 
+const supabase = createClient
+
 const AllLocationsDesktop = () => {
-  const { establishments, setCurrentEstablishment } = useEstablishmentContext()
-  console.log(establishments)
+  const { filteredEstablishments, setCurrentEstablishment } = useEstablishmentContext()
+  console.log(filteredEstablishments)
+
 
   const isOpen = (time: string): boolean => {
     if (new Date().getHours() > new Date('1970-01-01T' + time).getHours()) {
@@ -11,6 +15,7 @@ const AllLocationsDesktop = () => {
     }
     return true
   }
+
 
   return (
     <div className="hidden max-w-[400px] pl-[20px] pr-[25px] xl:block">
@@ -20,33 +25,25 @@ const AllLocationsDesktop = () => {
           <label htmlFor="sort" className="font-bold">
             Sort by
           </label>
-          <select
-            name="sort"
-            id="sort"
-            className="border-none outline-none"
-            defaultValue={'newest'}
-          >
+          <select name="sort" id="sort" className="border-none outline-none" defaultValue={"newest"}>
             <option value="low_to_high">price lowest</option>
             <option value="high_to_low">price highest</option>
           </select>
         </div>
       </div>
       <div className="custom-scrollbar max-h-[700px] w-fit overflow-y-scroll pr-2">
-        {establishments.map((establishment) => (
-          <div
-            key={establishment.id}
-            onClick={() => setCurrentEstablishment(establishment)}
-          >
+        {filteredEstablishments.map((establishment) => (
+          <div key={establishment.id} onClick={() => setCurrentEstablishment(establishment)}>
             <LocationCard
               img={String(establishment.images[0])}
               name={establishment.name}
               address={establishment.address}
               isOpen={isOpen(establishment.close_time)}
               time={
-                'until ' +
+                "until " +
                 (isOpen(establishment.close_time)
-                  ? String(establishment.close_time).slice(0, 5) + 'PM'
-                  : String(establishment.open_time).slice(0, 5) + 'AM')
+                  ? String(establishment.close_time).slice(0, 5) + "PM"
+                  : String(establishment.open_time).slice(0, 5) + "AM")
               }
               rating={establishment.rating}
               price={establishment.average_price}

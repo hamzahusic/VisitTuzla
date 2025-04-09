@@ -1,7 +1,7 @@
-'use client'
+"use client"
 
-import { type Establishment } from '@/types/types'
-import { createClient } from '@/utils/supabase/client'
+import type { Establishment } from "@/types/types"
+import { createClient } from "@/utils/supabase/client"
 import {
   createContext,
   useContext,
@@ -10,26 +10,27 @@ import {
   type Dispatch,
   type SetStateAction,
   useEffect,
-} from 'react'
+} from "react"
 
 type LocationContextType = {
   establishments: Establishment[]
+  filteredEstablishments: Establishment[]
   setEstablishments: Dispatch<SetStateAction<Establishment[]>>
   currentEstablishment: undefined | Establishment
   setCurrentEstablishment: Dispatch<SetStateAction<Establishment | undefined>>
+  selectedType: string | null
+  setSelectedType: Dispatch<SetStateAction<string | null>>
 }
 
 // Create the context
-const EstablishmentContext = createContext<LocationContextType | undefined>(
-  undefined
-)
+const EstablishmentContext = createContext<LocationContextType | undefined>(undefined)
 
 // Provider component
 export function EstablishmentProvider({ children }: { children: ReactNode }) {
   const [establishments, setEstablishments] = useState<Establishment[]>([])
-  const [currentEstablishment, setCurrentEstablishment] = useState<
-    Establishment | undefined
-  >(undefined)
+  const [filteredEstablishments, setFilteredEstablishments] = useState<Establishment[]>([])
+  const [currentEstablishment, setCurrentEstablishment] = useState<Establishment | undefined>(undefined)
+  const [selectedType, setSelectedType] = useState<string | null>(null)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -38,7 +39,7 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
       try {
         const supabase = createClient()
         const { data, error } = await supabase
-          .from('establishments')
+          .from("establishments")
           .select(
             `
             id,
@@ -55,7 +56,7 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
                 type,
                 content
             )
-            `
+            `,
           )
           .abortSignal(controller.signal)
 
@@ -63,18 +64,15 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
 
         const establishments = data.map((establishment) => {
           const images = establishment.establishment_resources
-            .filter((resource) => resource.type === 'image')
+            .filter((resource) => resource.type === "image")
             .map((resource) => String(resource.content))
 
           const ratings = establishment.establishment_resources
-            .filter((resource) => resource.type === 'rating')
+            .filter((resource) => resource.type === "rating")
             .map((resource) => Number(resource.content))
 
           const averageRating =
-            ratings.length > 0
-              ? ratings.reduce((acc, rating) => acc + rating, 0) /
-                ratings.length
-              : 0
+            ratings.length > 0 ? ratings.reduce((acc, rating) => acc + rating, 0) / ratings.length : 0
 
           return {
             id: establishment.id as number,
@@ -93,10 +91,11 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
         })
 
         setEstablishments(establishments)
-        console.log('Fetched')
+        setFilteredEstablishments(establishments) // Initialize filtered establishments with all establishments
+        console.log("Fetched")
       } catch (error) {
-        if (error instanceof Error && error.name !== 'AbortError') {
-          console.error('Error fetching establishments:', error)
+        if (error instanceof Error && error.name !== "AbortError") {
+          console.error("Error fetching establishments:", error)
         }
       }
     }
@@ -108,13 +107,28 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
+  // Filter establishments when selectedType changes
+  useEffect(() => {
+    if (selectedType) {
+      const filtered = establishments.filter(
+        (establishment) => establishment.type.toLowerCase() === selectedType.toLowerCase(),
+      )
+      setFilteredEstablishments(filtered)
+    } else {
+      setFilteredEstablishments(establishments)
+    }
+  }, [selectedType, establishments])
+
   return (
     <EstablishmentContext.Provider
       value={{
         establishments,
+        filteredEstablishments,
         setEstablishments,
         currentEstablishment,
         setCurrentEstablishment,
+        selectedType,
+        setSelectedType,
       }}
     >
       {children}
@@ -126,9 +140,7 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
 export function useEstablishmentContext() {
   const context = useContext(EstablishmentContext)
   if (context === undefined) {
-    throw new Error(
-      'useEstablishmentContext must be used within a LocationProvider'
-    )
+    throw new Error("useEstablishmentContext must be used within a LocationProvider")
   }
   return context
 }
