@@ -29,7 +29,7 @@ const initializeRoutingMachine = async () => {
 }
 
 const LocationsMap: React.FC = () => {
-  const { filteredEstablishments, currentEstablishment } = useEstablishmentContext()
+  const { filteredEstablishments, currentEstablishment, selectedType } = useEstablishmentContext()
   const { location } = useLocationContext()
 
   const [map, setMap] = useState<L.Map | null>(null)
@@ -140,9 +140,12 @@ const LocationsMap: React.FC = () => {
       }
     })
 
-    if (filteredEstablishments.length === 0) {
-      return
-    }
+    //if (filteredEstablishments.length === 0) {
+    //  return
+    //}
+    
+    if (!selectedType) return
+
 
     filteredEstablishments.forEach((loc: Establishment) => {
       L.marker([loc.latitude, loc.longitude], {
