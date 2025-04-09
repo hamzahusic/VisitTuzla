@@ -24,7 +24,7 @@ const Navbar = () => {
     <nav className="mx-auto flex max-w-[1440px] items-center gap-[10px] px-2 pb-[18px] pt-[13px] lg:gap-[19px] lg:px-5 lg:pb-[25px] lg:pt-[15px] z-[300]">
       <div className="flex flex-1 items-center gap-2">
         <Image src={logo} width={40} height={41} alt="Visit Tuzla logo" />
-        <div className="flex flex-1 items-center gap-2 rounded-[20px] border border-black/20 bg-black/5 px-3 py-2 md:px-4 md:py-[10px]">
+        <div className="flex flex-1 items-center gap-2 rounded-[20px] border border-black/20 bg-black/5 px-3 py-2 md:px-4 md:py-[10px] z-50">
           <Image src={search} width={22} height={22} alt="Search icon" />
           <input
             type="search"
@@ -34,7 +34,7 @@ const Navbar = () => {
           />
         </div>
       </div>
-      <button className="hidden rounded-full border border-black/20 bg-black/5 p-[10px] sm:block">
+      <button className="hidden rounded-full border border-black/20 bg-black/5 p-[10px] sm:block z-50">
         <Image src={light} width={25} height={25} alt="Light mode icon" />
       </button>
       {!session?.user ? (

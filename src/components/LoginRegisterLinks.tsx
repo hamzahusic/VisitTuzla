@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 const LoginAndRegisterLinks = () => {
   return (
-    <div className="flex items-center gap-[10px] text-[17px] lg:gap-4">
+    <div className="flex items-center gap-[10px] text-[17px] lg:gap-4 z-50">
       <Link href={'/login'}>Login</Link>
       <Link
         href={'/register'}

@@ -1,8 +1,6 @@
-import { createClient } from '@/utils/supabase/client'
 import { useEstablishmentContext } from './EstablishmentsContext'
 import LocationCard from './LocationCard'
 
-const supabase = createClient
 
 const AllLocationsDesktop = () => {
   const { filteredEstablishments, setCurrentEstablishment } = useEstablishmentContext()
