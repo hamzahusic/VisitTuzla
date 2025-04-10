@@ -40,10 +40,10 @@ const Welcome = () => {
           <Register />
           <Login />
         </div>
-        <div className="bottom-50 absolute left-1/2 top-[75%] flex hidden -translate-x-1/2 transform space-y-0 md:block">
+        <div className="absolute bottom-[12%] left-1/2 flex hidden -translate-x-1/2 transform space-y-0 md:block">
           <Map />
         </div>
-        <div className="bottom-50 absolute left-1/2 top-[73%] flex -translate-x-1/2 transform space-y-0 py-10 md:hidden">
+        <div className="absolute left-1/2 top-[73%] flex -translate-x-1/2 transform space-y-0 py-10 md:hidden">
           <Map />
         </div>
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 transform">
