@@ -1,16 +1,11 @@
+import { isOpen } from '@/utils/calculateIsOpen'
 import { useEstablishmentContext } from './EstablishmentsContext'
 import LocationCard from './LocationCard'
 
 const AllLocationsDesktop = () => {
-  const { establishments, setEstablishmentsOverview } = useEstablishmentContext()
+  const { establishments, setEstablishmentsOverview } =
+    useEstablishmentContext()
   console.log(establishments)
-
-  const isOpen = (time: string): boolean => {
-    if (new Date().getHours() > new Date('1970-01-01T' + time).getHours()) {
-      return false
-    }
-    return true
-  }
 
   return (
     <div className="hidden max-w-[400px] pl-[20px] pr-[25px] xl:block">
