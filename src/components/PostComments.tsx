@@ -93,7 +93,6 @@ const PostComments = ({ post }: { post: Establishment | undefined }) => {
 
       if (data && data.length > 0) {
         setComments([
-          ...comments,
           ...data.map((item) => ({
             id: item.id as number,
             content: item.content as string,
@@ -101,6 +100,7 @@ const PostComments = ({ post }: { post: Establishment | undefined }) => {
               ? (item.users[0] as CommentUser)
               : (item.users as CommentUser),
           })),
+          ...comments,
         ])
 
         setNewComment('')
