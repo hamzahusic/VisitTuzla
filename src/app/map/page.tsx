@@ -31,7 +31,7 @@ const FilteredMobileLocations = () => {
   }))
 
   if(!selectedType) return
-  
+
   return <LocationMobile locations={formattedLocations} />
 }
 

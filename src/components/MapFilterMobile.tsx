@@ -81,14 +81,11 @@ const MapFilterMobile = () => {
       </button>
 
 
-
-      {/* Modal for Price and Distance Filters */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
           <div className="bg-white p-6 rounded-lg max-w-sm w-full">
             <h2 className="text-lg font-bold mb-4">Filters</h2>
 
-            {/* Price Filter */}
             <div className="mb-4">
               <label className="block mb-2" htmlFor="price">
                 Average Price (BAM)
@@ -103,9 +100,7 @@ const MapFilterMobile = () => {
               />
             </div>
 
-           
-
-            {/* Apply Filters Button */}
+          
             <button
               className="w-full bg-black text-white py-2 rounded-lg"
               onClick={toggleModal}
@@ -113,7 +108,6 @@ const MapFilterMobile = () => {
               Apply Filters
             </button>
 
-            {/* Close Modal */}
             <button
               className="absolute top-2 right-2 text-xl"
               onClick={toggleModal}

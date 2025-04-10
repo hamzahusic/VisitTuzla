@@ -30,7 +30,8 @@ const AllLocationsDesktop = () => {
         </div>
       </div>
       <div className="custom-scrollbar max-h-[700px] w-fit overflow-y-scroll pr-2">
-        {filteredEstablishments.map((establishment) => (
+        {filteredEstablishments.length > 0 ? (
+        filteredEstablishments.map((establishment) => (
           <div key={establishment.id} onClick={() => setCurrentEstablishment(establishment)}>
             <LocationCard
               img={String(establishment.images[0])}
@@ -47,7 +48,12 @@ const AllLocationsDesktop = () => {
               price={establishment.average_price}
             />
           </div>
-        ))}
+        ))
+      ) : (
+      <div className="flex min-h-[200px] w-[355px] items-center justify-center rounded-lg border border-dashed border-gray-300 bg-gray-50 p-4 text-center">
+        <p className="text-sm text-gray-500">No locations available.</p>
+      </div>
+      )}
       </div>
     </div>
   )

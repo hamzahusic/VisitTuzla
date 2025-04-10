@@ -66,6 +66,10 @@ const MapFilterDesktop = () => {
     setAveragePrice(price) 
   }
 
+  const clearAllFilters = () => {
+    setSelectedType(null)
+    setAveragePrice("")
+  }
 
   return (
     <section className="hidden max-w-[362px] pl-[20px] pr-[25px] md:block">
@@ -135,7 +139,7 @@ const MapFilterDesktop = () => {
         <input
           type="number"
           name="price"
-          placeholder="0 BAM"
+          placeholder="BAM"
           value={averagePrice}
           onChange={handlePriceChange}
           className="mt-[15px] w-full rounded-[10px] border border-black px-[10px] py-[6px]"
@@ -154,7 +158,9 @@ const MapFilterDesktop = () => {
           />
         </div>
       </div>
-      <button className="w-full rounded-[20px] bg-black py-[14px] text-[15px] text-white">Apply filters</button>
+      <button className="w-full rounded-[20px] bg-black py-[14px] text-[15px] text-white" onClick={clearAllFilters}>
+        Clear filters
+      </button>
     </section>
   )
 }
