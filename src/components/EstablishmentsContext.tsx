@@ -20,6 +20,8 @@ type LocationContextType = {
   setCurrentEstablishment: Dispatch<SetStateAction<Establishment | undefined>>
   selectedType: string | null
   setSelectedType: Dispatch<SetStateAction<string | null>>
+  averagePrice: number | string
+  setAveragePrice: Dispatch<SetStateAction<number | string>>
 }
 
 // Create the context
@@ -31,6 +33,8 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
   const [filteredEstablishments, setFilteredEstablishments] = useState<Establishment[]>([])
   const [currentEstablishment, setCurrentEstablishment] = useState<Establishment | undefined>(undefined)
   const [selectedType, setSelectedType] = useState<string | null>(null)
+  const [averagePrice, setAveragePrice] = useState<number | string>('') 
+
 
   useEffect(() => {
     const controller = new AbortController()
@@ -109,15 +113,23 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
 
   // Filter establishments when selectedType changes
   useEffect(() => {
+    let filtered = establishments
+
+    // Filter by selectedType
     if (selectedType) {
-      const filtered = establishments.filter(
+      filtered = filtered.filter(
         (establishment) => establishment.type.toLowerCase() === selectedType.toLowerCase(),
       )
-      setFilteredEstablishments(filtered)
-    } else {
-      setFilteredEstablishments(establishments)
     }
-  }, [selectedType, establishments])
+
+    // Filter by averagePrice
+    if (averagePrice) {
+      const price = parseFloat(averagePrice as string)
+      filtered = filtered.filter((establishment) => establishment.average_price <= price)
+    }
+
+    setFilteredEstablishments(filtered)
+  }, [selectedType, averagePrice, establishments])
 
   return (
     <EstablishmentContext.Provider
@@ -129,6 +141,8 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
         setCurrentEstablishment,
         selectedType,
         setSelectedType,
+        averagePrice,
+        setAveragePrice,
       }}
     >
       {children}

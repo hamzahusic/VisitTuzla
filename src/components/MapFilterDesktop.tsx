@@ -21,8 +21,7 @@ const MapFilterDesktop = () => {
   const [canScrollPrev, setCanScrollPrev] = useState(false)
   const [canScrollNext, setCanScrollNext] = useState(false)
   const { location } = useLocationContext()
-  const { selectedType, setSelectedType } = useEstablishmentContext()
-
+  const { selectedType, setSelectedType, averagePrice, setAveragePrice  } = useEstablishmentContext()
 
   const updateScrollButtons = () => {
     if (emblaApi) {
@@ -59,6 +58,12 @@ const MapFilterDesktop = () => {
     } else {
       setSelectedType(type.toLowerCase())
     }
+  }
+
+
+  const handlePriceChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const price = e.target.value
+    setAveragePrice(price) 
   }
 
 
@@ -130,7 +135,9 @@ const MapFilterDesktop = () => {
         <input
           type="number"
           name="price"
-          placeholder="8 BAM"
+          placeholder="0 BAM"
+          value={averagePrice}
+          onChange={handlePriceChange}
           className="mt-[15px] w-full rounded-[10px] border border-black px-[10px] py-[6px]"
         />
       </div>
