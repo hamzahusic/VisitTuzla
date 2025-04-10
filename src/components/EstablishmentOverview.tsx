@@ -10,11 +10,12 @@ import PostComments from './PostComments'
 import Review from './Review'
 import { useSession } from 'next-auth/react'
 import ReviewBlur from './ReviewBlur'
+import { useGeoLocation } from '@/utils/useGeolocations'
 
 const EstablishmentOverview = () => {
   const [emblaRef, emblaApi] = useEmblaCarousel({ skipSnaps: true })
   const { data: session } = useSession()
-
+  const { location } = useGeoLocation()
   const {
     establishmentOverview,
     setCurrentEstablishment,
@@ -120,9 +121,9 @@ const EstablishmentOverview = () => {
       </div>
       <div className="mt-3 flex justify-end md:mt-0">
         <button
-          className={`${session ? 'cursor-pointer' : 'cursor-not-allowed opacity-50'} flex items-center justify-center gap-[10px] rounded-[10px] bg-[#118FF0] py-[10px] pl-[30px] pr-[23px] text-[15px] text-white`}
+          className={`${location ? 'cursor-pointer' : 'cursor-not-allowed opacity-50'} flex items-center justify-center gap-[10px] rounded-[10px] bg-[#118FF0] py-[10px] pl-[30px] pr-[23px] text-[15px] text-white`}
           onClick={handleGetDirection}
-          disabled={session ? false : true}
+          disabled={location ? false : true}
         >
           Get directions
           <Image
