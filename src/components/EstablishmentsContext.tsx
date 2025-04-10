@@ -1,4 +1,4 @@
-"use client"
+'use client'
 
 import type { Establishment } from "@/types/types"
 import { createClient } from "@/utils/supabase/client"
@@ -11,6 +11,7 @@ import {
   type SetStateAction,
   useEffect,
 } from "react"
+import { useLocationContext } from "./LocationContext"
 
 type LocationContextType = {
   establishments: Establishment[]
@@ -22,10 +23,28 @@ type LocationContextType = {
   setSelectedType: Dispatch<SetStateAction<string | null>>
   averagePrice: number | string
   setAveragePrice: Dispatch<SetStateAction<number | string>>
+  maxDistance: number | string
+  setMaxDistance: Dispatch<SetStateAction<number | string>>
 }
 
 // Create the context
 const EstablishmentContext = createContext<LocationContextType | undefined>(undefined)
+
+function calculateDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const R = 6371 // Radius of the earth in km
+  const dLat = deg2rad(lat2 - lat1)
+  const dLon = deg2rad(lon2 - lon1)
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(deg2rad(lat1)) * Math.cos(deg2rad(lat2)) * Math.sin(dLon / 2) * Math.sin(dLon / 2)
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
+  const distance = R * c * 1000 // Distance in meters
+  return distance
+}
+
+function deg2rad(deg: number): number {
+  return deg * (Math.PI / 180)
+}
 
 // Provider component
 export function EstablishmentProvider({ children }: { children: ReactNode }) {
@@ -34,6 +53,8 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
   const [currentEstablishment, setCurrentEstablishment] = useState<Establishment | undefined>(undefined)
   const [selectedType, setSelectedType] = useState<string | null>(null)
   const [averagePrice, setAveragePrice] = useState<number | string>('') 
+  const [maxDistance, setMaxDistance] = useState<number | string>("")
+  const { location } = useLocationContext()
 
 
   useEffect(() => {
@@ -128,8 +149,26 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
       filtered = filtered.filter((establishment) => establishment.average_price <= price)
     }
 
+    if (location && maxDistance && location.latitude !== undefined && location.longitude !== undefined) {
+      //const distanceInMeters = Number.parseFloat(maxDistance as string)
+      const distanceInKilometers = Number.parseFloat(maxDistance as string)
+      filtered = filtered.filter((establishment) => {
+        // Make sure establishment coordinates are also defined
+        if (establishment.latitude !== undefined && establishment.longitude !== undefined) {
+          const distance = calculateDistance(
+            location.latitude!,
+            location.longitude!,
+            establishment.latitude,
+            establishment.longitude,
+          )
+          return distance/1000 <= distanceInKilometers
+        }
+        return false // Skip establishments with undefined coordinates
+      })
+    }
+
     setFilteredEstablishments(filtered)
-  }, [selectedType, averagePrice, establishments])
+  }, [selectedType, averagePrice, maxDistance, establishments, location])
 
   return (
     <EstablishmentContext.Provider
@@ -143,6 +182,8 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
         setSelectedType,
         averagePrice,
         setAveragePrice,
+        maxDistance,
+        setMaxDistance,
       }}
     >
       {children}

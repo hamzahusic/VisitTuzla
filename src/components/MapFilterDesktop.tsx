@@ -10,7 +10,7 @@ import hospitalIcon from '../assets/icons/hospital.png'
 import mallIcon from '../assets/icons/shoppingCentre.png'
 import airportIcon from '../assets/icons/airport.png'
 import useEmblaCarousel from 'embla-carousel-react'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState, useRef } from 'react'
 import Arrow from '../assets/icons/arrow.png'
 import Image from 'next/image'
 import { useLocationContext } from './LocationContext'
@@ -21,7 +21,11 @@ const MapFilterDesktop = () => {
   const [canScrollPrev, setCanScrollPrev] = useState(false)
   const [canScrollNext, setCanScrollNext] = useState(false)
   const { location } = useLocationContext()
-  const { selectedType, setSelectedType, averagePrice, setAveragePrice  } = useEstablishmentContext()
+  const { selectedType, setSelectedType, averagePrice, setAveragePrice, maxDistance, setMaxDistance } = useEstablishmentContext()
+
+  const distanceInputRef = useRef<HTMLInputElement>(null)
+  const distanceNumberRef = useRef<HTMLInputElement>(null)
+
 
   const updateScrollButtons = () => {
     if (emblaApi) {
@@ -66,9 +70,31 @@ const MapFilterDesktop = () => {
     setAveragePrice(price) 
   }
 
+  const handleDistanceChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const distance = e.target.value
+    const distanceInMeters = String(Number(distance) * 1000)
+    setMaxDistance(distance)
+
+    // Update the other distance input to match
+    if (e.target.name === "distance" && distanceNumberRef.current) {
+      distanceNumberRef.current.value = distance
+    } else if (e.target.name === "distance_number" && distanceInputRef.current) {
+      distanceInputRef.current.value = distance
+    }
+  }
+
   const clearAllFilters = () => {
     setSelectedType(null)
     setAveragePrice("")
+    setMaxDistance("")
+
+    // Reset distance inputs
+    if (distanceInputRef.current) {
+      distanceInputRef.current.value = "200"
+    }
+    if (distanceNumberRef.current) {
+      distanceNumberRef.current.value = ""
+    }
   }
 
   return (
@@ -146,16 +172,33 @@ const MapFilterDesktop = () => {
         />
       </div>
       <div>
-        <p className="text-lg">Maximum distance</p>
+      <p className="text-lg">Maximum distance</p>
         <div className="mb-[40px] flex items-center justify-between gap-5">
-          <input type="range" name="distance" className="flex-1 accent-black" disabled={location ? false : true} />
-          <input
-            type="number"
-            name="distance_number"
-            placeholder="200m"
-            className={`max-w-[85px] rounded-[10px] border ${location ? "border-black" : "border-gray-200"} p-[6px]`}
-            disabled={location ? false : true}
-          />
+        <input
+          type="range"
+          name="distance"
+          min="0"
+          max="100"
+          step="0.1"
+          defaultValue="20"
+          className="flex-1 accent-black z-50"
+          disabled={!location}
+          onChange={handleDistanceChange}
+          ref={distanceInputRef}
+        />
+
+        <input
+          type="number"
+          name="distance_number"
+          placeholder="km"
+          className={`max-w-[85px] rounded-[10px] border z-50 ${
+            location ? "border-black" : "border-gray-200"
+          } p-[6px]`}
+          disabled={!location}
+          onChange={handleDistanceChange}
+          ref={distanceNumberRef}
+        />
+
         </div>
       </div>
       <button className="w-full rounded-[20px] bg-black py-[14px] text-[15px] text-white" onClick={clearAllFilters}>

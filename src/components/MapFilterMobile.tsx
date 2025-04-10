@@ -2,9 +2,10 @@
 
 import React, { useState } from 'react'
 import { useEstablishmentContext } from './EstablishmentsContext'
+import Image from 'next/image'
 
 const MapFilterMobile = () => {
-    const { selectedType, setSelectedType, averagePrice, setAveragePrice } = useEstablishmentContext()
+    const { selectedType, setSelectedType, averagePrice, setAveragePrice, maxDistance, setMaxDistance  } = useEstablishmentContext()
     const [isModalOpen, setIsModalOpen] = useState(false)
 
   const handleTypeSelect = (type: string) => {
@@ -19,8 +20,20 @@ const MapFilterMobile = () => {
     setAveragePrice(e.target.value)
   }
 
+
+  const handleDistanceChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setMaxDistance(e.target.value)
+  }
+
+
   const toggleModal = () => {
     setIsModalOpen(!isModalOpen)
+  }
+
+  const clearFilters = () => {
+    setSelectedType(null) 
+    setAveragePrice('') 
+    setMaxDistance('') 
   }
 
   return (
@@ -83,8 +96,11 @@ const MapFilterMobile = () => {
 
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
-          <div className="bg-white p-6 rounded-lg max-w-sm w-full">
-            <h2 className="text-lg font-bold mb-4">Filters</h2>
+          <div className="bg-white p-6 rounded-lg max-w-sm w-full relative">
+          <button className="absolute top-4 right-4 hover:opacity-80" onClick={toggleModal} aria-label="Close">
+            <Image src="/Close.svg" alt="Close" width={20} height={20} />
+          </button>
+          <h2 className="text-lg font-bold mb-4">Filters</h2>
 
             <div className="mb-4">
               <label className="block mb-2" htmlFor="price">
@@ -95,25 +111,50 @@ const MapFilterMobile = () => {
                 id="price"
                 value={averagePrice}
                 onChange={handlePriceChange}
-                className="w-full p-2 border border-gray-300 rounded"
+                className="w-full p-2 border border-gray-300 rounded-[10px]"
                 placeholder="Enter price"
               />
             </div>
 
-          
-            <button
-              className="w-full bg-black text-white py-2 rounded-lg"
-              onClick={toggleModal}
-            >
-              Apply Filters
-            </button>
+            <div className="mb-4">
+              <label className="block mb-2" htmlFor="distance">
+                Maximum Distance (km)
+              </label>
+              <input
+                type="range"
+                id="distance"
+                name="distance"
+                min="0"
+                max="100"
+                step="1"
+                defaultValue={maxDistance || 20}
+                onChange={handleDistanceChange}
+                className="w-full p-2 accent-black"
+              />
+              <input
+                type="number"
+                name="distance_number"
+                placeholder="km"
+                value={maxDistance}
+                onChange={handleDistanceChange}
+                className="w-full p-2 mt-2 border border-gray-300 rounded-[10px]"
+              />
+            </div>
+            <div className="mt-6 flex gap-2">
+              <button
+                className="w-full bg-black text-white py-2 rounded-[10px]"
+                onClick={toggleModal}
+              >
+                Apply Filters
+              </button>
 
-            <button
-              className="absolute top-2 right-2 text-xl"
-              onClick={toggleModal}
-            >
-              X
-            </button>
+              <button
+                className="w-full bg-gray-300 text-black py-2 rounded-lg"
+                onClick={clearFilters}
+              >
+                Clear Filters
+              </button>
+            </div>
           </div>
         </div>
       )}
