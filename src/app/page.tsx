@@ -13,43 +13,33 @@ import Footer from '@/components/welcomeFooter'
 
 const Welcome = () => {
   return (
-    <div className="relative flex h-screen w-screen flex-col justify-between">
+    <div className="relative flex h-screen w-screen flex-col items-center justify-between">
       {/* Pozadinska slika */}
-      <Image
-        src={WelcomeImage}
-        alt="Welcome background"
-        layout="fill"
-        objectFit="cover"
-        quality={100}
-        className="z-0"
-      />
-      <div className="z-5 absolute inset-0 bg-gray-800 bg-opacity-50"></div>
+      {
+        <Image
+          src={WelcomeImage}
+          alt="Welcome background"
+          layout="fill"
+          objectFit="cover"
+          quality={100}
+          className="absolute bottom-0 left-0 right-0 top-0 z-0 brightness-50"
+        />
+      }
 
-      <div className="relative z-50">
+      <div>
         <RoundedLogoBox />
         <LanguageSelector />
       </div>
-      <div className="absolute z-10 flex space-x-4">
-        <BigText />
 
-        <div className="absolute left-1/2 top-[30%] flex hidden -translate-x-1/2 transform space-x-4 md:block">
+      <BigText />
+      <div className="z-10 flex flex-col items-center">
+        <div className="flex flex-col gap-[20px] sm:flex-row">
           <Register />
           <Login />
         </div>
-        <div className="absolute left-1/2 top-[20%] flex -translate-x-1/2 transform flex-col items-center space-y-4 md:hidden">
-          <Register />
-          <Login />
-        </div>
-        <div className="bottom-50 absolute left-1/2 top-[75%] flex hidden -translate-x-1/2 transform space-y-0 md:block">
-          <Map />
-        </div>
-        <div className="bottom-50 absolute left-1/2 top-[73%] flex -translate-x-1/2 transform space-y-0 py-10 md:hidden">
-          <Map />
-        </div>
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 transform">
-          <Footer />
-        </div>
+        <Map />
       </div>
+      <Footer />
     </div>
   )
 }
