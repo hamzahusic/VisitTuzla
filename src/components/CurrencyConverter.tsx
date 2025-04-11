@@ -37,14 +37,22 @@ const CurrencyConverter: React.FC = () => {
   return (
     <div>
       <h3 className="mb-4 text-xl font-semibold">Currency Converter</h3>
-      <div className="flex items-center rounded border border-black dark:bg-white/20">
-        <input
-          type="number"
-          placeholder="Amount"
-          value={amount}
-          onChange={(e) => setAmount(e.target.value)}
-          className="rounded-l border-r text-right dark:bg-white/0"
-        />
+      <div className="flex items-center rounded border border-black">
+        <div
+          contentEditable
+          suppressContentEditableWarning
+          onInput={(e) => {
+            const value = (e.target as HTMLDivElement).textContent ?? ''
+            if (/^\d*\.?\d*$/.test(value)) {
+              setAmount(value)
+            }
+          }}
+          className="flex-grow p-3 text-right"
+          style={{
+            minWidth: '100px',
+            outline: 'none',
+          }}
+        ></div>
         <select
           value={fromCurrency}
           onChange={(e) => setFromCurrency(e.target.value)}
@@ -57,6 +65,7 @@ const CurrencyConverter: React.FC = () => {
           ))}
         </select>
       </div>
+
       <input
         type="text"
         placeholder="To"

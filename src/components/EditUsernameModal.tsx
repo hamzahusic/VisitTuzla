@@ -1,0 +1,168 @@
+'use client'
+
+import type React from 'react'
+
+import { useState, useEffect } from 'react'
+import { createClient } from '../utils/supabase/client'
+import { X, Loader2 } from 'lucide-react'
+
+const supabase = createClient()
+
+interface EditUsernameModalProps {
+  userEmail: string
+  currentName: string
+  onClose: () => void
+  onUpdate: (newName: string) => void
+}
+
+const EditUsernameModal = ({
+  userEmail,
+  currentName,
+  onClose,
+  onUpdate,
+}: EditUsernameModalProps) => {
+  const [firstName, setFirstName] = useState('')
+  const [lastName, setLastName] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    const nameParts = currentName.split(' ')
+    if (nameParts.length > 0) {
+      setFirstName(nameParts[0] ?? '')
+      setLastName(nameParts.slice(1).join(' ') ?? '')
+    }
+  }, [currentName])
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+
+    if (!firstName.trim()) {
+      setError('First name is required')
+      return
+    }
+
+    setIsSubmitting(true)
+    setError(null)
+
+    try {
+      const { data, error: updateError } = await supabase
+        .from('users')
+        .update({
+          first_name: firstName.trim(),
+          last_name: lastName.trim(),
+        })
+        .eq('email', userEmail)
+        .select()
+
+      if (updateError) {
+        console.error('Database update error:', updateError)
+        setError(updateError.message || 'Failed to update username')
+        return
+      }
+
+      console.log('Updated user:', data)
+
+      const fullName = `${firstName.trim()} ${lastName.trim()}`.trim()
+      onUpdate(fullName)
+      onClose()
+    } catch (err) {
+      console.error('Error updating username:', err)
+      setError('An unexpected error occurred')
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+      <div className="w-full max-w-md rounded-lg bg-white p-6 shadow-lg">
+        <div className="mb-6 flex items-center justify-between">
+          <h2 className="text-lg font-semibold">Edit Username</h2>
+          <button
+            onClick={onClose}
+            className="text-gray-500 transition-colors hover:text-gray-700"
+            disabled={isSubmitting}
+            aria-label="Close"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit}>
+          <div className="mb-6 space-y-4">
+            <div>
+              <label
+                htmlFor="firstName"
+                className="mb-1 block text-sm font-medium text-gray-700"
+              >
+                First Name
+              </label>
+              <input
+                id="firstName"
+                type="text"
+                value={firstName}
+                onChange={(e) => setFirstName(e.target.value)}
+                className="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                placeholder="Enter your first name"
+                disabled={isSubmitting}
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="lastName"
+                className="mb-1 block text-sm font-medium text-gray-700"
+              >
+                Last Name
+              </label>
+              <input
+                id="lastName"
+                type="text"
+                value={lastName}
+                onChange={(e) => setLastName(e.target.value)}
+                className="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                placeholder="Enter your last name"
+                disabled={isSubmitting}
+              />
+            </div>
+
+            {error && <div className="py-1 text-sm text-red-500">{error}</div>}
+          </div>
+
+          <div className="flex justify-end gap-3">
+            <button
+              type="button"
+              onClick={onClose}
+              disabled={isSubmitting}
+              className={`rounded bg-gray-200 px-4 py-2 transition-colors hover:bg-gray-300 ${
+                isSubmitting ? 'cursor-not-allowed opacity-50' : ''
+              }`}
+            >
+              Cancel
+            </button>
+
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className={`flex items-center rounded bg-black px-4 py-2 font-medium text-white transition-colors hover:bg-black ${
+                isSubmitting ? 'cursor-not-allowed opacity-90' : ''
+              }`}
+            >
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Saving...
+                </>
+              ) : (
+                'Save Changes'
+              )}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  )
+}
+
+export default EditUsernameModal
