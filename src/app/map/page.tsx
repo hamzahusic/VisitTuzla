@@ -1,7 +1,8 @@
 'use client'
 
 import AllLocationsDesktop from '@/components/AllLocationsDesktop'
-import { EstablishmentProvider } from '@/components/EstablishmentsContext'
+import AllLocationsMobile from '@/components/AllLocationsMobile'
+import { EstablishmentProvider, useEstablishmentContext } from '@/components/EstablishmentsContext'
 import { LocationProvider } from '@/components/LocationContext'
 import LocationMobile from '@/components/LocationMobile'
 import LocationPermission from '@/components/LocationPermision'
@@ -34,27 +35,10 @@ const Map = () => {
         <MapFilterMobile />
         <div className="mx-auto grid max-w-[1440px] grid-cols-1 md:grid-cols-[auto_1fr] lg:grid-cols-[auto_2fr_auto]">
           <MapFilterDesktop />
-          <div className="absolute bottom-0 left-0 right-0 top-0 z-0 min-w-[-webkit-fill-available] overflow-hidden rounded-xl pt-[140px] md:relative md:z-auto md:pt-[10px] lg:w-full">
+          <div className="z-50 h-[85vh] w-full min-w-[-webkit-fill-available] rounded-xl md:h-full md:overflow-hidden">
             <LocationsMap />
           </div>
-          <LocationMobile
-            img={
-              'https://korpa.ba/restaurant_uploads/xPmRQhTtJ22lDRkP9J2FRimwfnmZxHiD.jpg'
-            }
-            name={'Pekara Hukic'}
-            address={'Gradska 57, Tuzla 75000'}
-            isOpen={false}
-            time={'until 7AM'}
-            rating={3.9}
-            price={10}
-            description={
-              'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, including versions of ....'
-            }
-            images={[
-              'https://tztz.ba/ba/wp-content/uploads/2023/05/PANSION-HUKIC%CC%81-5.jpg',
-              'https://korpa.ba/restaurant_uploads/xPmRQhTtJ22lDRkP9J2FRimwfnmZxHiD.jpg',
-            ]}
-          />
+          <AllLocationsMobile />
           <AllLocationsDesktop />
         </div>
       </EstablishmentProvider>
@@ -63,3 +47,5 @@ const Map = () => {
 }
 
 export default Map
+
+
