@@ -16,6 +16,7 @@ import arrowDark from '../assets/icons/arrow.png'
 import Image from 'next/image'
 import { useLocationContext } from './LocationContext'
 import { useEstablishmentContext } from './EstablishmentsContext'
+import Link from 'next/link'
 
 const MapFilterDesktop = () => {
   const [emblaRef, emblaApi] = useEmblaCarousel({ skipSnaps: true })
@@ -171,13 +172,13 @@ const MapFilterDesktop = () => {
         />
       </div>
       <div>
-      <p className="text-lg">Maximum distance</p>
+      <p className="text-lg">Maximum distance (km) </p>
         <div className="mb-[40px] flex items-center justify-between gap-5">
         <input
           type="range"
           name="distance"
           min="0"
-          max="100"
+          max="250"
           step="0.1"
           defaultValue="20"
           className="flex-1 accent-black z-50"
@@ -189,6 +190,8 @@ const MapFilterDesktop = () => {
         <input
           type="number"
           name="distance_number"
+          min="0"
+          max="250"
           placeholder="km"
           className={`max-w-[85px] rounded-[10px] border z-50 ${
             location ? "border-black" : "border-gray-200"
@@ -197,13 +200,14 @@ const MapFilterDesktop = () => {
           onChange={handleDistanceChange}
           ref={distanceNumberRef}
         />
-
+      
         </div>
       </div>
-      <button className="w-full rounded-[20px] bg-black py-[14px] text-[15px] text-white" onClick={clearAllFilters}>
+      <button className="w-full rounded-[20px] bg-black py-[14px] text-[15px] text-white mb-4" onClick={clearAllFilters}>
         Clear filters
       </button>
     </section>
+    
   )
 }
 

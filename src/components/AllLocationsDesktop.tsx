@@ -33,7 +33,10 @@ const AllLocationsDesktop = () => {
       <div className="custom-scrollbar max-h-[700px] w-fit overflow-y-scroll pr-2">
       {filteredEstablishments.length > 0 ? (
         filteredEstablishments.map((establishment) => (
-          <div key={establishment.id} onClick={() => setCurrentEstablishment(establishment)}>
+          <div 
+            key={establishment.id}
+            onClick={() => setEstablishmentsOverview(establishment)}
+          >
             <LocationCard
               img={String(establishment.images[0])}
               name={establishment.name}

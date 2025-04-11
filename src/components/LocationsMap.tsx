@@ -144,7 +144,9 @@ const LocationsMap: React.FC = () => {
     //  return
     //}
     
-    if (!selectedType) return
+
+    //Uncommnet if you don't want to show locations pins when it is not selected type
+    //if (!selectedType) return
 
 
     filteredEstablishments.forEach((loc: Establishment) => {

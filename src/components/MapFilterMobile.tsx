@@ -3,6 +3,7 @@
 import React, { useState } from 'react'
 import { useEstablishmentContext } from './EstablishmentsContext'
 import Image from 'next/image'
+import Link from 'next/link'
 
 const MapFilterMobile = () => {
     const { selectedType, setSelectedType, averagePrice, setAveragePrice, maxDistance, setMaxDistance  } = useEstablishmentContext()
@@ -100,6 +101,16 @@ const MapFilterMobile = () => {
           <button className="absolute top-4 right-4 hover:opacity-80" onClick={toggleModal} aria-label="Close">
             <Image src="/Close.svg" alt="Close" width={20} height={20} />
           </button>
+
+            <Link href="/get-around">
+              <button
+              className="w-full rounded-[20px] bg-blue-500 py-[14px] text-[15px] text-white mb-4 mt-4"
+              >
+                Get around
+              </button>
+            </Link>
+          <div className="mb-6 mt-2 border-t border-gray-500 md:mt-6 dark:border-white/30" />
+
           <h2 className="text-lg font-bold mb-4">Filters</h2>
 
             <div className="mb-4">
@@ -125,8 +136,8 @@ const MapFilterMobile = () => {
                 id="distance"
                 name="distance"
                 min="0"
-                max="100"
-                step="1"
+                max="250"
+                step="0.1"
                 defaultValue={maxDistance || 20}
                 onChange={handleDistanceChange}
                 className="w-full p-2 accent-black"
@@ -134,6 +145,8 @@ const MapFilterMobile = () => {
               <input
                 type="number"
                 name="distance_number"
+                min="0"
+                max="250"
                 placeholder="km"
                 value={maxDistance}
                 onChange={handleDistanceChange}
