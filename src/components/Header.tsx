@@ -13,7 +13,7 @@ const Header: React.FC<HeaderProps> = ({ toggleDropdown, isDropdownOpen }) => {
   const { data: session } = useSession()
 
   return (
-    <header className="relative flex items-center justify-between bg-white p-4">
+    <header className="relative flex items-center justify-between bg-white p-4 dark:bg-white/0">
       {/* Logo Section */}
       <div className="flex items-center">
         <img src="/goaTZ.png" alt="App Logo" className="mr-2 h-8 w-8" />

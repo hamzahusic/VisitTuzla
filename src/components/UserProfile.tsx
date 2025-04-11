@@ -49,7 +49,7 @@ const UserProfile = ({
       <img
         src="/settings.png"
         alt="Settings"
-        className="h-5 w-5"
+        className="h-5 w-5 dark:invert"
         onClick={toggleDropdown}
       />
 
@@ -94,7 +94,7 @@ const UserProfile = ({
             <li>
               <Link
                 href="#"
-                className="block cursor-pointer px-4 py-2 hover:bg-gray-100"
+                className="block cursor-pointer px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-900"
               >
                 Change account
               </Link>
@@ -102,7 +102,7 @@ const UserProfile = ({
             <li>
               <Link
                 href="#"
-                className="block cursor-pointer px-4 py-2 hover:bg-gray-100"
+                className="block cursor-pointer px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-900"
               >
                 BIH/EN
               </Link>
@@ -111,7 +111,7 @@ const UserProfile = ({
             <li>
               <Link
                 href="#"
-                className="block cursor-pointer px-4 py-2 hover:bg-gray-100"
+                className="block cursor-pointer px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-900"
               >
                 Dark mode
               </Link>
@@ -119,7 +119,7 @@ const UserProfile = ({
             <li>
               <Link
                 href="#"
-                className="block cursor-pointer px-4 py-2 hover:bg-gray-100"
+                className="block cursor-pointer px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-900"
               >
                 Enable location
               </Link>
@@ -136,7 +136,7 @@ const UserProfile = ({
             <li>
               <Link
                 href="#"
-                className="block cursor-pointer px-4 py-2 font-bold text-red-600 hover:bg-gray-100"
+                className="block cursor-pointer px-4 py-2 font-bold text-red-600 hover:bg-gray-100 dark:hover:bg-slate-900"
               >
                 Delete account
               </Link>

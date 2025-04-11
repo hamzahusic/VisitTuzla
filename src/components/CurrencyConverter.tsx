@@ -56,7 +56,7 @@ const CurrencyConverter: React.FC = () => {
         <select
           value={fromCurrency}
           onChange={(e) => setFromCurrency(e.target.value)}
-          className="w-1/3 rounded-r p-3"
+          className="w-1/3 rounded-r p-3 dark:bg-white/30"
         >
           {Object.keys(exchangeRates).map((currency) => (
             <option key={currency} value={currency}>
@@ -71,7 +71,7 @@ const CurrencyConverter: React.FC = () => {
         placeholder="To"
         value={`${convertedValue} BAM`}
         readOnly
-        className="mt-2 w-full rounded border border-black bg-gray-100 p-3 text-right"
+        className="mt-2 w-full rounded border border-black bg-gray-100 p-3 text-right dark:bg-white/20"
       />
       <button
         onClick={handleConvert}

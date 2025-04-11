@@ -1,3 +1,5 @@
+import Image from 'next/image'
+
 const emergencyNumbers = [
   { number: '122', label: 'Police station' },
   { number: '123', label: 'Fire department' },

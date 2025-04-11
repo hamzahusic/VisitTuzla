@@ -9,7 +9,7 @@ const MapButtonWel: React.FC<MapButtonProps> = ({ onClick }) => {
   return (
     <Link href="/map">
       <button
-        className="rounded-2xl bg-transparent px-2 py-2 font-bold text-white hover:text-gray-800"
+        className="mt-2 rounded-[50px] bg-transparent px-2 py-2 text-lg font-bold text-white hover:text-gray-800"
         onClick={onClick}
       >
         Go To Map

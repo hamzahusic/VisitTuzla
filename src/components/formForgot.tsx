@@ -40,7 +40,7 @@ const ForgotForm = () => {
           type="email"
           placeholder="email@example.com"
           id="email"
-          className="w-full rounded-2xl border border-gray-300 p-2"
+          className="w-full rounded-2xl border border-gray-300 p-2 dark:border-gray-600 dark:bg-white/10 dark:text-white dark:placeholder:text-gray-300"
         />
         <SendButton content="Send to email" />
       </div>

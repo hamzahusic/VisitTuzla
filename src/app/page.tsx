@@ -1,69 +1,47 @@
-import Link from 'next/link'
+'use client'
 
-export default function HomePage() {
+import '@/styles/globals.css'
+import Image from 'next/image'
+import WelcomeImage from '@/assets/welcome_image.jpg'
+import RoundedLogoBox from '@/components/welcomeLogo'
+import LanguageSelector from '@/components/welcomeLanguage'
+import BigText from '@/components/welcomeText'
+import Register from '@/components/welcomeRegister'
+import Login from '@/components/welcomeLogin'
+import Map from '@/components/welcomeGoToMap'
+import Footer from '@/components/welcomeFooter'
+
+const Welcome = () => {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-[#2e026d] to-[#15162c] text-white">
-      <div className="container flex flex-col items-center justify-center gap-12 px-4 py-16">
-        <h1 className="text-5xl font-extrabold tracking-tight text-white sm:text-[5rem]">
-          Create <span className="text-[hsl(280,100%,70%)]">T3</span> App
-        </h1>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-8">
-          <Link
-            className="flex max-w-xs flex-col gap-4 rounded-xl bg-white/10 p-4 text-white hover:bg-white/20"
-            href="https://create.t3.gg/en/usage/first-steps"
-            target="_blank"
-          >
-            <h3 className="text-2xl font-bold">First Steps →</h3>
-            <div className="text-lg">
-              Just the basics - Everything you need to know to set up your
-              database and authentication.
-            </div>
-          </Link>
-          <div className="grid gap-2">
-            <Link href="/login" className="rounded-md bg-white p-3 text-black">
-              Go to Login
-            </Link>
-            <Link
-              href="/register"
-              className="rounded-md bg-white p-3 text-black"
-            >
-              Go to Register
-            </Link>
-            <Link
-              href="/get-around"
-              className="rounded-md bg-white p-3 text-black"
-            >
-              Go to Get Around Page
-            </Link>
-            <Link href="/map" className="rounded-md bg-white p-3 text-black">
-              Go to Map Page
-            </Link>
-            <Link
-              href="/welcome"
-              className="rounded-md bg-white p-3 text-black"
-            >
-              Go to Welcome Page
-            </Link>
-            <Link
-              href="/forgot-password"
-              className="rounded-md bg-white p-3 text-black"
-            >
-              Go to ForgotPassword Page
-            </Link>
-          </div>
-          <Link
-            className="flex max-w-xs flex-col gap-4 rounded-xl bg-white/10 p-4 text-white hover:bg-white/20"
-            href="https://create.t3.gg/en/introduction"
-            target="_blank"
-          >
-            <h3 className="text-2xl font-bold">Documentation →</h3>
-            <div className="text-lg">
-              Learn more about Create T3 App, the libraries it uses, and how to
-              deploy it.
-            </div>
-          </Link>
-        </div>
+    <div className="relative flex h-screen w-screen flex-col items-center justify-between">
+      {/* Pozadinska slika */}
+      {
+        <Image
+          src={WelcomeImage}
+          alt="Welcome background"
+          layout="fill"
+          objectFit="cover"
+          quality={100}
+          className="absolute bottom-0 left-0 right-0 top-0 z-0 brightness-50"
+        />
+      }
+
+      <div>
+        <RoundedLogoBox />
+        <LanguageSelector />
       </div>
-    </main>
+
+      <BigText />
+      <div className="z-10 flex flex-col items-center">
+        <div className="flex flex-col gap-[20px] sm:flex-row">
+          <Register />
+          <Login />
+        </div>
+        <Map />
+      </div>
+      <Footer />
+    </div>
   )
 }
+
+export default Welcome
