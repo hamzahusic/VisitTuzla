@@ -1,23 +1,21 @@
-import React from 'react';
-import Link from 'next/link';
-
+import React from 'react'
+import Link from 'next/link'
 
 interface LoginButtonProps {
-  onClick?: () => void; 
+  onClick?: () => void
 }
 
 const LoginButtonWel: React.FC<LoginButtonProps> = ({ onClick }) => {
   return (
     <Link href="/login">
-        <button 
-          className="bg-white hover:bg-gray-800 text-black font-bold py-2 px-14 rounded-2xl" 
-          onClick={onClick}
-        >
-          Login
-        </button>
+      <button
+        className="rounded-[50px] bg-white px-14 py-2 text-[20px] font-bold text-black hover:bg-gray-800"
+        onClick={onClick}
+      >
+        Login
+      </button>
     </Link>
+  )
+}
 
-  );
-};
-
-export default LoginButtonWel;
+export default LoginButtonWel

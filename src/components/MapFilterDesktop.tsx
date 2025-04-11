@@ -12,6 +12,7 @@ import airportIcon from '../assets/icons/airport.png'
 import useEmblaCarousel from 'embla-carousel-react'
 import { useCallback, useEffect, useState, useRef } from 'react'
 import Arrow from '../assets/icons/arrow.png'
+import arrowDark from '../assets/icons/arrow.png'
 import Image from 'next/image'
 import { useLocationContext } from './LocationContext'
 import { useEstablishmentContext } from './EstablishmentsContext'
@@ -33,8 +34,6 @@ const MapFilterDesktop = () => {
       setCanScrollNext(emblaApi.canScrollNext())
     }
   }
-
-  console.log(location)
 
   const scrollPrev = useCallback(() => {
     if (emblaApi) {
@@ -139,7 +138,7 @@ const MapFilterDesktop = () => {
         </div>
         {canScrollPrev && (
           <button
-            className="embla__prev absolute left-[-10px] top-[40%] rounded-full border border-black/20 bg-black/5 p-[12px_14px_12px_12px]"
+            className="embla__prev absolute left-[-10px] top-[40%] rounded-full border border-black/20 bg-black/5 p-[12px_14px_12px_12px] dark:border-white/30 dark:bg-white/10"
             onClick={scrollPrev}
           >
             <Image src={Arrow || "/placeholder.svg"} width={30} height={30} alt="Arrow icon left" />
@@ -147,15 +146,15 @@ const MapFilterDesktop = () => {
         )}
         {canScrollNext && (
           <button
-            className="embla__next absolute right-[-10px] top-[40%] rounded-full border border-black/20 bg-black/5 p-[12px_12px_12px_14px]"
+            className="embla__next absolute right-[-10px] top-[40%] rounded-full border border-black/20 bg-black/5 p-[12px_12px_12px_14px] dark:border-white/30 dark:bg-white/10"
             onClick={scrollNext}
           >
             <Image
-              src={Arrow || "/placeholder.svg"}
+              src={arrowDark}
               width={30}
               height={30}
               alt="Arrow icon right"
-              className="rotate-180"
+              className="block rotate-180 dark:invert"
             />
           </button>
         )}

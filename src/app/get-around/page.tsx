@@ -35,7 +35,7 @@ const GetAroundPage: React.FC = () => {
       <Header toggleDropdown={toggleDropdown} isDropdownOpen={isDropdownOpen} />
       <HeroSection />
       <main className="mt-8 flex justify-between gap-4">
-        <section className="w-1/6 rounded-lg bg-white p-4">
+        <section className="w-1/6 rounded-lg bg-white/10 p-4">
           <CurrencyConverter />
         </section>
         <section className="flex w-3/5 justify-center">
@@ -43,7 +43,7 @@ const GetAroundPage: React.FC = () => {
             <InformationCardsSection handleCardClick={handleCardClick} />
           </div>
         </section>
-        <section className="w-1/6 rounded-lg bg-white p-4">
+        <section className="w-1/6 rounded-lg bg-white/10 p-4">
           <EmergencyNumbers />
         </section>
       </main>

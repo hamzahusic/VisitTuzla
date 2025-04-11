@@ -95,7 +95,7 @@ const MapFilterMobile = () => {
 
 
       {isModalOpen && (
-        <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
+        <div className="fixed inset-0 bg-black/50 flex justify-center items-center  z-[999]">
           <div className="bg-white p-6 rounded-lg max-w-sm w-full relative">
           <button className="absolute top-4 right-4 hover:opacity-80" onClick={toggleModal} aria-label="Close">
             <Image src="/Close.svg" alt="Close" width={20} height={20} />

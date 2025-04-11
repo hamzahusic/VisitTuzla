@@ -3,144 +3,119 @@
 import Image from 'next/image'
 import starIcon from '../assets/icons/star.png'
 import arrowIcon from '../assets/icons/arrow.png'
-import useEmblaCarousel from 'embla-carousel-react'
-import Arrow from '../assets/icons/arrow.png'
-import { useCallback, useState } from 'react'
+import { Dispatch, SetStateAction } from 'react'
+import { useEstablishmentContext } from './EstablishmentsContext'
+import type { Establishment } from '@/types/types'
+import { isOpen } from '@/utils/calculateIsOpen'
 
-type Location = {
-  name: string
-  address: string
-  isOpen: boolean
-  time: string
-  rating: number
-  price: number
-  description: string
-  images: string[]
-}
-
-type LocationMobileProps = {
-  locations: Location[]
-}
-
-const LocationMobile = ({ locations }: LocationMobileProps) => {
-  const [emblaRef, emblaApi] = useEmblaCarousel({ skipSnaps: true })
-  const [isLocationView, setLocationView] = useState(false)
-  const [currentLocationIndex, setCurrentLocationIndex] = useState(0)
-
-  if (!locations || locations.length === 0) return null
-
-  const current = locations[currentLocationIndex]
+const LocationMobile = ({
+  locationData,
+  isLocationView,
+  setLocationView,
+}: {
+  locationData: Establishment | undefined
+  isLocationView: boolean
+  setLocationView: Dispatch<SetStateAction<boolean>>
+}) => {
+  const { setCurrentEstablishment, setEstablishmentsOverview } =
+    useEstablishmentContext()
 
   const setMobileView = () => {
-    setLocationView((prev) => !prev)
+    setLocationView(!isLocationView)
   }
 
-
-  const handlePrevLocation = () => {
-    if (currentLocationIndex > 0) {
-      setCurrentLocationIndex(currentLocationIndex - 1)
+  const handleCalculateDirections = (loc: Establishment) => {
+    if (loc) {
+      setMobileView()
+      setCurrentEstablishment(loc)
     }
   }
 
-  const handleNextLocation = () => {
-    if (currentLocationIndex < locations.length - 1) {
-      setCurrentLocationIndex(currentLocationIndex + 1)
-    }
-  }
+  if (!locationData) return null
 
   return (
     <div
-      className={`fixed bottom-0 left-0 right-0 shadow shadow-black ${isLocationView ? 'max-h-fit' : 'max-h-[100px]'} rounded-[20px_20px_0_0] bg-white p-5 transition-all duration-300 ease-in-out md:hidden`}
+      className={`w-full bg-white transition-all duration-300 ease-in-out ${isLocationView ? 'h-auto' : 'h-[100px]'} overflow-hidden dark:bg-slate-800`}
     >
-      <button className="flex items-center gap-2" onClick={setMobileView}>
-        <Image
-          src={arrowIcon}
-          width={20}
-          height={20}
-          alt="Open location"
-          className={`${isLocationView ? '-rotate-90' : 'rotate-90'}`}
-        />
-        {isLocationView ? 'Close' : 'Open'}
-      </button>
-
-      {/* LOCATION INFO */}
-      <div className="mt-[5px] flex items-center justify-between">
-        <div>
-          <h3 className="text-lg font-semibold">{current?.name}</h3>
-          <p className="my-1 text-sm text-black/80">{current?.address}</p>
-          <p className="flex items-center gap-1 text-sm">
-            <span className={current?.isOpen ? 'text-[#118FF0]' : 'text-[#F01115]'}>
-              {current?.isOpen ? 'Open ' : 'Closed '}
-            </span>
-            {current?.time}
-            <span className="flex items-center">
-              <Image
-                src={starIcon}
-                width={20}
-                height={20}
-                alt="Review star icon"
-              />
-              {current?.rating}
-            </span>
+      {isLocationView && (
+        <div className="w-full bg-[#118FF0] py-2 text-center text-white">
+          Swipe left or right to browse
+        </div>
+      )}
+      <div className="p-5">
+        <button className="flex items-center gap-2" onClick={setMobileView}>
+          <Image
+            src={arrowIcon}
+            width={20}
+            height={20}
+            alt="Open location"
+            className={`${isLocationView ? '-rotate-90' : 'rotate-90'} dark:invert`}
+          />
+          {isLocationView ? 'Close' : 'Open'}
+        </button>
+        <div className="mt-[5px] flex items-center justify-between">
+          <div>
+            <h3 className="text-lg font-semibold">{locationData.name}</h3>
+            <p className="my-1 text-sm text-black/80">{locationData.address}</p>
+            <p className="flex items-center gap-1 text-sm">
+              <span
+                className={
+                  isOpen(locationData.close_time)
+                    ? 'text-[#118FF0]'
+                    : 'text-[#F01115]'
+                }
+              >
+                {isOpen(locationData.close_time) ? 'Open ' : 'Closed '}
+              </span>
+              {'until ' +
+                (isOpen(locationData.close_time)
+                  ? String(locationData.close_time).slice(0, 5) + 'PM'
+                  : String(locationData.open_time).slice(0, 5) + 'AM')}
+              <span className="flex items-center">
+                <Image
+                  src={starIcon}
+                  width={20}
+                  height={20}
+                  alt="Review star icon"
+                />
+                {locationData.rating}
+              </span>
+            </p>
+          </div>
+          <p className="rounded-[20px] bg-[#D9D9D9]/30 p-5">
+            <span className="font-bold">Avg.</span> {locationData.average_price}
+            KM
           </p>
         </div>
-        <p className="rounded-[20px] bg-[#D9D9D9]/30 p-5">
-          <span className="font-bold">Avg.</span> {current?.price}KM
-        </p>
+        {isLocationView && (
+          <>
+            <div>
+              <p className="my-3 text-sm">
+                {locationData.description?.substring(0, 200)}...
+              </p>
+              <div className="relative mx-auto h-[200px] max-w-[450px] rounded-[20px]">
+                <img
+                  className="h-full w-full rounded-[20px] object-cover"
+                  src={locationData.images[0]}
+                  alt="Location image"
+                />
+              </div>
+            </div>
+            <button
+              className="mt-5 w-full rounded-[10px] border border-[#118FF0] py-3 text-lg font-bold text-[#118FF0]"
+              onClick={() => setEstablishmentsOverview(locationData)}
+            >
+              Establishment details
+            </button>
+            <button
+              className="mt-2 w-full rounded-[10px] bg-[#118FF0] py-3 text-lg font-bold text-white"
+              onClick={() => handleCalculateDirections(locationData)}
+            >
+              Get directions
+            </button>
+          </>
+        )}
       </div>
-
-      <div>
-        <p className="my-3 text-sm">{current?.description?.substring(0, 200)}...</p>
-        <div className="embla mx-auto max-h-[200px] max-w-[450px] rounded-[20px] relative">
-          <div className="embla__container">
-            {current?.images.map((image, index) => (
-              <img
-                key={index}
-                className="embla__slide object-cover"
-                src={image}
-                alt="Location image"
-              />
-            ))}
-          </div>
-
-          {/* Strelice unutar iste linije sa slikama */}
-          <button
-            onClick={handlePrevLocation}
-            disabled={currentLocationIndex === 0}
-            className="embla__prev absolute left-2 top-1/2 transform -translate-y-1/2 rounded-full bg-gray-200 p-2 disabled:opacity-50 z-10"
-          >
-            <Image src={Arrow} width={24} height={24} alt="Prev location" />
-          </button>
-          <button
-            onClick={handleNextLocation}
-            disabled={currentLocationIndex === locations.length - 1}
-            className="embla__next absolute right-2 top-1/2 transform -translate-y-1/2 rounded-full bg-gray-200 p-2 disabled:opacity-50 z-10"
-          >
-            <Image
-              src={Arrow}
-              width={24}
-              height={24}
-              alt="Next location"
-              className="rotate-180"
-            />
-          </button>
-        </div>
-      </div>
-
-      <button className="mt-3 flex items-center gap-1 font-semibold">
-        Open comments
-        <Image
-          src={arrowIcon}
-          width={15}
-          height={15}
-          alt="Open comments icon"
-          className="-rotate-90"
-        />
-      </button>
-
-      <button className="mt-5 w-full rounded-[10px] bg-[#118FF0] py-3 text-lg font-bold text-white">
-        Get directions
-      </button>
     </div>
   )
 }

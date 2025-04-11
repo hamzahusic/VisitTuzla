@@ -39,13 +39,13 @@ const UserProfile = ({
       <img
         src="/settings.png"
         alt="Settings"
-        className="h-5 w-5"
+        className="h-5 w-5 dark:invert"
         onClick={toggleDropdown}
       />
 
       {/* Dropdown Menu */}
       {isDropdownOpen && (
-        <div className="absolute right-0 top-full z-50 mt-2 w-48 rounded-md border border-[rgba(0,_0,_0,_0.1)] bg-white">
+        <div className="absolute right-0 top-full z-[9999] mt-2 w-48 rounded-md border border-[rgba(0,_0,_0,_0.1)] bg-white">
           <div className="flex items-center space-x-2 px-4 py-2 font-bold text-gray-800">
             {img ? (
               <img
@@ -67,7 +67,7 @@ const UserProfile = ({
             <li>
               <Link
                 href="#"
-                className="block cursor-pointer px-4 py-2 hover:bg-gray-100"
+                className="block cursor-pointer px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-900"
               >
                 Edit profile picture
               </Link>
@@ -75,7 +75,7 @@ const UserProfile = ({
             <li>
               <Link
                 href="#"
-                className="block cursor-pointer px-4 py-2 hover:bg-gray-100"
+                className="block cursor-pointer px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-900"
               >
                 Edit username
               </Link>
@@ -84,7 +84,7 @@ const UserProfile = ({
             <li>
               <Link
                 href="#"
-                className="block cursor-pointer px-4 py-2 hover:bg-gray-100"
+                className="block cursor-pointer px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-900"
               >
                 Change account
               </Link>
@@ -92,7 +92,7 @@ const UserProfile = ({
             <li>
               <Link
                 href="#"
-                className="block cursor-pointer px-4 py-2 hover:bg-gray-100"
+                className="block cursor-pointer px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-900"
               >
                 BIH/EN
               </Link>
@@ -101,7 +101,7 @@ const UserProfile = ({
             <li>
               <Link
                 href="#"
-                className="block cursor-pointer px-4 py-2 hover:bg-gray-100"
+                className="block cursor-pointer px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-900"
               >
                 Dark mode
               </Link>
@@ -109,7 +109,7 @@ const UserProfile = ({
             <li>
               <Link
                 href="#"
-                className="block cursor-pointer px-4 py-2 hover:bg-gray-100"
+                className="block cursor-pointer px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-900"
               >
                 Enable location
               </Link>
@@ -118,7 +118,7 @@ const UserProfile = ({
             <li>
               <Link
                 href="#"
-                className="text-black-600 block cursor-pointer px-4 py-2 font-bold hover:bg-gray-100"
+                className="text-black-600 block cursor-pointer px-4 py-2 font-bold hover:bg-gray-100 dark:hover:bg-slate-900"
                 onClick={() => signOut()}
               >
                 Sign out
@@ -127,7 +127,7 @@ const UserProfile = ({
             <li>
               <Link
                 href="#"
-                className="block cursor-pointer px-4 py-2 font-bold text-red-600 hover:bg-gray-100"
+                className="block cursor-pointer px-4 py-2 font-bold text-red-600 hover:bg-gray-100 dark:hover:bg-slate-900"
               >
                 Delete account
               </Link>

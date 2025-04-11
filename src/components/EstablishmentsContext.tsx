@@ -12,6 +12,8 @@ import {
   useEffect,
 } from "react"
 import { useLocationContext } from "./LocationContext"
+import ModalContainer from './ModalContainer'
+import EstablishmentOverview from './EstablishmentOverview'
 
 type LocationContextType = {
   establishments: Establishment[]
@@ -25,6 +27,8 @@ type LocationContextType = {
   setAveragePrice: Dispatch<SetStateAction<number | string>>
   maxDistance: number | string
   setMaxDistance: Dispatch<SetStateAction<number | string>>
+  establishmentOverview: Establishment | undefined
+  setEstablishmentsOverview: Dispatch<SetStateAction<Establishment | undefined>>
 }
 
 // Create the context
@@ -55,7 +59,9 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
   const [averagePrice, setAveragePrice] = useState<number | string>('') 
   const [maxDistance, setMaxDistance] = useState<number | string>("")
   const { location } = useLocationContext()
-
+  const [establishmentOverview, setEstablishmentsOverview] = useState<
+    Establishment | undefined
+  >(undefined)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -184,8 +190,18 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
         setAveragePrice,
         maxDistance,
         setMaxDistance,
+        establishmentOverview,
+        setEstablishmentsOverview,
       }}
     >
+      <ModalContainer
+        modalState={establishmentOverview ? true : false}
+        closeModal={() => setEstablishmentsOverview(undefined)}
+        modalTitle="Location Details"
+        modalIcon="/map-marker.png"
+      >
+        <EstablishmentOverview />
+      </ModalContainer>
       {children}
     </EstablishmentContext.Provider>
   )

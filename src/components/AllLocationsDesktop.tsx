@@ -1,19 +1,15 @@
+'use client'
+
+
+import { isOpen } from '@/utils/calculateIsOpen'
 import { useEstablishmentContext } from './EstablishmentsContext'
 import LocationCard from './LocationCard'
 
 
 const AllLocationsDesktop = () => {
-  const { filteredEstablishments, setCurrentEstablishment } = useEstablishmentContext()
+  const { filteredEstablishments, setCurrentEstablishment, establishments, setEstablishmentsOverview  } = useEstablishmentContext()
   console.log(filteredEstablishments)
-
-
-  const isOpen = (time: string): boolean => {
-    if (new Date().getHours() > new Date('1970-01-01T' + time).getHours()) {
-      return false
-    }
-    return true
-  }
-
+  console.log(establishments)
 
   return (
     <div className="hidden max-w-[400px] pl-[20px] pr-[25px] xl:block">
@@ -23,14 +19,19 @@ const AllLocationsDesktop = () => {
           <label htmlFor="sort" className="font-bold">
             Sort by
           </label>
-          <select name="sort" id="sort" className="border-none outline-none" defaultValue={"newest"}>
+          <select
+            name="sort"
+            id="sort"
+            className="border-none outline-none dark:bg-white/10"
+            defaultValue={'newest'}
+          >
             <option value="low_to_high">price lowest</option>
             <option value="high_to_low">price highest</option>
           </select>
         </div>
       </div>
       <div className="custom-scrollbar max-h-[700px] w-fit overflow-y-scroll pr-2">
-        {filteredEstablishments.length > 0 ? (
+      {filteredEstablishments.length > 0 ? (
         filteredEstablishments.map((establishment) => (
           <div key={establishment.id} onClick={() => setCurrentEstablishment(establishment)}>
             <LocationCard
@@ -50,9 +51,9 @@ const AllLocationsDesktop = () => {
           </div>
         ))
       ) : (
-      <div className="flex min-h-[200px] w-[355px] items-center justify-center rounded-lg border border-dashed border-gray-300 bg-gray-50 p-4 text-center">
-        <p className="text-sm text-gray-500">No locations available.</p>
-      </div>
+        <div className="flex min-h-[200px] w-[355px] items-center justify-center rounded-lg border border-dashed border-gray-300 bg-gray-50 p-4 text-center">
+          <p className="text-sm text-gray-500">No locations available.</p>
+        </div>
       )}
       </div>
     </div>
