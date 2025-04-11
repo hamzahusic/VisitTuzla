@@ -13,16 +13,18 @@ const LoginForm: FC<LoginFormProps> = ({ setEmail, setPassword }) => {
         <input
           type="email"
           id="email"
-          className="w-full rounded-2xl border border-gray-300 p-2"
+          className="w-full rounded-2xl border border-gray-300 bg-white p-2 text-black placeholder:text-gray-400 dark:border-gray-600 dark:bg-white/10 dark:text-white dark:placeholder:text-gray-300"
           onChange={(e) => setEmail(e.target.value)}
         />
       </div>
       <div>
-        <label htmlFor="password">Password</label>
+        <label htmlFor="password" className="text-black dark:text-white">
+          Password
+        </label>
         <input
           type="password"
           id="password"
-          className="w-full rounded-2xl border border-gray-300 p-2"
+          className="w-full rounded-2xl border border-gray-300 bg-white p-2 text-black placeholder:text-gray-400 dark:border-gray-600 dark:bg-white/10 dark:text-white dark:placeholder:text-gray-300"
           onChange={(e) => setPassword(e.target.value)}
         />
       </div>

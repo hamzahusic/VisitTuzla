@@ -1,23 +1,21 @@
-import React from 'react';
-import Link from 'next/link';
-
+import React from 'react'
+import Link from 'next/link'
 
 interface RegisterButtonProps {
-  onClick?: () => void; 
+  onClick?: () => void
 }
 
 const RegisterButtonWel: React.FC<RegisterButtonProps> = ({ onClick }) => {
   return (
     <Link href="/register">
-        <button 
-          className="bg-black hover:bg-gray-800 text-white font-bold py-2 px-12 rounded-2xl mt-96" 
-          onClick={onClick}
-        >
-          Register
-        </button>
+      <button
+        className="rounded-2xl bg-black px-12 py-2 text-[20px] font-bold text-white hover:bg-gray-800"
+        onClick={onClick}
+      >
+        Register
+      </button>
     </Link>
+  )
+}
 
-  );
-};
-
-export default RegisterButtonWel;
+export default RegisterButtonWel

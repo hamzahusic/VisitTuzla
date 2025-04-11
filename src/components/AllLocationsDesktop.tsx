@@ -23,7 +23,7 @@ const AllLocationsDesktop = () => {
           <select
             name="sort"
             id="sort"
-            className="border-none outline-none"
+            className="border-none outline-none dark:bg-white/10"
             defaultValue={'newest'}
           >
             <option value="low_to_high">price lowest</option>
