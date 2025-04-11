@@ -3,7 +3,7 @@ import React from 'react'
 const HeroSection = () => {
   return (
     <section
-      className="relative rounded-b-3xl rounded-t-3xl bg-cover bg-center py-28 text-center text-white md:py-32"
+      className="relative rounded-b-3xl rounded-t-3xl bg-cover bg-[center_top_44%] py-28 text-center text-white md:py-32"
       style={{
         backgroundImage: "url('GA_mesa.png')",
       }}
