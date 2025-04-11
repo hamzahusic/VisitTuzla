@@ -116,9 +116,6 @@ const LocationMobile = ({
           </>
         )}
       </div>
-      <button className="mt-5 w-full rounded-[10px] bg-[#118FF0] py-3 text-lg font-bold text-white">
-        Get directions
-      </button>
     </div>
   )
 }
