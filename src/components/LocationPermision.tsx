@@ -26,7 +26,7 @@ const LocationPermission = () => {
   return (
     <>
       <ModalContainer closeModal={handleCloseModal} modalState={modal}>
-        <div className="mb-2 flex w-full max-w-[671px] flex-col items-center justify-center gap-5">
+        <div className="mb-2 flex w-full max-w-[671px] flex-col items-center justify-center gap-5 dark:bg-slate-700">
           <Image
             src={'/exclamation-mark.svg'}
             width={150}
@@ -44,7 +44,7 @@ const LocationPermission = () => {
           >
             Give location permission
           </button>
-          <p className="text-center text-sm font-semibold italic text-gray-900">
+          <p className="text-center text-sm font-semibold italic text-gray-900 dark:text-white/50">
             *NOTE : If your browser automatically blocks location permission,
             you need to delete it from the blocked list in settings*
           </p>

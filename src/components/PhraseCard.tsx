@@ -36,10 +36,14 @@ const PhraseCard: React.FC<PhraseCardProps> = ({
   }
 
   return (
-    <div className="flex items-center rounded-md bg-gray-200 p-2">
+    <div className="flex items-center rounded-md bg-gray-200 p-2 dark:bg-white/10">
       <p className="flex-1">{`${phrase} - ${translation}`}</p>
       <button onClick={handleSpeakerClick} className="ml-4">
-        <img src="/speaker.png" alt="Speaker Icon" className="h-8 w-8" />
+        <img
+          src="/speaker.png"
+          alt="Speaker Icon"
+          className="h-8 w-8 dark:invert"
+        />
       </button>
     </div>
   )

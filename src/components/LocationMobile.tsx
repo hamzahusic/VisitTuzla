@@ -35,7 +35,7 @@ const LocationMobile = ({
 
   return (
     <div
-      className={`w-full bg-white transition-all duration-300 ease-in-out ${isLocationView ? 'h-auto' : 'h-[100px]'} overflow-hidden`}
+      className={`w-full bg-white transition-all duration-300 ease-in-out ${isLocationView ? 'h-auto' : 'h-[100px]'} overflow-hidden dark:bg-slate-800`}
     >
       {isLocationView && (
         <div className="w-full bg-[#118FF0] py-2 text-center text-white">
@@ -49,7 +49,7 @@ const LocationMobile = ({
             width={20}
             height={20}
             alt="Open location"
-            className={`${isLocationView ? '-rotate-90' : 'rotate-90'}`}
+            className={`${isLocationView ? '-rotate-90' : 'rotate-90'} dark:invert`}
           />
           {isLocationView ? 'Close' : 'Open'}
         </button>
@@ -116,6 +116,9 @@ const LocationMobile = ({
           </>
         )}
       </div>
+      <button className="mt-5 w-full rounded-[10px] bg-[#118FF0] py-3 text-lg font-bold text-white">
+        Get directions
+      </button>
     </div>
   )
 }

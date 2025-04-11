@@ -14,17 +14,25 @@ const ModalContainer = ({
   modalState,
   closeModal,
   modalTitle,
-  modalIcon
+  modalIcon,
 }: ModalContainerProps) => {
   return (
     <div
-      className={`px-[10px] inset-0 z-[9999] flex items-center justify-center bg-gray-900 bg-opacity-50 ${modalState ? 'fixed' : 'hidden'}`}
+      className={`inset-0 z-[9999] flex items-center justify-center bg-gray-900 bg-opacity-50 px-[10px] ${modalState ? 'fixed' : 'hidden'}`}
     >
-      <div className="w-fit rounded-2xl bg-white p-5">
+      <div className="w-fit rounded-2xl bg-white p-5 dark:bg-slate-700">
         <div className="flex w-full items-center justify-between">
-          <div className='flex gap-[2px]'>
-            {modalIcon ? <img src={modalIcon} alt="Modal icon" className='max-w-[20px] max-h-[20px] object-cover'/> : ""}
-            <p>{modalTitle ? modalTitle : ""}</p>
+          <div className="flex gap-[2px]">
+            {modalIcon ? (
+              <img
+                src={modalIcon}
+                alt="Modal icon"
+                className="max-h-[20px] max-w-[20px] object-cover"
+              />
+            ) : (
+              ''
+            )}
+            <p>{modalTitle ? modalTitle : ''}</p>
           </div>
           <button onClick={closeModal} className="rounded-md p-2">
             <Image
@@ -33,6 +41,7 @@ const ModalContainer = ({
               height={20}
               loading="lazy"
               alt="Close icon"
+              className="dark:invert"
             />
           </button>
         </div>

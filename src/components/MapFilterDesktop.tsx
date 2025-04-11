@@ -7,7 +7,7 @@ import restaurantIcon from '../assets/icons/restaurant.png'
 import souvenirsIcon from '../assets/icons/souvenirs.png'
 import useEmblaCarousel from 'embla-carousel-react'
 import { useCallback, useEffect, useState } from 'react'
-import Arrow from '../assets/icons/arrow.png'
+import arrowDark from '../assets/icons/arrow.png'
 import Image from 'next/image'
 import { useLocationContext } from './LocationContext'
 
@@ -78,23 +78,29 @@ const MapFilterDesktop = () => {
         </div>
         {canScrollPrev && (
           <button
-            className="embla__prev absolute left-[-10px] top-[40%] rounded-full border border-black/20 bg-black/5 p-[12px_14px_12px_12px]"
+            className="embla__prev absolute left-[-10px] top-[40%] rounded-full border border-black/20 bg-black/5 p-[12px_14px_12px_12px] dark:border-white/30 dark:bg-white/10"
             onClick={scrollPrev}
           >
-            <Image src={Arrow} width={30} height={30} alt="Arrow icon left" />
+            <Image
+              src={arrowDark}
+              width={30}
+              height={30}
+              alt="Arrow icon left"
+              className="block dark:invert"
+            />
           </button>
         )}
         {canScrollNext && (
           <button
-            className="embla__next absolute right-[-10px] top-[40%] rounded-full border border-black/20 bg-black/5 p-[12px_12px_12px_14px]"
+            className="embla__next absolute right-[-10px] top-[40%] rounded-full border border-black/20 bg-black/5 p-[12px_12px_12px_14px] dark:border-white/30 dark:bg-white/10"
             onClick={scrollNext}
           >
             <Image
-              src={Arrow}
+              src={arrowDark}
               width={30}
               height={30}
               alt="Arrow icon right"
-              className="rotate-180"
+              className="block rotate-180 dark:invert"
             />
           </button>
         )}
@@ -105,7 +111,7 @@ const MapFilterDesktop = () => {
           type="number"
           name="price"
           placeholder="8 BAM"
-          className="mt-[15px] w-full rounded-[10px] border border-black px-[10px] py-[6px]"
+          className="mt-[15px] w-full rounded-[10px] border border-black px-[10px] py-[6px] dark:border-white/30 dark:bg-white/10"
         />
       </div>
       <div>
@@ -114,14 +120,14 @@ const MapFilterDesktop = () => {
           <input
             type="range"
             name="distance"
-            className="flex-1 accent-black"
+            className="flex-1 accent-black dark:accent-white"
             disabled={location ? false : true}
           />
           <input
             type="number"
             name="distance_number"
             placeholder="200m"
-            className={`max-w-[85px] rounded-[10px] border ${location ? 'border-black' : 'border-gray-200'} p-[6px]`}
+            className={`max-w-[85px] rounded-[10px] border ${location ? 'border-black' : 'border-gray-200'} p-[6px] dark:border-white/30 dark:bg-white/10`}
             disabled={location ? false : true}
           />
         </div>
