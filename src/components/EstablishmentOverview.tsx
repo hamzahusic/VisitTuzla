@@ -40,7 +40,7 @@ const EstablishmentOverview = () => {
   }
 
   return (
-    <div className="pt-[20px]">
+    <div className="scrollbar-hide max-h-[600px] overflow-scroll pt-[20px]">
       <div>
         {/* Embla, description and review*/}
         <div className="items-center justify-between md:flex md:gap-[32px]">
@@ -62,7 +62,7 @@ const EstablishmentOverview = () => {
                 </div>
               </div>
               <button
-                className="embla__prev absolute left-[-10px] top-[40%] rounded-full border border-black/20 bg-black/25 p-[12px_14px_12px_12px]"
+                className="embla__prev absolute left-0 top-[40%] rounded-full border border-black/20 bg-black/25 p-[12px_14px_12px_12px]"
                 onClick={scrollPrev}
               >
                 <Image
@@ -73,7 +73,7 @@ const EstablishmentOverview = () => {
                 />
               </button>
               <button
-                className="embla__next absolute right-[-10px] top-[40%] rounded-full border border-black/20 bg-black/25 p-[12px_12px_12px_14px]"
+                className="embla__next absolute right-0 top-[40%] rounded-full border border-black/20 bg-black/25 p-[12px_12px_12px_14px]"
                 onClick={scrollNext}
               >
                 <Image
