@@ -11,12 +11,16 @@ import {
   type SetStateAction,
   useEffect,
 } from 'react'
+import ModalContainer from './ModalContainer'
+import EstablishmentOverview from './EstablishmentOverview'
 
 type LocationContextType = {
   establishments: Establishment[]
   setEstablishments: Dispatch<SetStateAction<Establishment[]>>
   currentEstablishment: undefined | Establishment
   setCurrentEstablishment: Dispatch<SetStateAction<Establishment | undefined>>
+  establishmentOverview: Establishment | undefined
+  setEstablishmentsOverview: Dispatch<SetStateAction<Establishment | undefined>>
 }
 
 // Create the context
@@ -28,6 +32,9 @@ const EstablishmentContext = createContext<LocationContextType | undefined>(
 export function EstablishmentProvider({ children }: { children: ReactNode }) {
   const [establishments, setEstablishments] = useState<Establishment[]>([])
   const [currentEstablishment, setCurrentEstablishment] = useState<
+    Establishment | undefined
+  >(undefined)
+  const [establishmentOverview, setEstablishmentsOverview] = useState<
     Establishment | undefined
   >(undefined)
 
@@ -115,8 +122,18 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
         setEstablishments,
         currentEstablishment,
         setCurrentEstablishment,
+        establishmentOverview,
+        setEstablishmentsOverview,
       }}
     >
+      <ModalContainer
+        modalState={establishmentOverview ? true : false}
+        closeModal={() => setEstablishmentsOverview(undefined)}
+        modalTitle="Location Details"
+        modalIcon="/map-marker.png"
+      >
+        <EstablishmentOverview />
+      </ModalContainer>
       {children}
     </EstablishmentContext.Provider>
   )
