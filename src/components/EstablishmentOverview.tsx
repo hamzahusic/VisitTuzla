@@ -1,0 +1,141 @@
+'use client'
+
+import useEmblaCarousel from 'embla-carousel-react'
+import Arrow from '@/assets/icons/arrow-white.png'
+import NavigationIcon from '@/assets/icons/Navigation.png'
+import { useCallback } from 'react'
+import Image from 'next/image'
+import { useEstablishmentContext } from './EstablishmentsContext'
+import PostComments from './PostComments'
+import Review from './Review'
+import { useSession } from 'next-auth/react'
+import ReviewBlur from './ReviewBlur'
+import { useGeoLocation } from '@/utils/useGeolocations'
+
+const EstablishmentOverview = () => {
+  const [emblaRef, emblaApi] = useEmblaCarousel({ skipSnaps: true })
+  const { data: session } = useSession()
+  const { location } = useGeoLocation()
+  const {
+    establishmentOverview,
+    setCurrentEstablishment,
+    setEstablishmentsOverview,
+  } = useEstablishmentContext()
+
+  const scrollPrev = useCallback(() => {
+    if (emblaApi) {
+      emblaApi.scrollPrev()
+    }
+  }, [emblaApi])
+
+  const scrollNext = useCallback(() => {
+    if (emblaApi) {
+      emblaApi.scrollNext()
+    }
+  }, [emblaApi])
+
+  const handleGetDirection = () => {
+    setCurrentEstablishment(establishmentOverview)
+    setEstablishmentsOverview(undefined)
+  }
+
+  return (
+    <div className="pt-[20px]">
+      <div>
+        {/* Embla, description and review*/}
+        <div className="items-center justify-between md:flex md:gap-[32px]">
+          {establishmentOverview ? (
+            <div className="relative">
+              <div
+                className="embla max-h-[247px] max-w-[422px] rounded-[10px] object-cover"
+                ref={emblaRef}
+              >
+                <div className="embla__container">
+                  {establishmentOverview.images.map((establishment) => (
+                    <div
+                      className="embla__slide"
+                      key={establishment + new Date().getMilliseconds()}
+                    >
+                      <img src={establishment} alt="establishment image" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <button
+                className="embla__prev absolute left-[-10px] top-[40%] rounded-full border border-black/20 bg-black/25 p-[12px_14px_12px_12px]"
+                onClick={scrollPrev}
+              >
+                <Image
+                  src={Arrow}
+                  width={30}
+                  height={30}
+                  alt="Arrow icon left"
+                />
+              </button>
+              <button
+                className="embla__next absolute right-[-10px] top-[40%] rounded-full border border-black/20 bg-black/25 p-[12px_12px_12px_14px]"
+                onClick={scrollNext}
+              >
+                <Image
+                  src={Arrow}
+                  width={30}
+                  height={30}
+                  alt="Arrow icon right"
+                  className="rotate-180"
+                />
+              </button>
+            </div>
+          ) : (
+            <img
+              src="/no-image-available.jpg"
+              alt="No image available"
+              className="max-h-[247px] max-w-[422px] rounded-[10px] object-cover"
+            />
+          )}
+          <div className="mt-3 w-full max-w-[330px] md:mt-0">
+            <div>
+              <p className="mb-[14px] font-semibold">Description</p>
+              <p>
+                {establishmentOverview
+                  ? establishmentOverview.description
+                  : 'No description for this establishment'}
+              </p>
+            </div>
+            <div className="mt-[12px]">
+              {/*#ffdf00*/}
+              {session ? (
+                <div className="inline-flex items-center gap-2">
+                  <p>Leave star review :</p>{' '}
+                  <Review post={establishmentOverview} />
+                </div>
+              ) : (
+                <ReviewBlur />
+              )}
+            </div>
+          </div>
+        </div>
+        {/* Comments*/}
+        <div className="max-w-[422px] pt-[32px]">
+          <PostComments post={establishmentOverview} />
+        </div>
+      </div>
+      <div className="mt-3 flex justify-end md:mt-0">
+        <button
+          className={`${location ? 'cursor-pointer' : 'cursor-not-allowed opacity-50'} flex items-center justify-center gap-[10px] rounded-[10px] bg-[#118FF0] py-[10px] pl-[30px] pr-[23px] text-[15px] text-white`}
+          onClick={handleGetDirection}
+          disabled={location ? false : true}
+        >
+          Get directions
+          <Image
+            src={NavigationIcon}
+            width={18}
+            height={18}
+            alt="Navigation icon"
+          />
+        </button>
+      </div>
+    </div>
+  )
+}
+
+export default EstablishmentOverview

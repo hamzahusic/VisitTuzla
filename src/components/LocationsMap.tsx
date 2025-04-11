@@ -29,7 +29,7 @@ const initializeRoutingMachine = async () => {
 }
 
 const LocationsMap: React.FC = () => {
-  const { establishments, currentEstablishment } = useEstablishmentContext()
+  const { filteredEstablishments, currentEstablishment, selectedType, establishments, setEstablishmentsOverview  } = useEstablishmentContext()
   const { location } = useLocationContext()
 
   const [map, setMap] = useState<L.Map | null>(null)
@@ -48,7 +48,7 @@ const LocationsMap: React.FC = () => {
   const getIcon = (type: string): L.Icon => {
     const icons: Record<string, string> = {
       bakery: '/mapPinBakery.png',
-      cafe: '/mapPinCaffe.png',
+      caffe: '/mapPinCaffe.png',
       restaurant: '/mapPinRestaurant.png',
     }
 
@@ -131,20 +131,33 @@ const LocationsMap: React.FC = () => {
   useEffect(() => {
     if (!map) return
 
+    console.log('FILTERED:', filteredEstablishments)
+
+
     map.eachLayer((layer) => {
       if (layer instanceof L.Marker) {
         map.removeLayer(layer)
       }
     })
 
-    establishments.forEach((loc: Establishment) => {
+    //if (filteredEstablishments.length === 0) {
+    //  return
+    //}
+    
+    if (!selectedType) return
+
+
+    filteredEstablishments.forEach((loc: Establishment) => {
       L.marker([loc.latitude, loc.longitude], {
         icon: getIcon(loc.type),
       })
         .bindPopup(`<strong>${loc.name}</strong><br />${loc.type}`)
+        .on('click', () => {
+          setEstablishmentsOverview(loc)
+        })
         .addTo(map)
     })
-  }, [map, establishments])
+  }, [map, filteredEstablishments])
 
   useEffect(() => {
     if (currentEstablishment && routingMachineLoaded) {

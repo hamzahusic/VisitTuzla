@@ -53,12 +53,13 @@ export const authOptions: NextAuthOptions = {
 
       const { data: userData } = await client
         .from('users')
-        .select('first_name, last_name, email, img')
+        .select('id, first_name, last_name, email, img')
         .eq('email', token.email)
 
       if (userData) {
         session.user = {
           ...session.user,
+          id: userData[0]?.id as string,
           first_name: userData[0]?.first_name as string,
           last_name: userData[0]?.last_name as string,
           img: userData[0]?.img as string,

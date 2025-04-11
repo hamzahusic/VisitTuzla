@@ -6,11 +6,18 @@ import CurrencyConverter from '../../components/CurrencyConverter'
 import InformationCardsSection from '../../components/InformationCardsSection'
 import ModalContent from '../../components/ModalContent'
 import EmergencyNumbers from '../../components/EmergencyNumbers'
+import { motion } from 'framer-motion'
 
 const GetAroundPage: React.FC = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [selectedCard, setSelectedCard] = useState<string | null>(null)
+  const [activeMobileSection, setActiveMobileSection] = useState<string | null>(
+    null
+  )
+  const [mobileOverlay, setMobileOverlay] = useState<
+    'converter' | 'emergency' | null
+  >(null)
 
   const toggleDropdown = () => {
     setIsDropdownOpen(!isDropdownOpen)
@@ -30,28 +37,175 @@ const GetAroundPage: React.FC = () => {
     //komentar
   }
 
+  const getPhrasesForCard = (card: string | null) => {
+    switch (card) {
+      case 'Getting directions':
+        return [
+          {
+            phrase: 'Where is supermarket?',
+            translation: 'Gdje je supermarket?',
+            audio: '/supermarket.mp3',
+          },
+          {
+            phrase: 'Can you help me?',
+            translation: 'Možete li mi pomoći?',
+            audio: '/can_you_help_me.mp3',
+          },
+          {
+            phrase: 'Is there a good restaurant around here?',
+            translation: 'Gdje ovdje ima dobar restoran?',
+            audio: '/dobar_restoran.mp3',
+          },
+          {
+            phrase: 'Cross the bridge',
+            translation: 'Pređite most',
+            audio: '/predjite_most.mp3',
+          },
+          {
+            phrase: 'Simply get out at the last stop',
+            translation: 'Vozite se jednostavno do zadnje stanice',
+            audio: '/stanice.mp3',
+          },
+          {
+            phrase: 'Where is the museum?',
+            translation: 'Gdje je muzej?',
+            audio: '/muzej.mp3',
+          },
+          {
+            phrase: 'Where is the old city?',
+            translation: 'Gdje je stari grad?',
+            audio: '/stari_grad.mp3',
+          },
+        ]
+      case 'Basic interaction':
+        return [
+          { phrase: 'Hello', translation: 'Zdravo', audio: '/zdravo.mp3' },
+          {
+            phrase: 'Can one reserve room here?',
+            translation: 'Može li se ovdje rezervisati hotelska soba?',
+            audio: '/hotelska_soba.mp3',
+          },
+          {
+            phrase: 'Excuse me',
+            translation: 'Izvinite',
+            audio: '/izvinite.mp3',
+          },
+          {
+            phrase: 'Good afternoon',
+            translation: 'Dobro dan',
+            audio: '/dan.mp3',
+          },
+          {
+            phrase: 'Good morning',
+            translation: 'Dobro jutro',
+            audio: '/jutro.mp3',
+          },
+          {
+            phrase: 'Thank you very much',
+            translation: 'Mnogo hvala',
+            audio: '/mnogo_hvala.mp3',
+          },
+          { phrase: 'Please', translation: 'Molim', audio: '/molim.mp3' },
+          {
+            phrase: 'Goodbye',
+            translation: 'Doviđenja',
+            audio: '/dovidjenja.mp3',
+          },
+        ]
+      case 'Food and drinks':
+        return [
+          {
+            phrase: 'Is there a good restaurant around here?',
+            translation: 'Gdje ovdje ima dobar restoran?',
+            audio: '/dobar_restoran.mp3',
+          },
+          {
+            phrase: 'Where is supermarket?',
+            translation: 'Gdje je supermarket?',
+            audio: '/supermarket.mp3',
+          },
+        ]
+      default:
+        return []
+    }
+  }
+
   return (
     <div className="bg-white-100 min-h-screen p-4 py-0">
       <Header toggleDropdown={toggleDropdown} isDropdownOpen={isDropdownOpen} />
       <HeroSection />
-      <main className="mt-8 flex justify-between gap-4">
-        <section className="w-1/6 rounded-lg bg-white p-4">
+
+      <div className="mt-4 flex justify-center gap-2 md:hidden">
+        <button
+          className="rounded-lg bg-gray-200 px-4 py-2"
+          onClick={() => setMobileOverlay('converter')}
+        >
+          Currency Converter
+        </button>
+        <button
+          className="rounded-lg bg-gray-200 px-4 py-2"
+          onClick={() => setMobileOverlay('emergency')}
+        >
+          Emergency Numbers
+        </button>
+      </div>
+
+      <div className="mt-4 md:hidden">
+        {activeMobileSection === 'converter' && (
+          <div className="rounded-lg bg-white p-4">
+            <CurrencyConverter />
+          </div>
+        )}
+        {activeMobileSection === 'emergency' && (
+          <div className="rounded-lg bg-white p-4">
+            <EmergencyNumbers />
+          </div>
+        )}
+      </div>
+
+      <main className="mt-8 flex flex-col items-center md:flex-row md:justify-between md:gap-4">
+        <section className="hidden rounded-lg bg-white p-4 md:block md:w-1/6">
           <CurrencyConverter />
         </section>
-        <section className="flex w-3/5 justify-center">
+
+        <section className="flex w-full justify-center md:w-3/5">
           <div className="w-full">
             <InformationCardsSection handleCardClick={handleCardClick} />
           </div>
         </section>
-        <section className="w-1/6 rounded-lg bg-white p-4">
+
+        <section className="hidden rounded-lg bg-white p-4 md:block md:w-1/6">
           <EmergencyNumbers />
         </section>
       </main>
-      {isModalOpen && (
+
+      {mobileOverlay && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 md:hidden">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 50 }}
+            transition={{ duration: 0.3, ease: 'easeOut' }}
+            className="relative w-11/12 max-w-sm rounded-lg bg-white p-4 shadow-lg"
+          >
+            <button
+              className="absolute right-2 top-2 text-gray-600"
+              onClick={() => setMobileOverlay(null)}
+            >
+              ✖
+            </button>
+            {mobileOverlay === 'converter' && <CurrencyConverter />}
+            {mobileOverlay === 'emergency' && <EmergencyNumbers />}
+          </motion.div>
+        </div>
+      )}
+
+      {isModalOpen && selectedCard && (
         <ModalContent
           selectedCard={selectedCard}
           closeModal={closeModal}
           handleSpeakerClick={handleSpeakerClick}
+          phrases={getPhrasesForCard(selectedCard)}
         />
       )}
     </div>

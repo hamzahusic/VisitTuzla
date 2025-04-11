@@ -72,3 +72,9 @@
     rotate: 360deg;
   }
 }
+
+/* DARK MODE STILOVI */
+html.dark {
+  background-color: #213343; /* Tamna pozadina */
+  color: white; /* Bijeli tekst */
+}
