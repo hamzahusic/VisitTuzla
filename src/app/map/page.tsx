@@ -2,12 +2,8 @@
 
 import AllLocationsDesktop from '@/components/AllLocationsDesktop'
 import AllLocationsMobile from '@/components/AllLocationsMobile'
-import {
-  EstablishmentProvider,
-  useEstablishmentContext,
-} from '@/components/EstablishmentsContext'
+import { EstablishmentProvider } from '@/components/EstablishmentsContext'
 import { LocationProvider } from '@/components/LocationContext'
-import LocationMobile from '@/components/LocationMobile'
 import LocationPermission from '@/components/LocationPermision'
 import MapFilterDesktop from '@/components/MapFilterDesktop'
 import MapFilterMobile from '@/components/MapFilterMobile'
