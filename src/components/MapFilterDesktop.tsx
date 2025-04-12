@@ -23,7 +23,7 @@ const MapFilterDesktop = () => {
   const [canScrollPrev, setCanScrollPrev] = useState(false)
   const [canScrollNext, setCanScrollNext] = useState(false)
   const { location } = useLocationContext()
-  const { selectedType, setSelectedType, averagePrice, setAveragePrice, maxDistance, setMaxDistance } = useEstablishmentContext()
+  const { selectedType, setSelectedType, averagePrice, setAveragePrice, maxDistance, setMaxDistance, setCurrentEstablishment } = useEstablishmentContext()
 
   const distanceInputRef = useRef<HTMLInputElement>(null)
   const distanceNumberRef = useRef<HTMLInputElement>(null)
@@ -87,6 +87,7 @@ const MapFilterDesktop = () => {
     setSelectedType(null)
     setAveragePrice("")
     setMaxDistance("")
+    setCurrentEstablishment(undefined)
 
     // Reset distance inputs
     if (distanceInputRef.current) {

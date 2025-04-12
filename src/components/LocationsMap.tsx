@@ -133,12 +133,24 @@ const LocationsMap: React.FC = () => {
 
     console.log('FILTERED:', filteredEstablishments)
 
+    if (routingMachineRef.current) {
+      // Ako postoji ruta, ukloni je sa mape
+      map?.removeControl(routingMachineRef.current)
+      routingMachineRef.current = null
+    }
 
-    map.eachLayer((layer) => {
+    // Očisti sve markere na mapi
+    map?.eachLayer((layer) => {
       if (layer instanceof L.Marker) {
-        map.removeLayer(layer)
+        map?.removeLayer(layer)
       }
-    })
+   })
+    
+    //map.eachLayer((layer) => {
+    //  if (layer instanceof L.Marker) {
+    //    map.removeLayer(layer)
+    //  }
+    //})
 
     //if (filteredEstablishments.length === 0) {
     //  return
@@ -159,7 +171,7 @@ const LocationsMap: React.FC = () => {
         })
         .addTo(map)
     })
-  }, [map, filteredEstablishments])
+  }, [map, filteredEstablishments, currentEstablishment])
 
   useEffect(() => {
     if (currentEstablishment && routingMachineLoaded) {
