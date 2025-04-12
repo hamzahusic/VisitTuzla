@@ -39,13 +39,20 @@ const UserProfile = ({
           src={profileImg || '/placeholder.svg'}
           alt="User profile image"
           className="h-12 w-12 rounded-full border-2 border-black/50 object-cover object-top"
+          onClick={toggleDropdown}
         />
       ) : (
         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#6B9AC4]">
           <p className="text-xl font-semibold text-white">{img_initials}</p>
         </div>
       )}
-      <span className="hidden text-[17px] sm:block">{userName}</span>
+      <span
+        className="hidden cursor-pointer text-[17px] sm:block"
+        onClick={toggleDropdown}
+      >
+        {userName}
+      </span>
+
       <img
         src="/settings.png"
         alt="Settings"
