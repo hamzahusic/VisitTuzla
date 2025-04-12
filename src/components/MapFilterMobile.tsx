@@ -1,4 +1,4 @@
-"use client"
+'use client'
 
 import React, { useState } from 'react'
 import { useEstablishmentContext } from './EstablishmentsContext'
@@ -6,8 +6,15 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 const MapFilterMobile = () => {
-    const { selectedType, setSelectedType, averagePrice, setAveragePrice, maxDistance, setMaxDistance  } = useEstablishmentContext()
-    const [isModalOpen, setIsModalOpen] = useState(false)
+  const {
+    selectedType,
+    setSelectedType,
+    averagePrice,
+    setAveragePrice,
+    maxDistance,
+    setMaxDistance,
+  } = useEstablishmentContext()
+  const [isModalOpen, setIsModalOpen] = useState(false)
 
   const handleTypeSelect = (type: string) => {
     if (selectedType === type.toLowerCase()) {
@@ -21,28 +28,27 @@ const MapFilterMobile = () => {
     setAveragePrice(e.target.value)
   }
 
-
   const handleDistanceChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setMaxDistance(e.target.value)
   }
-
 
   const toggleModal = () => {
     setIsModalOpen(!isModalOpen)
   }
 
   const clearFilters = () => {
-    setSelectedType(null) 
-    setAveragePrice('') 
-    setMaxDistance('') 
+    setSelectedType(null)
+    setAveragePrice('')
+    setMaxDistance('')
   }
 
   return (
     <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-[10px] md:hidden">
-      <div className="scrollbar-hide flex items-center gap-2 overflow-y-scroll pb-2 z-50">
+      <div className="scrollbar-hide z-50 flex items-center gap-2 overflow-y-scroll pb-2">
         <button
           className={`rounded-[10px] p-2 ${selectedType === 'bakery' ? 'bg-black text-white' : 'bg-[#E8E8E8] text-black'}`}
-          onClick={() => handleTypeSelect('bakery')}>
+          onClick={() => handleTypeSelect('bakery')}
+        >
           Bakery
         </button>
         <button
@@ -88,33 +94,40 @@ const MapFilterMobile = () => {
           Hospital
         </button>
       </div>
-      <button className="relative bottom-1 self-start text-3xl font-bold z-50"
-        onClick={toggleModal} 
+      <button
+        className="relative bottom-1 z-50 self-start text-3xl font-bold"
+        onClick={toggleModal}
       >
         ...
       </button>
 
-
       {isModalOpen && (
-        <div className="fixed inset-0 bg-black/50 flex justify-center items-center  z-[999]">
-          <div className="bg-white p-6 rounded-lg max-w-sm w-full relative">
-          <button className="absolute top-4 right-4 hover:opacity-80" onClick={toggleModal} aria-label="Close">
-            <Image src="/Close.svg" alt="Close" width={20} height={20} />
-          </button>
+        <div className="fixed inset-0 z-[999] flex items-center justify-center bg-black/50">
+          <div className="relative w-full max-w-sm rounded-lg bg-white p-6">
+            <button
+              className="absolute right-4 top-4 hover:opacity-80"
+              onClick={toggleModal}
+              aria-label="Close"
+            >
+              <Image src="/Close.svg" alt="Close" width={20} height={20} />
+            </button>
 
-            <Link href="/get-around">
-              <button
-              className="w-full rounded-[20px] bg-blue-500 py-[14px] text-[15px] text-white mb-4 mt-4"
-              >
-                Get around
-              </button>
-            </Link>
-          <div className="mb-6 mt-2 border-t border-gray-500 md:mt-6 dark:border-white/30" />
+            <div className="mt-8 flex items-center gap-2">
+              <p className="s text-lg font-bold">Want to explore Tuzla?</p>
 
-          <h2 className="text-lg font-bold mb-4">Filters</h2>
+              <Link href="/get-around">
+                <button className="rounded-[15px] bg-black px-[20px] py-[8px] text-[15px] text-white">
+                  Get around
+                </button>
+              </Link>
+            </div>
+
+            <div className="mb-4 mt-2 border-t border-gray-500 dark:border-white/30 md:mt-6" />
+
+            <h2 className="mb-4 text-lg font-bold">Filters</h2>
 
             <div className="mb-4">
-              <label className="block mb-2" htmlFor="price">
+              <label className="mb-2 block" htmlFor="price">
                 Average Price (BAM)
               </label>
               <input
@@ -122,13 +135,13 @@ const MapFilterMobile = () => {
                 id="price"
                 value={averagePrice}
                 onChange={handlePriceChange}
-                className="w-full p-2 border border-gray-300 rounded-[10px]"
+                className="w-full rounded-[10px] border border-gray-300 p-2"
                 placeholder="Enter price"
               />
             </div>
 
             <div className="mb-4">
-              <label className="block mb-2" htmlFor="distance">
+              <label className="mb-2 block" htmlFor="distance">
                 Maximum Distance (km)
               </label>
               <input
@@ -150,19 +163,19 @@ const MapFilterMobile = () => {
                 placeholder="km"
                 value={maxDistance}
                 onChange={handleDistanceChange}
-                className="w-full p-2 mt-2 border border-gray-300 rounded-[10px]"
+                className="mt-2 w-full rounded-[10px] border border-gray-300 p-2"
               />
             </div>
             <div className="mt-6 flex gap-2">
               <button
-                className="w-full bg-black text-white py-2 rounded-[10px]"
+                className="w-full rounded-[10px] bg-black py-2 text-white"
                 onClick={toggleModal}
               >
                 Apply Filters
               </button>
 
               <button
-                className="w-full bg-gray-300 text-black py-2 rounded-lg"
+                className="w-full rounded-lg bg-gray-300 py-2 text-black"
                 onClick={clearFilters}
               >
                 Clear Filters
