@@ -55,8 +55,12 @@ const LocationMobile = ({
         </button>
         <div className="mt-[5px] flex items-center justify-between">
           <div>
-            <h3 className="text-lg font-semibold">{locationData.name}</h3>
-            <p className="my-1 text-sm text-black/80">{locationData.address}</p>
+            <h3 className="max-w-[200px] text-lg font-semibold">
+              {locationData.name}
+            </h3>
+            <p className="my-1 max-w-[220px] text-sm text-black/80">
+              {locationData.address}
+            </p>
             <p className="flex items-center gap-1 text-sm">
               <span
                 className={

@@ -76,7 +76,7 @@ const EditProfilePictureModal = ({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+    <div className="fixed inset-0 z-[999] !ml-0 flex items-center justify-center bg-black bg-opacity-50">
       <div className="rounded-md bg-white p-5 shadow-lg">
         <h2 className="text-lg font-semibold">Edit Profile Picture</h2>
         <input
