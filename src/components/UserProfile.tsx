@@ -62,7 +62,7 @@ const UserProfile = ({
 
       {/* Dropdown Menu */}
       {isDropdownOpen && (
-        <div className="absolute right-0 top-full z-50 mt-2 w-48 rounded-md border border-[rgba(0,_0,_0,_0.1)] bg-white">
+        <div className="absolute right-0 top-full z-[999] mt-2 w-48 rounded-md border border-[rgba(0,_0,_0,_0.1)] bg-white">
           <div className="flex items-center space-x-2 px-4 py-2 font-bold text-gray-800">
             {profileImg ? (
               <img

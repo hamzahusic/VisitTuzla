@@ -2,7 +2,10 @@
 
 import AllLocationsDesktop from '@/components/AllLocationsDesktop'
 import AllLocationsMobile from '@/components/AllLocationsMobile'
-import { EstablishmentProvider, useEstablishmentContext } from '@/components/EstablishmentsContext'
+import {
+  EstablishmentProvider,
+  useEstablishmentContext,
+} from '@/components/EstablishmentsContext'
 import { LocationProvider } from '@/components/LocationContext'
 import LocationMobile from '@/components/LocationMobile'
 import LocationPermission from '@/components/LocationPermision'
@@ -35,7 +38,7 @@ const Map = () => {
         <MapFilterMobile />
         <div className="mx-auto grid max-w-[1440px] grid-cols-1 md:grid-cols-[auto_1fr] lg:grid-cols-[auto_2fr_auto]">
           <MapFilterDesktop />
-          <div className="z-50 h-[85vh] w-full min-w-[-webkit-fill-available] rounded-xl md:h-full md:overflow-hidden">
+          <div className="z-50 h-[80vh] w-full min-w-[-webkit-fill-available] rounded-xl md:h-full md:overflow-hidden">
             <LocationsMap />
           </div>
           <AllLocationsMobile />
@@ -47,5 +50,3 @@ const Map = () => {
 }
 
 export default Map
-
-
