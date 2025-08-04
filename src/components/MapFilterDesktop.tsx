@@ -143,7 +143,13 @@ const MapFilterDesktop = () => {
             className="embla__prev absolute left-[-10px] top-[40%] rounded-full border border-black/20 bg-black/5 p-[12px_14px_12px_12px] dark:border-white/30 dark:bg-white/10"
             onClick={scrollPrev}
           >
-            <Image src={Arrow || "/placeholder.svg"} width={30} height={30} alt="Arrow icon left" />
+            <Image 
+              src={Arrow || "/placeholder.svg"}   
+              width={30} 
+              height={30} 
+              alt="Arrow icon left" 
+              className="dark:invert"
+            />
           </button>
         )}
         {canScrollNext && (
