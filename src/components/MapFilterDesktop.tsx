@@ -167,9 +167,11 @@ const MapFilterDesktop = () => {
           type="number"
           name="price"
           placeholder="BAM"
-          value={averagePrice}
+          value={averagePrice || ""}
           onChange={handlePriceChange}
-          className="mt-[15px] w-full rounded-[10px] border border-black px-[10px] py-[6px]"
+          className="mt-[15px] w-full rounded-[10px] border border-black px-[10px] py-[6px]
+          text-black bg-white placeholder-gray-500 
+               dark:text-white dark:bg-gray-800 dark:placeholder-gray-400 dark:border-white "
         />
       </div>
       <div>
@@ -194,7 +196,8 @@ const MapFilterDesktop = () => {
           min="0"
           max="250"
           placeholder="km"
-          className={`max-w-[85px] rounded-[10px] border z-50 ${
+          className={`max-w-[85px] rounded-[10px] border z-50 text-black bg-white placeholder-gray-500 
+               dark:text-white dark:bg-gray-800 dark:placeholder-gray-400 dark:border-white ${
             location ? "border-black" : "border-gray-200"
           } p-[6px]`}
           disabled={!location}
