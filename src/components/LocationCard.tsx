@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import starIcon from '../assets/icons/star.png'
 import arrowIcon from '../assets/icons/arrow.png'
+import arrowIconWhite from '../assets/icons/arrow-white.png'
 
 type LocationCardProps = {
   img: string
@@ -48,7 +49,14 @@ const LocationCard = ({
                 width={15}
                 height={15}
                 alt="Open comments icon"
-                className="-rotate-90"
+                className="-rotate-90 block dark:hidden"
+              />
+              <Image
+                src={arrowIconWhite}
+                width={15}
+                height={15}
+                alt="Open comments icon white"
+                className="-rotate-90 hidden dark:block"
               />
             </button>
             <p className="flex items-center">

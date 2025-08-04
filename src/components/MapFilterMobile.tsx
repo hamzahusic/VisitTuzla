@@ -46,49 +46,49 @@ const MapFilterMobile = () => {
     <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-[10px] md:hidden">
       <div className="scrollbar-hide z-50 flex items-center gap-2 overflow-y-scroll pb-2">
         <button
-          className={`rounded-[10px] p-2 ${selectedType === 'bakery' ? 'bg-black text-white' : 'bg-[#E8E8E8] text-black'}`}
+          className={`rounded-[10px] p-2 ${selectedType === 'bakery' ? 'bg-black text-white' : 'bg-[#f2f2f2] text-black dark:bg-[#384856] dark:text-white'}`}
           onClick={() => handleTypeSelect('bakery')}
         >
           Bakery
         </button>
         <button
-          className={`rounded-[10px] p-2 ${selectedType === 'caffe' ? 'bg-black text-white' : 'bg-[#E8E8E8] text-black'}`}
+          className={`rounded-[10px] p-2 ${selectedType === 'caffe' ? 'bg-black text-white' : 'bg-[#f2f2f2] text-black dark:bg-[#384856] dark:text-white'}`}
           onClick={() => handleTypeSelect('caffe')}
         >
           Cafe
         </button>
         <button
-          className={`rounded-[10px] p-2 ${selectedType === 'restaurant' ? 'bg-black text-white' : 'bg-[#E8E8E8] text-black'}`}
+          className={`rounded-[10px] p-2 ${selectedType === 'restaurant' ? 'bg-black text-white' : 'bg-[#f2f2f2] text-black dark:bg-[#384856] dark:text-white'}`}
           onClick={() => handleTypeSelect('restaurant')}
         >
           Restaurant
         </button>
         <button
-          className={`rounded-[10px] p-2 ${selectedType === 'souvenirs' ? 'bg-black text-white' : 'bg-[#E8E8E8] text-black'}`}
+          className={`rounded-[10px] p-2 ${selectedType === 'souvenirs' ? 'bg-black text-white' : 'bg-[#f2f2f2] text-black dark:bg-[#384856] dark:text-white'}`}
           onClick={() => handleTypeSelect('souvenirs')}
         >
           Souvenirs
         </button>
         <button
-          className={`rounded-[10px] p-2 ${selectedType === 'hotel' ? 'bg-black text-white' : 'bg-[#E8E8E8] text-black'}`}
+          className={`rounded-[10px] p-2 ${selectedType === 'hotel' ? 'bg-black text-white' : 'bg-[#f2f2f2] text-black dark:bg-[#384856] dark:text-white'}`}
           onClick={() => handleTypeSelect('hotel')}
         >
           Hotel
         </button>
         <button
-          className={`rounded-[10px] p-2 ${selectedType === 'airport' ? 'bg-black text-white' : 'bg-[#E8E8E8] text-black'}`}
+          className={`rounded-[10px] p-2 ${selectedType === 'airport' ? 'bg-black text-white' : 'bg-[#f2f2f2] text-black dark:bg-[#384856] dark:text-white'}`}
           onClick={() => handleTypeSelect('airport')}
         >
           Airport
         </button>
         <button
-          className={`rounded-[10px] p-2 ${selectedType === 'mall' ? 'bg-black text-white' : 'bg-[#E8E8E8] text-black'}`}
+          className={`rounded-[10px] p-2 ${selectedType === 'mall' ? 'bg-black text-white' : 'bg-[#f2f2f2] text-black dark:bg-[#384856] dark:text-white'}`}
           onClick={() => handleTypeSelect('mall')}
         >
           Mall
         </button>
         <button
-          className={`rounded-[10px] p-2 ${selectedType === 'hospital' ? 'bg-black text-white' : 'bg-[#E8E8E8] text-black'}`}
+          className={`rounded-[10px] p-2 ${selectedType === 'hospital' ? 'bg-black text-white' : 'bg-[#f2f2f2] text-black dark:bg-[#384856] dark:text-white'}`}
           onClick={() => handleTypeSelect('airport')}
         >
           Hospital
@@ -103,7 +103,7 @@ const MapFilterMobile = () => {
 
       {isModalOpen && (
         <div className="fixed inset-0 z-[999] flex items-center justify-center bg-black/50">
-          <div className="relative w-full max-w-sm rounded-lg bg-white p-6">
+          <div className="relative w-full max-w-sm rounded-lg bg-white p-6 dark:bg-slate-800">
             <button
               className="absolute right-4 top-4 hover:opacity-80"
               onClick={toggleModal}
@@ -135,7 +135,7 @@ const MapFilterMobile = () => {
                 id="price"
                 value={averagePrice}
                 onChange={handlePriceChange}
-                className="w-full rounded-[10px] border border-gray-300 p-2"
+                className="w-full rounded-[10px] border border-gray-300 p-2 dark:bg-[#1f2937]"
                 placeholder="Enter price"
               />
             </div>
@@ -163,7 +163,7 @@ const MapFilterMobile = () => {
                 placeholder="km"
                 value={maxDistance}
                 onChange={handleDistanceChange}
-                className="mt-2 w-full rounded-[10px] border border-gray-300 p-2"
+                className="mt-2 w-full rounded-[10px] border border-gray-300 p-2 dark:bg-[#1f2937]"
               />
             </div>
             <div className="mt-6 flex gap-2">
