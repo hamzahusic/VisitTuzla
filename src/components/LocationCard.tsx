@@ -33,7 +33,7 @@ const LocationCard = ({
       <div className="mt-[15px] flex items-center justify-between">
         <div>
           <h3 className="font-semibold">{name}</h3>
-          <p className="text-sm text-black/80">{address}</p>
+          <p className="text-sm text-black/80 dark:text-white">{address}</p>
           <p className="text-sm">
             <span className={isOpen ? 'text-[#118FF0]' : 'text-[#F01115]'}>
               {isOpen ? 'Open ' : 'Closed '}

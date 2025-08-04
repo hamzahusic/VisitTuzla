@@ -58,7 +58,7 @@ const LocationMobile = ({
             <h3 className="max-w-[200px] text-lg font-semibold">
               {locationData.name}
             </h3>
-            <p className="my-1 max-w-[220px] text-sm text-black/80">
+            <p className="my-1 max-w-[220px] text-sm text-black/80 dark:text-white">
               {locationData.address}
             </p>
             <p className="flex items-center gap-1 text-sm">
