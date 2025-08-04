@@ -137,13 +137,13 @@ const GetAroundPage: React.FC = () => {
 
       <div className="mt-4 flex justify-center gap-2 md:hidden">
         <button
-          className="rounded-lg bg-gray-200 px-4 py-2"
+          className="rounded-lg bg-gray-200 px-4 py-2 dark:bg-black"
           onClick={() => setMobileOverlay('converter')}
         >
           Currency Converter
         </button>
         <button
-          className="rounded-lg bg-gray-200 px-4 py-2"
+          className="rounded-lg bg-gray-200 px-4 py-2 dark:bg-black"
           onClick={() => setMobileOverlay('emergency')}
         >
           Emergency Numbers
@@ -157,7 +157,7 @@ const GetAroundPage: React.FC = () => {
           </div>
         )}
         {activeMobileSection === 'emergency' && (
-          <div className="rounded-lg bg-white p-4 dark-bg-[#111827]">
+          <div className="rounded-lg bg-white p-4 dark:bg-[#111827]">
             <EmergencyNumbers />
           </div>
         )}
@@ -180,13 +180,13 @@ const GetAroundPage: React.FC = () => {
       </main>
 
       {mobileOverlay && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 md:hidden">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 md:hidden ">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 50 }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
-            className="relative w-11/12 max-w-sm rounded-lg bg-white p-4 shadow-lg"
+            className="relative w-11/12 max-w-sm rounded-lg bg-white p-4 shadow-lg dark:bg-[#111827]"
           >
             <button
               className="absolute right-2 top-2 text-gray-600"
