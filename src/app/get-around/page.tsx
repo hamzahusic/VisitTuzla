@@ -131,7 +131,7 @@ const GetAroundPage: React.FC = () => {
   }
 
   return (
-    <div className="bg-white-100 min-h-screen p-4 py-0">
+    <div className="bg-white-100 min-h-screen p-4 py-0 dark:bg-gray-900 dark:text-white">
       <Header toggleDropdown={toggleDropdown} isDropdownOpen={isDropdownOpen} />
       <HeroSection />
 
@@ -152,19 +152,19 @@ const GetAroundPage: React.FC = () => {
 
       <div className="mt-4 md:hidden">
         {activeMobileSection === 'converter' && (
-          <div className="rounded-lg bg-white p-4">
+          <div className="rounded-lg bg-white p-4 ">
             <CurrencyConverter />
           </div>
         )}
         {activeMobileSection === 'emergency' && (
-          <div className="rounded-lg bg-white p-4">
+          <div className="rounded-lg bg-white p-4 dark-bg-[#111827]">
             <EmergencyNumbers />
           </div>
         )}
       </div>
 
       <main className="mt-8 flex flex-col items-center md:flex-row md:justify-between md:gap-4">
-        <section className="hidden rounded-lg bg-white p-4 md:block md:w-1/6">
+        <section className="hidden rounded-lg bg-white p-4 md:block md:w-1/6 dark:bg-[#111827] dark:text-white">
           <CurrencyConverter />
         </section>
 
@@ -174,7 +174,7 @@ const GetAroundPage: React.FC = () => {
           </div>
         </section>
 
-        <section className="hidden rounded-lg bg-white p-4 md:block md:w-1/6">
+        <section className="hidden rounded-lg bg-white p-4 md:block md:w-1/6  dark:bg-[#111827] dark:text-white dark:border-gray-600">
           <EmergencyNumbers />
         </section>
       </main>
