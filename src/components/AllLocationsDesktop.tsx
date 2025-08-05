@@ -1,64 +1,32 @@
 'use client'
-
 import { isOpen } from '@/utils/calculateIsOpen'
 import { useEstablishmentContext } from './EstablishmentsContext'
 import LocationCard from './LocationCard'
-import { useEffect, useState } from 'react'
-import { useLocationContext } from './LocationContext'
+import { useState, useMemo } from 'react' // Import useMemo
 
 const AllLocationsDesktop = () => {
   const {
-    filteredEstablishments,
-    setFilteredEstablishments,
+    filteredEstablishments, // This is now the input list from the context
     setEstablishmentsOverview,
   } = useEstablishmentContext()
-
   const [sortBy, setSortBy] = useState('newest')
-  const { location } = useLocationContext()
 
-  useEffect(() => {
-    const sortEstablishments = async () => {
-      const sorted = [...filteredEstablishments]
-
-      if (sortBy === 'low_to_high') {
-        sorted.sort((a, b) => a.average_price - b.average_price)
-      } else if (sortBy === 'high_to_low') {
-        sorted.sort((a, b) => b.average_price - a.average_price)
-      } else if (sortBy === 'rating') {
-        sorted.sort((a, b) => b.rating - a.rating)
-      }
-      // else if (sortBy === 'distance' && location) {
-      //   try {
-      //     // Import Leaflet only on client side
-      //     if (typeof window !== 'undefined') {
-      //       // Dynamic import using regular import() instead of next/dynamic
-      //       const L = await import('leaflet')
-
-      //       const userLatLng = L.latLng(
-      //         location.latitude ?? 0,
-      //         location.longitude ?? 0
-      //       )
-
-      //       sorted.sort((a, b) => {
-      //         const distA = userLatLng.distanceTo(
-      //           L.latLng(a.latitude, a.longitude)
-      //         )
-      //         const distB = userLatLng.distanceTo(
-      //           L.latLng(b.latitude, b.longitude)
-      //         )
-      //         return distA - distB
-      //       })
-      //     }
-      //   } catch (error) {
-      //     console.error('Error sorting by distance:', error)
-      //   }
-      //}
-
-      setFilteredEstablishments(sorted)
+  // Use useMemo to create the sorted list
+  const displayedEstablishments = useMemo(() => {
+    const sorted = [...filteredEstablishments] // Create a shallow copy to sort
+    if (sortBy === 'low_to_high') {
+      sorted.sort((a, b) => a.average_price - b.average_price)
+    } else if (sortBy === 'high_to_low') {
+      sorted.sort((a, b) => b.average_price - a.average_price)
+    } else if (sortBy === 'rating') {
+      sorted.sort((a, b) => b.rating - a.rating)
     }
-
-    void sortEstablishments()
-  }, [sortBy])
+    // If you had a 'distance' sort and 'location' was available and stable:
+    // else if (sortBy === 'distance' && location) {
+    //   // ... your Leaflet distance sorting logic here ...
+    // }
+    return sorted
+  }, [filteredEstablishments, sortBy]) // Recalculate only when filteredEstablishments or sortBy changes
 
   return (
     <div className="hidden max-w-[400px] pl-[20px] pr-[25px] xl:block">
@@ -83,8 +51,8 @@ const AllLocationsDesktop = () => {
         </div>
       </div>
       <div className="custom-scrollbar max-h-[700px] w-fit overflow-y-scroll pr-2">
-        {filteredEstablishments.length > 0 ? (
-          filteredEstablishments.map((establishment) => (
+        {displayedEstablishments.length > 0 ? ( // Use displayedEstablishments here
+          displayedEstablishments.map((establishment) => (
             <div
               key={establishment.id}
               onClick={() => setEstablishmentsOverview(establishment)}

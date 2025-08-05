@@ -1,5 +1,6 @@
 'use client'
-import React, { useState } from 'react'
+import type React from 'react'
+import { useState } from 'react'
 import Header from '../../components/Header'
 import HeroSection from '../../components/HeroSection'
 import CurrencyConverter from '../../components/CurrencyConverter'
@@ -12,9 +13,7 @@ const GetAroundPage: React.FC = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [selectedCard, setSelectedCard] = useState<string | null>(null)
-  const [activeMobileSection, setActiveMobileSection] = useState<string | null>(
-    null
-  )
+  // Removed unused activeMobileSection state
   const [mobileOverlay, setMobileOverlay] = useState<
     'converter' | 'emergency' | null
   >(null)
@@ -150,13 +149,14 @@ const GetAroundPage: React.FC = () => {
         </button>
       </div>
 
+      {/* Fixed: Use mobileOverlay instead of activeMobileSection */}
       <div className="mt-4 md:hidden">
-        {activeMobileSection === 'converter' && (
+        {mobileOverlay === 'converter' && (
           <div className="rounded-lg bg-white p-4">
             <CurrencyConverter />
           </div>
         )}
-        {activeMobileSection === 'emergency' && (
+        {mobileOverlay === 'emergency' && (
           <div className="rounded-lg bg-white p-4">
             <EmergencyNumbers />
           </div>
@@ -167,13 +167,11 @@ const GetAroundPage: React.FC = () => {
         <section className="hidden rounded-lg bg-white p-4 md:block md:w-1/6">
           <CurrencyConverter />
         </section>
-
         <section className="flex w-full justify-center md:w-3/5">
           <div className="w-full">
             <InformationCardsSection handleCardClick={handleCardClick} />
           </div>
         </section>
-
         <section className="hidden rounded-lg bg-white p-4 md:block md:w-1/6">
           <EmergencyNumbers />
         </section>

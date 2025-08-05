@@ -29,7 +29,11 @@ const initializeRoutingMachine = async () => {
 }
 
 const LocationsMap: React.FC = () => {
-  const { filteredEstablishments, currentEstablishment, selectedType, establishments, setEstablishmentsOverview  } = useEstablishmentContext()
+  const {
+    filteredEstablishments,
+    currentEstablishment,
+    setEstablishmentsOverview,
+  } = useEstablishmentContext()
   const { location } = useLocationContext()
 
   const [map, setMap] = useState<L.Map | null>(null)
@@ -78,7 +82,7 @@ const LocationsMap: React.FC = () => {
     const createMarker = (
       i: number,
       waypoint: L.Routing.Waypoint,
-      n: number
+      _n: number
     ) => {
       // i is the waypoint index (0 = start, 1 = end for a simple route)
       const icon =
@@ -144,8 +148,8 @@ const LocationsMap: React.FC = () => {
       if (layer instanceof L.Marker) {
         map?.removeLayer(layer)
       }
-   })
-    
+    })
+
     //map.eachLayer((layer) => {
     //  if (layer instanceof L.Marker) {
     //    map.removeLayer(layer)
@@ -155,11 +159,9 @@ const LocationsMap: React.FC = () => {
     //if (filteredEstablishments.length === 0) {
     //  return
     //}
-    
 
     //Uncommnet if you don't want to show locations pins when it is not selected type
     //if (!selectedType) return
-
 
     filteredEstablishments.forEach((loc: Establishment) => {
       L.marker([loc.latitude, loc.longitude], {
