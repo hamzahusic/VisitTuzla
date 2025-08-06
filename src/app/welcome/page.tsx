@@ -10,6 +10,7 @@ import Register from '@/components/welcomeRegister'
 import Login from '@/components/welcomeLogin'
 import Map from '@/components/welcomeGoToMap'
 import Footer from '@/components/welcomeFooter'
+import { useState } from 'react'
 
 const Welcome = () => {
   return (
