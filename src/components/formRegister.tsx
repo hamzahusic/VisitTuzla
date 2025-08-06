@@ -5,6 +5,13 @@ interface RegisterFormProps {
   setEmail: Dispatch<React.SetStateAction<string>>
   setPassword: Dispatch<React.SetStateAction<string>>
   setConfirmPassword: Dispatch<React.SetStateAction<string>>
+  error: {
+    username: string
+    email: string
+    password: string
+    confirmPassword: string
+    allFieldsMissing: string
+  }
 }
 
 const RegisterForm: FC<RegisterFormProps> = ({
@@ -12,9 +19,13 @@ const RegisterForm: FC<RegisterFormProps> = ({
   setEmail,
   setPassword,
   setConfirmPassword,
+  error,
 }) => {
   return (
-    <form className="space-y-2">
+    <form className="space-y-1">
+      {error.allFieldsMissing != '' && (
+        <div className="text-sm text-red-500">{error.allFieldsMissing}</div>
+      )}
       <div>
         <label htmlFor="name">Username</label>
         <input
@@ -23,6 +34,9 @@ const RegisterForm: FC<RegisterFormProps> = ({
           className="w-full rounded-2xl border border-gray-300 bg-white p-2 text-black placeholder:text-gray-400 dark:border-gray-600 dark:bg-white/10 dark:text-white dark:placeholder:text-gray-300"
           onChange={(e) => setUsername(e.target.value)}
         />
+        {error.username != '' && (
+          <div className="text-sm text-red-500">{error.username}</div>
+        )}
       </div>
       <div>
         <label htmlFor="email">E-mail</label>
@@ -32,6 +46,9 @@ const RegisterForm: FC<RegisterFormProps> = ({
           className="w-full rounded-2xl border border-gray-300 bg-white p-2 text-black placeholder:text-gray-400 dark:border-gray-600 dark:bg-white/10 dark:text-white dark:placeholder:text-gray-300"
           onChange={(e) => setEmail(e.target.value)}
         />
+        {error.email != '' && (
+          <div className="text-sm text-red-500">{error.email}</div>
+        )}
       </div>
       <div>
         <label htmlFor="password">Password</label>
@@ -41,6 +58,9 @@ const RegisterForm: FC<RegisterFormProps> = ({
           className="w-full rounded-2xl border border-gray-300 bg-white p-2 text-black placeholder:text-gray-400 dark:border-gray-600 dark:bg-white/10 dark:text-white dark:placeholder:text-gray-300"
           onChange={(e) => setPassword(e.target.value)}
         />
+        {error.password != '' && (
+          <div className="text-sm text-red-500">{error.password}</div>
+        )}
       </div>
       <div>
         <label htmlFor="confirmPassword">Re-enter password</label>
@@ -50,6 +70,9 @@ const RegisterForm: FC<RegisterFormProps> = ({
           className="w-full rounded-2xl border border-gray-300 bg-white p-2 text-black placeholder:text-gray-400 dark:border-gray-600 dark:bg-white/10 dark:text-white dark:placeholder:text-gray-300"
           onChange={(e) => setConfirmPassword(e.target.value)}
         />
+        {error.confirmPassword != '' && (
+          <div className="text-sm text-red-500">{error.confirmPassword}</div>
+        )}
       </div>
     </form>
   )
