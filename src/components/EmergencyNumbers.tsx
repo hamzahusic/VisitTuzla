@@ -9,7 +9,7 @@ const emergencyNumbers = [
 
 const EmergencyNumbers = () => {
   return (
-    <div className="rounded-lg bg-white p-4 lg:w-[60%] dark:bg-[#111827] dark:text-white ">
+    <div className="rounded-lg bg-white p-4 lg:w-[60%] dark:bg-[#213343]  dark:text-white ">
       <h2 className="mb-6 whitespace-nowrap text-2xl font-bold">
         Emergency numbers
       </h2>

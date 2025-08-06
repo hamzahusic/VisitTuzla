@@ -131,40 +131,40 @@ const GetAroundPage: React.FC = () => {
   }
 
   return (
-    <div className="bg-white-100 min-h-screen p-4 py-0 dark:bg-gray-900 dark:text-white">
+    <div className="bg-white-100 min-h-screen p-4 py-0 dark:bg-[#213343] dark:text-white">
       <Header toggleDropdown={toggleDropdown} isDropdownOpen={isDropdownOpen} />
       <HeroSection />
 
       <div className="mt-4 flex justify-center gap-2 md:hidden">
         <button
-          className="rounded-lg bg-gray-200 px-4 py-2 dark:bg-black"
+          className="rounded-lg bg-gray-200 px-4 py-2 dark:bg-[#384856]"
           onClick={() => setMobileOverlay('converter')}
         >
           Currency Converter
         </button>
         <button
-          className="rounded-lg bg-gray-200 px-4 py-2 dark:bg-black"
+          className="rounded-lg bg-gray-200 px-4 py-2 dark:bg-[#384856]"
           onClick={() => setMobileOverlay('emergency')}
         >
           Emergency Numbers
         </button>
       </div>
 
-      <div className="mt-4 md:hidden">
+      <div className="mt-4 md:hidden dark:bg-[#1e293b]">
         {activeMobileSection === 'converter' && (
-          <div className="rounded-lg bg-white p-4 ">
+          <div className="rounded-lg bg-white p-4 dark:bg-[#1e293b]">
             <CurrencyConverter />
           </div>
         )}
         {activeMobileSection === 'emergency' && (
-          <div className="rounded-lg bg-white p-4 dark:bg-[#111827]">
+          <div className="rounded-lg bg-white p-4 dark:bg-[#213343]">
             <EmergencyNumbers />
           </div>
         )}
       </div>
 
-      <main className="mt-8 flex flex-col items-center md:flex-row md:justify-between md:gap-4">
-        <section className="hidden rounded-lg bg-white p-4 md:block md:w-1/6 dark:bg-[#111827] dark:text-white">
+      <main className="mt-8 flex flex-col items-center md:flex-row md:justify-between md:gap-4 dark:bg-[#213343]  ">
+        <section className="hidden rounded-lg bg-white p-4 md:block md:w-1/6 dark:bg-[#213343] dark:text-white">
           <CurrencyConverter />
         </section>
 
@@ -174,7 +174,7 @@ const GetAroundPage: React.FC = () => {
           </div>
         </section>
 
-        <section className="hidden rounded-lg bg-white p-4 md:block md:w-1/6  dark:bg-[#111827] dark:text-white dark:border-gray-600">
+        <section className="hidden rounded-lg bg-white p-4 md:block md:w-1/6  dark:bg-[#213343] dark:text-white dark:border-gray-600">
           <EmergencyNumbers />
         </section>
       </main>
@@ -186,7 +186,7 @@ const GetAroundPage: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 50 }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
-            className="relative w-11/12 max-w-sm rounded-lg bg-white p-4 shadow-lg dark:bg-[#111827]"
+            className="relative w-11/12 max-w-sm rounded-lg bg-white p-4 shadow-lg dark:bg-[#213343]"
           >
             <button
               className="absolute right-2 top-2 text-gray-600"
