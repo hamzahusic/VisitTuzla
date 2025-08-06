@@ -19,6 +19,10 @@ const AllLocationsDesktop = () => {
   const sortEstablishments = async (sortType: string, list: any[]) => {
     const sorted = [...list]
 
+  useEffect(() => {
+    const sortEstablishments = async () => {
+      const sorted = [...filteredEstablishments]
+
       if (sortBy === 'low_to_high') {
         sorted.sort((a, b) => a.average_price - b.average_price)
       } else if (sortBy === 'high_to_low') {
@@ -56,14 +60,8 @@ const AllLocationsDesktop = () => {
       setFilteredEstablishments(sorted)
     }
 
-useEffect(() => {
-    void sortEstablishments(sortBy, filteredEstablishments)
+    void sortEstablishments()
   }, [sortBy])
-
-useEffect(() => {
-    void sortEstablishments(sortBy, filteredEstablishments)
-  }, [filteredEstablishments])
-
 
   return (
     <div className="hidden max-w-[400px] pl-[20px] pr-[25px] xl:block">
