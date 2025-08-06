@@ -54,6 +54,6 @@
   },
   "packageManager": "pnpm@9.12.1",
   "lint-staged": {
-    "*.{js,jsx,ts,tsx}": "next lint --fix --file"
+    "*.{js,jsx,ts,tsx}": "eslint ."
   }
 }
