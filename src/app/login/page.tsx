@@ -15,6 +15,7 @@ import { useRouter } from 'next/navigation'
 const Login = () => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [error, setError] = useState<string | null>(null)
   const router = useRouter()
 
   const { data: session, status } = useSession()
@@ -27,6 +28,7 @@ const Login = () => {
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
+    setError(null)
 
     const result = await signIn('credentials', {
       redirect: false,
@@ -35,12 +37,8 @@ const Login = () => {
     })
 
     if (!result?.ok) {
-      // Handle error
-      console.log('Login failed, no user found')
+      setError('Invalid credentials, please verify them and try again.')
     } else {
-      // Handle successful login
-      console.log('Login successful', email, password)
-      console.log(result)
       router.push('/map')
     }
   }
@@ -75,12 +73,22 @@ const Login = () => {
         <div className="md:mt-50 relative block px-5 md:hidden md:w-1/3">
           <Divider />
         </div>
-        <div className="absolute z-10 hidden md:ml-24 md:mt-80 md:block md:w-1/3 lg:ml-52 lg:w-1/4">
-          <LoginForm setEmail={setEmail} setPassword={setPassword} />
+        <div
+          className={`absolute z-10 hidden md:ml-24 ${error ? 'md:mt-[280px]' : 'md:mt-80'} md:block md:w-1/3 lg:ml-52 lg:w-1/4`}
+        >
+          <LoginForm
+            setEmail={setEmail}
+            setPassword={setPassword}
+            error={error}
+          />
         </div>
         {/*small*/}
         <div className="md:mt-50 relative block w-full px-5 md:hidden">
-          <LoginForm setEmail={setEmail} setPassword={setPassword} />
+          <LoginForm
+            setEmail={setEmail}
+            setPassword={setPassword}
+            error={error}
+          />
         </div>
 
         {/*small*/}
