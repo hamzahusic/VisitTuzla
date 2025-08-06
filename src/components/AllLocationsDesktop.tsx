@@ -13,12 +13,11 @@ const AllLocationsDesktop = () => {
     setEstablishmentsOverview,
   } = useEstablishmentContext()
 
-  const [sortBy, setSortBy] = useState('newest')
+  const [sortBy, setSortBy] = useState('low_to_high')
   const { location } = useLocationContext()
 
-  useEffect(() => {
-    const sortEstablishments = async () => {
-      const sorted = [...filteredEstablishments]
+  const sortEstablishments = async (sortType: string, list: any[]) => {
+    const sorted = [...list]
 
       if (sortBy === 'low_to_high') {
         sorted.sort((a, b) => a.average_price - b.average_price)
@@ -57,8 +56,14 @@ const AllLocationsDesktop = () => {
       setFilteredEstablishments(sorted)
     }
 
-    void sortEstablishments()
+useEffect(() => {
+    void sortEstablishments(sortBy, filteredEstablishments)
   }, [sortBy])
+
+useEffect(() => {
+    void sortEstablishments(sortBy, filteredEstablishments)
+  }, [filteredEstablishments])
+
 
   return (
     <div className="hidden max-w-[400px] pl-[20px] pr-[25px] xl:block">
@@ -71,7 +76,7 @@ const AllLocationsDesktop = () => {
           <select
             name="sort"
             id="sort"
-            className="border-none outline-none dark:bg-white/10"
+            className="border-none outline-none dark:bg-[#213343]"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
           >
