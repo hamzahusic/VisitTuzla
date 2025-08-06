@@ -30,6 +30,11 @@ const Login = () => {
     e.preventDefault()
     setError(null)
 
+    if (!email.trim() || !password.trim()) {
+      setError('Please fill in both fields.')
+      return
+    }
+
     const result = await signIn('credentials', {
       redirect: false,
       email,
