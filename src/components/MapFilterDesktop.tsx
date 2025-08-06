@@ -67,6 +67,7 @@ const MapFilterDesktop = () => {
 
   const handlePriceChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const price = e.target.value
+    if (Number(price) < 0) return
     setAveragePrice(price) 
   }
 
@@ -175,6 +176,7 @@ const MapFilterDesktop = () => {
           placeholder="BAM"
           value={averagePrice || ""}
           onChange={handlePriceChange}
+          min="0"
           className="mt-[15px] w-full rounded-[10px] border border-black px-[10px] py-[6px]
           text-black bg-white placeholder-gray-500 
                dark:text-white dark:bg-gray-800 dark:placeholder-gray-400 dark:border-white "
