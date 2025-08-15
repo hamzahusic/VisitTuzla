@@ -44,27 +44,38 @@ export function EstablishmentForm({
     if (mode === 'create' && typeof window !== 'undefined') {
       const saved = sessionStorage.getItem('establishment-form')
       if (saved) {
-        const parsed = JSON.parse(saved)
-        return { ...parsed, image: null } // Don't restore file objects
+        const parsed = JSON.parse(saved) as Partial<FormData>
+        return {
+          name: parsed.name ?? '',
+          type: parsed.type ?? '',
+          address: parsed.address ?? '',
+          open_time: parsed.open_time ?? '',
+          close_time: parsed.close_time ?? '',
+          average_price: parsed.average_price ?? '',
+          description: parsed.description ?? '',
+          latitude: parsed.latitude ?? '',
+          longitude: parsed.longitude ?? '',
+          image: null,
+        }
       }
     }
 
     return {
-      name: initialData.name || '',
-      type: initialData.type || '',
-      address: initialData.address || '',
-      open_time: initialData.open_time || '',
-      close_time: initialData.close_time || '',
-      average_price: initialData.average_price || '',
-      description: initialData.description || '',
-      latitude: initialData.latitude || '',
-      longitude: initialData.longitude || '',
+      name: initialData.name ?? '',
+      type: initialData.type ?? '',
+      address: initialData.address ?? '',
+      open_time: initialData.open_time ?? '',
+      close_time: initialData.close_time ?? '',
+      average_price: initialData.average_price ?? '',
+      description: initialData.description ?? '',
+      latitude: initialData.latitude ?? '',
+      longitude: initialData.longitude ?? '',
       image: null,
     }
   })
 
   const [imagePreview, setImagePreview] = useState<string | null>(
-    initialImageUrl || null
+    initialImageUrl ?? null
   )
   const [isSubmitting, setIsSubmitting] = useState(false)
 
@@ -306,15 +317,15 @@ export function EstablishmentForm({
               <div className="flex w-full items-center justify-center">
                 <label
                   htmlFor="image-upload"
-                  className="border-muted-foreground/25 bg-muted/50 hover:bg-muted/75 flex h-32 w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed transition-colors"
+                  className="flex h-32 w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-muted-foreground/25 bg-muted/50 transition-colors hover:bg-muted/75"
                 >
                   <div className="flex flex-col items-center justify-center pb-6 pt-5">
-                    <Upload className="text-muted-foreground mb-2 h-8 w-8" />
-                    <p className="text-muted-foreground mb-2 text-sm">
+                    <Upload className="mb-2 h-8 w-8 text-muted-foreground" />
+                    <p className="mb-2 text-sm text-muted-foreground">
                       <span className="font-semibold">Click to upload</span> or
                       drag and drop
                     </p>
-                    <p className="text-muted-foreground text-xs">
+                    <p className="text-xs text-muted-foreground">
                       PNG, JPG or JPEG (MAX. 10MB)
                     </p>
                   </div>

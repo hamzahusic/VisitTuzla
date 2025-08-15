@@ -242,8 +242,9 @@ export function EstablishmentsAdminPage() {
                           Delete Establishment
                         </AlertDialogTitle>
                         <AlertDialogDescription>
-                          Are you sure you want to delete "{establishment.name}
-                          "? This action cannot be undone.
+                          Are you sure you want to delete &quot;
+                          {establishment.name}&quot;? This action cannot be
+                          undone.
                         </AlertDialogDescription>
                       </AlertDialogHeader>
                       <AlertDialogFooter>
