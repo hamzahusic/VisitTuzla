@@ -6,12 +6,27 @@ import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog'
+import Link from 'next/link'
+
+import {
   Search,
   MapPin,
   Clock,
   DollarSign,
   ChevronLeft,
   ChevronRight,
+  Pencil,
+  Trash2,
 } from 'lucide-react'
 
 // Mock data for establishments
@@ -119,7 +134,7 @@ const mockEstablishments = [
 
 const ITEMS_PER_PAGE = 5
 
-export function EstablishmentsPage() {
+export function EstablishmentsAdminPage() {
   const [searchTerm, setSearchTerm] = useState('')
   const [currentPage, setCurrentPage] = useState(1)
 
@@ -153,6 +168,11 @@ export function EstablishmentsPage() {
     return `${displayHour}:${minutes} ${am_pm}`
   }
 
+  const handleDelete = (id: number, name: string) => {
+    console.log(`Deleting establishment ${id}: ${name}`)
+    // TODO: Implement actual delete functionality
+  }
+
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="mb-8">
@@ -164,7 +184,7 @@ export function EstablishmentsPage() {
 
       {/* Search Bar */}
       <div className="relative mb-8">
-        <Search className="text-muted-foreground absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 transform" />
+        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 transform text-muted-foreground" />
         <Input
           placeholder="Search establishments by name..."
           value={searchTerm}
@@ -175,7 +195,7 @@ export function EstablishmentsPage() {
 
       {/* Results Info */}
       <div className="mb-6">
-        <p className="text-muted-foreground text-sm">
+        <p className="text-sm text-muted-foreground">
           Showing {currentEstablishments.length} of{' '}
           {filteredEstablishments.length} establishments
           {searchTerm && ` for "${searchTerm}"`}
@@ -196,6 +216,50 @@ export function EstablishmentsPage() {
                   alt={establishment.name}
                   className="h-full w-full object-cover"
                 />
+                <div className="absolute right-2 top-2 flex gap-1">
+                  <Link href={`/dashboard/update/${establishment.id}`}>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      className="h-8 w-8 p-0"
+                    >
+                      <Pencil className="h-4 w-4" />
+                    </Button>
+                  </Link>
+                  <AlertDialog>
+                    <AlertDialogTrigger asChild>
+                      <Button
+                        size="sm"
+                        variant="destructive"
+                        className="h-8 w-8 p-0"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                      <AlertDialogHeader>
+                        <AlertDialogTitle>
+                          Delete Establishment
+                        </AlertDialogTitle>
+                        <AlertDialogDescription>
+                          Are you sure you want to delete "{establishment.name}
+                          "? This action cannot be undone.
+                        </AlertDialogDescription>
+                      </AlertDialogHeader>
+                      <AlertDialogFooter>
+                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                        <AlertDialogAction
+                          onClick={() =>
+                            handleDelete(establishment.id, establishment.name)
+                          }
+                          className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                        >
+                          Delete
+                        </AlertDialogAction>
+                      </AlertDialogFooter>
+                    </AlertDialogContent>
+                  </AlertDialog>
+                </div>
               </div>
               <CardHeader className="pb-3">
                 <div className="flex items-start justify-between gap-2">
@@ -208,16 +272,16 @@ export function EstablishmentsPage() {
                 </div>
               </CardHeader>
               <CardContent className="space-y-3">
-                <p className="text-muted-foreground line-clamp-2 text-sm">
+                <p className="line-clamp-2 text-sm text-muted-foreground">
                   {establishment.description}
                 </p>
 
-                <div className="text-muted-foreground flex items-center gap-2 text-sm">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   <MapPin className="h-4 w-4 shrink-0" />
                   <span className="truncate">{establishment.address}</span>
                 </div>
 
-                <div className="text-muted-foreground flex items-center gap-2 text-sm">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Clock className="h-4 w-4 shrink-0" />
                   <span>
                     {formatTime(establishment.open_time)} -{' '}
