@@ -71,7 +71,7 @@ const AllLocationsDesktop = () => {
           <select
             name="sort"
             id="sort"
-            className="border-none outline-none dark:bg-white/10"
+            className="border-none outline-none dark:bg-[#213343]"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
           >

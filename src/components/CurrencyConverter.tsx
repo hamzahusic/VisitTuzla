@@ -37,7 +37,7 @@ const CurrencyConverter: React.FC = () => {
   return (
     <div className="text-black dark:text-white dark:bg-[#213343] ">
       <h3 className="mb-4 text-xl font-semibold">Currency Converter</h3>
-      <div className="flex items-center rounded border border-black dark:border-gray-600 bg-white dark:bg-[#29303d]">
+      <div className="flex items-center rounded border border-black dark:border-gray-600 bg-white dark:bg-white/10">
         <div
           contentEditable
           suppressContentEditableWarning
@@ -56,7 +56,7 @@ const CurrencyConverter: React.FC = () => {
         <select
           value={fromCurrency}
           onChange={(e) => setFromCurrency(e.target.value)}
-          className="w-1/3 rounded-r p-3  dark:bg-gray-700 p-3 text-black dark:text-white"
+          className="w-1/3 rounded-r p-3  dark:bg-[#213343] p-3 text-black dark:text-white"
         >
           {Object.keys(exchangeRates).map((currency) => (
             <option key={currency} value={currency}>
@@ -71,7 +71,7 @@ const CurrencyConverter: React.FC = () => {
         placeholder="To"
         value={`${convertedValue} BAM`}
         readOnly
-        className="mt-2 w-full rounded border border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-[#29303d] p-3 text-right text-black dark:text-white"
+        className="mt-2 w-full rounded border border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-white/10 p-3 text-right text-black dark:text-white"
       />
       <button
         onClick={handleConvert}
