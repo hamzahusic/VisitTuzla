@@ -71,6 +71,7 @@ const MapFilterDesktop = () => {
 
   const handlePriceChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const price = e.target.value
+    if (Number(price) < 0) return
     setAveragePrice(price)
   }
 
@@ -186,6 +187,7 @@ const MapFilterDesktop = () => {
               width={30}
               height={30}
               alt="Arrow icon left"
+              className="dark:invert"
             />
           </button>
         )}
@@ -210,9 +212,10 @@ const MapFilterDesktop = () => {
           type="number"
           name="price"
           placeholder="BAM"
-          value={averagePrice}
+          value={averagePrice || ''}
           onChange={handlePriceChange}
-          className="mt-[15px] w-full rounded-[10px] border border-black px-[10px] py-[6px]"
+          min="0"
+          className="mt-[15px] w-full rounded-[10px] border border-black bg-white px-[10px] py-[6px] text-black placeholder-gray-500 dark:border-white dark:bg-gray-800 dark:text-white dark:placeholder-gray-400"
         />
       </div>
       <div>
@@ -237,7 +240,7 @@ const MapFilterDesktop = () => {
             min="0"
             max="250"
             placeholder="km"
-            className={`z-50 max-w-[85px] rounded-[10px] border ${
+            className={`z-50 max-w-[85px] rounded-[10px] border bg-white text-black placeholder-gray-500 dark:border-white dark:bg-gray-800 dark:text-white dark:placeholder-gray-400 ${
               location ? 'border-black' : 'border-gray-200'
             } p-[6px]`}
             disabled={!location}

@@ -39,7 +39,7 @@ const AllLocationsDesktop = () => {
           <select
             name="sort"
             id="sort"
-            className="border-none outline-none dark:bg-white/10"
+            className="border-none outline-none dark:bg-[#213343]"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
           >
@@ -74,7 +74,7 @@ const AllLocationsDesktop = () => {
             </div>
           ))
         ) : (
-          <div className="flex min-h-[200px] w-[355px] items-center justify-center rounded-lg border border-dashed border-gray-300 bg-gray-50 p-4 text-center">
+          <div className="flex min-h-[200px] w-[355px] items-center justify-center rounded-lg border-gray-300 bg-white p-4 text-center dark:bg-[#213343]">
             <p className="text-sm text-gray-500">No locations available.</p>
           </div>
         )}
