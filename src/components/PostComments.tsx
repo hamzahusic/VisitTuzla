@@ -31,6 +31,7 @@ const PostComments = ({ post }: { post: Establishment | undefined }) => {
             id,
             content,
             users (
+              id,
               first_name,
               last_name,
               img
@@ -157,7 +158,11 @@ const PostComments = ({ post }: { post: Establishment | undefined }) => {
       <div className="custom-scrollbar mt-[24px] flex h-auto max-h-[170px] flex-col gap-4 overflow-y-scroll pr-[5px]">
         {comments.length > 0 ? (
           comments.map((comment) => (
-            <Comment key={comment.id} comment={comment} />
+            <Comment
+              key={comment.id}
+              comment={comment}
+              setComments={setComments}
+            />
           ))
         ) : (
           <p className="w-full text-center text-gray-500">
