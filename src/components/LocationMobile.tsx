@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import starIcon from '../assets/icons/star.png'
 import arrowIcon from '../assets/icons/arrow.png'
-import { Dispatch, SetStateAction } from 'react'
+import { type Dispatch, type SetStateAction } from 'react'
 import { useEstablishmentContext } from './EstablishmentsContext'
 import type { Establishment } from '@/types/types'
 import { isOpen } from '@/utils/calculateIsOpen'

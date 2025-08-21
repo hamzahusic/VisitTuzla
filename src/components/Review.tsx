@@ -6,7 +6,7 @@ import Image from 'next/image'
 import { createClient } from '@/utils/supabase/client'
 import StartIconFill from '@/assets/icons/star-fill.png'
 import StartIconOutline from '@/assets/icons/star-outline.png'
-import { Establishment } from '@/types/types'
+import { type Establishment } from '@/types/types'
 
 interface ReviewProps {
   post?: Establishment
