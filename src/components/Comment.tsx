@@ -1,6 +1,6 @@
 'use client'
 
-import { Comments } from '@/types/types'
+import { type Comments } from '@/types/types'
 import { useState } from 'react'
 
 const Comment = ({ comment }: { comment: Comments }) => {

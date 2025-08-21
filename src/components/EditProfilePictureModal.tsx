@@ -27,7 +27,7 @@ const EditProfilePictureModal = ({
     setUploading(true)
     const filePath = `user_images/${userEmail}-${Date.now()}`
 
-    const { data, error } = await supabase.storage
+    const { error } = await supabase.storage
       .from('images')
       .upload(filePath, file, { upsert: true })
 
