@@ -77,7 +77,16 @@
 html.dark {
   background-color: #213343; /* Tamna pozadina */
   color: white; /* Bijeli tekst */
+
 }
+
+.leaflet-routing-container {
+  background-color: #1f2937; 
+  color: #f9fafb; 
+  border: 1px solid #374151; 
+ 
+}
+
 
 @layer base {
   :root {
