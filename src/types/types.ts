@@ -1,3 +1,5 @@
+import { type UUID } from 'crypto'
+
 export type Establishment = {
   id: number
   name: string
@@ -14,6 +16,7 @@ export type Establishment = {
 }
 
 export interface CommentUser {
+  id: UUID
   first_name: string
   last_name: string
   img: string | null
