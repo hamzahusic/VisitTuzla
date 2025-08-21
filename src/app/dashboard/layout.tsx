@@ -6,11 +6,7 @@ import {
 import { AppSidebar } from '@/components/AppSidebar'
 import { Separator } from '@/components/ui/separator'
 
-export default async function Layout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <SidebarProvider>
       <AppSidebar />

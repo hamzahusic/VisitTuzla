@@ -16,7 +16,7 @@ import { NavUser } from './NavUser'
 import Image from 'next/image'
 import Link from 'next/link'
 
-export async function AppSidebar() {
+export function AppSidebar() {
   const items = [
     {
       title: 'Establishments',
@@ -37,7 +37,7 @@ export async function AppSidebar() {
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
               <Link href="/dashboard">
-                <div className="text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
+                <div className="flex aspect-square size-8 items-center justify-center rounded-lg text-sidebar-primary-foreground">
                   <Image
                     src="/goaTZ.png"
                     alt="Visit Tuzla logo"
