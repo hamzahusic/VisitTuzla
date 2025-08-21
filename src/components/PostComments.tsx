@@ -3,7 +3,11 @@
 import { useSession } from 'next-auth/react'
 import Comment from './Comment'
 import CommentBlur from './CommentBlur'
-import { Comments, CommentUser, Establishment } from '@/types/types'
+import {
+  type Comments,
+  type CommentUser,
+  type Establishment,
+} from '@/types/types'
 import { useEffect, useState } from 'react'
 import { createClient } from '@/utils/supabase/client'
 

@@ -3,11 +3,17 @@ import type { Dispatch, FC } from 'react'
 interface LoginFormProps {
   setEmail: Dispatch<React.SetStateAction<string>>
   setPassword: Dispatch<React.SetStateAction<string>>
+  error: string | null
 }
 
-const LoginForm: FC<LoginFormProps> = ({ setEmail, setPassword }) => {
+const LoginForm: FC<LoginFormProps> = ({ setEmail, setPassword, error }) => {
   return (
     <form className="space-y-2">
+      {error && (
+        <div className="mb-2 rounded border border-red-600 p-2 text-sm text-red-500">
+          {error}
+        </div>
+      )}
       <div>
         <label htmlFor="email">E-mail</label>
         <input

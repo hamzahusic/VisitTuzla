@@ -1,5 +1,5 @@
 import { createClient, getAllCookies } from '@/utils/supabase/server'
-import { type NextAuthOptions } from 'next-auth'
+import type { NextAuthOptions } from 'next-auth'
 import CredentialsProvider from 'next-auth/providers/credentials'
 
 export const authOptions: NextAuthOptions = {
@@ -68,7 +68,8 @@ export const authOptions: NextAuthOptions = {
 
       return session
     },
-    async jwt({ token, user }) {
+    // Removed 'async' keyword since no await is used
+    jwt({ token, user }) {
       if (user) {
         token.id = user.id
         token.email = user.email

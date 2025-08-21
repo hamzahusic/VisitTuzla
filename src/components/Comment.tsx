@@ -1,9 +1,9 @@
 'use client'
 
-import { Comments } from '@/types/types'
+import { type Comments } from '@/types/types'
 import { createClient } from '@/utils/supabase/client'
 import { useSession } from 'next-auth/react'
-import { Dispatch, SetStateAction, useState } from 'react'
+import { type Dispatch, type SetStateAction, useState } from 'react'
 
 const Comment = ({
   comment,
