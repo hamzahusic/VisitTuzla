@@ -12,7 +12,7 @@ const UpdatePasswordForm = () => {
 
   const handlePasswordUpdate = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    if (!password || password.length < 8 || password !== passwordCheck) {
+    if (!password.trim() || password.length < 8 || password !== passwordCheck) {
       alert(
         'Please enter correct password, password needs to be eight characters long or more'
       )
@@ -27,6 +27,7 @@ const UpdatePasswordForm = () => {
     if (error ?? !data) {
       alert('Something went wrong, please try again!')
       setPasswordUpdated(false)
+      return
     }
 
     setPasswordUpdated(true)

@@ -16,7 +16,7 @@ const ForgotForm = () => {
 
     const supabase = createClient()
     const { data, error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: 'http://localhost:3000/update-password',
+      redirectTo: process.env.NEXT_PUBLIC_SITE_URL + '/update-password',
     })
 
     if (error ?? !data) {
