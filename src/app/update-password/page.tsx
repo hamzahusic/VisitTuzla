@@ -2,16 +2,36 @@
 
 import UpdatePasswordForm from '@/components/UpdatePasswordForm'
 import { useRouter } from 'next/navigation'
+import { useEffect, useState } from 'react'
 
 const UpdatePassword = () => {
   const router = useRouter()
+  const [isAuthorized, setIsAuthorized] = useState<boolean | null>(null)
 
-  if (
-    !localStorage.getItem('requested_password_change') ||
-    localStorage.getItem('requested_password_change') == 'false'
-  ) {
-    router.push('/login')
-    return
+  useEffect(() => {
+    const checkIfRequestedPasswordChange = () => {
+      const requestedChange = localStorage.getItem('requested_password_change')
+      return requestedChange === 'true'
+    }
+
+    if (!checkIfRequestedPasswordChange()) {
+      router.push('/login')
+      setIsAuthorized(false)
+    } else {
+      setIsAuthorized(true)
+    }
+  }, [router])
+
+  if (isAuthorized === null) {
+    return (
+      <div className="mt-0 flex h-screen flex-col items-center justify-center bg-gray-100 pt-0">
+        <div className="text-gray-600">Loading...</div>
+      </div>
+    )
+  }
+
+  if (!isAuthorized) {
+    return null
   }
 
   return (
