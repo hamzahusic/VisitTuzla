@@ -1,19 +1,16 @@
 'use client'
 
 import UpdatePasswordForm from '@/components/UpdatePasswordForm'
-import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 
 const UpdatePassword = () => {
   const router = useRouter()
-  const { data: session } = useSession()
 
   if (
-    !session ||
     !localStorage.getItem('requested_password_change') ||
     localStorage.getItem('requested_password_change') == 'false'
   ) {
-    router.push('/map')
+    router.push('/login')
     return
   }
 
