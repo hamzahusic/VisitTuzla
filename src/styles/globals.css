@@ -77,16 +77,13 @@
 html.dark {
   background-color: #213343; /* Tamna pozadina */
   color: white; /* Bijeli tekst */
-
 }
 
-.leaflet-routing-container {
-  background-color: #1f2937; 
-  color: #f9fafb; 
-  border: 1px solid #374151; 
- 
+html.dark .leaflet-routing-container {
+  background-color: #1f2937;
+  color: #f9fafb;
+  border: 1px solid #374151;
 }
-
 
 @layer base {
   :root {
@@ -157,14 +154,5 @@ html.dark {
     --sidebar-accent-foreground: 240 4.8% 95.9%;
     --sidebar-border: 240 3.7% 15.9%;
     --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground;
   }
 }
