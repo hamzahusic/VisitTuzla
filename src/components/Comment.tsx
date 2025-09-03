@@ -105,7 +105,7 @@ const Comment = ({
         ) : (
           <div className="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-[#6b7279]">
             <p className="text-xl font-semibold text-white">
-              {`${comment.users?.first_name[0]}${comment.users?.last_name[0]}`}
+              {`${comment.users.first_name?.[0] ?? ''}${comment.users.last_name?.[0] ?? ''}`}
             </p>
           </div>
         )}
@@ -113,7 +113,7 @@ const Comment = ({
       <div className="flex-1">
         <div className="relative flex items-center justify-between">
           <p className="text-sm font-semibold">
-            {comment.users?.first_name + ' ' + comment.users?.last_name}
+            {comment.users?.first_name + ' ' + (comment.users?.last_name ?? '')}
           </p>
           {session && session?.user.id === comment.users.id && !isEditing ? (
             <button
