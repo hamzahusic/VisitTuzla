@@ -7,6 +7,8 @@ interface PhraseCardProps {
   onSpeakerClick: (phrase: string) => void
 }
 
+let currentAudio: HTMLAudioElement | null = null
+
 const PhraseCard: React.FC<PhraseCardProps> = ({
   phrase,
   translation,
@@ -16,15 +18,40 @@ const PhraseCard: React.FC<PhraseCardProps> = ({
   const handleSpeakerClick = () => {
     const playAudio = () => {
       if (audio) {
+        if (currentAudio) {
+          currentAudio.pause()
+          currentAudio.currentTime = 0
+          currentAudio = null
+        }
+
         const audioInstance = new Audio(audio)
+        currentAudio = audioInstance
+
         console.log('Playing audio:', audio)
+
+        audioInstance.addEventListener('ended', () => {
+          if (currentAudio === audioInstance) {
+            currentAudio = null
+          }
+        })
+
+        audioInstance.addEventListener('pause', () => {
+          if (currentAudio === audioInstance) {
+            currentAudio = null
+          }
+        })
 
         const playPromise = audioInstance.play()
 
         if (playPromise instanceof Promise) {
           playPromise
             .then(() => console.log('Audio played successfully'))
-            .catch((error) => console.error('Audio play failed:', error))
+            .catch((error) => {
+              console.error('Audio play failed:', error)
+              if (currentAudio === audioInstance) {
+                currentAudio = null
+              }
+            })
         } else {
           console.log('Audio played successfully')
         }
