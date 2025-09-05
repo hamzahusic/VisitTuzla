@@ -22,7 +22,7 @@ const ModalContainer = ({
     >
       <div className="w-fit rounded-2xl bg-white p-5 dark:bg-slate-700">
         <div className="flex w-full items-center justify-between">
-          <div className="flex gap-[2px]">
+          <div className="flex gap-[5px]">
             {modalIcon ? (
               <img
                 src={modalIcon}

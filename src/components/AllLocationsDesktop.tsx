@@ -31,7 +31,7 @@ const AllLocationsDesktop = () => {
   return (
     <div className="hidden max-w-[400px] pl-[20px] pr-[25px] xl:block">
       <div className="mb-[18px] mt-[10px] flex items-start justify-between">
-        <h2 className="text-lg">All locations</h2>
+        <h2 className="text-lg">Locations</h2>
         <div>
           <label htmlFor="sort" className="font-bold">
             Sort by
