@@ -4,25 +4,27 @@ interface PhraseCardProps {
   phrase: string
   translation: string
   audio: string
-  onSpeakerClick: (phrase: string) => void
 }
 
 let currentAudio: HTMLAudioElement | null = null
+
+export const stopCurrentAudio = () => {
+  if (currentAudio) {
+    currentAudio.pause()
+    currentAudio.currentTime = 0
+    currentAudio = null
+  }
+}
 
 const PhraseCard: React.FC<PhraseCardProps> = ({
   phrase,
   translation,
   audio,
-  onSpeakerClick,
 }) => {
   const handleSpeakerClick = () => {
     const playAudio = () => {
       if (audio) {
-        if (currentAudio) {
-          currentAudio.pause()
-          currentAudio.currentTime = 0
-          currentAudio = null
-        }
+        stopCurrentAudio()
 
         const audioInstance = new Audio(audio)
         currentAudio = audioInstance
@@ -59,13 +61,12 @@ const PhraseCard: React.FC<PhraseCardProps> = ({
     }
 
     playAudio()
-    onSpeakerClick(phrase)
   }
 
   return (
     <div className="flex items-center rounded-md bg-gray-200 p-2 dark:bg-white/10">
       <p className="flex-1">{`${phrase} - ${translation}`}</p>
-      <button onClick={handleSpeakerClick} className="ml-4">
+      <button className="ml-4" onClick={handleSpeakerClick}>
         <img
           src="/speaker.png"
           alt="Speaker Icon"

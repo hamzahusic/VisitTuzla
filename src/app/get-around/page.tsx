@@ -32,10 +32,6 @@ const GetAroundPage: React.FC = () => {
     setSelectedCard(null)
   }
 
-  const handleSpeakerClick = () => {
-    //komentar
-  }
-
   const getPhrasesForCard = (card: string | null) => {
     switch (card) {
       case 'Getting directions':
@@ -203,7 +199,6 @@ const GetAroundPage: React.FC = () => {
         <ModalContent
           selectedCard={selectedCard}
           closeModal={closeModal}
-          handleSpeakerClick={handleSpeakerClick}
           phrases={getPhrasesForCard(selectedCard)}
         />
       )}

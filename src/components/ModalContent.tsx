@@ -1,11 +1,5 @@
-import React from 'react'
-import PhraseCard from './PhraseCard'
-
-interface ModalContentProps {
-  selectedCard: string | null
-  closeModal: () => void
-  handleSpeakerClick: (id: string) => void
-}
+import React, { useEffect } from 'react'
+import PhraseCard, { stopCurrentAudio } from './PhraseCard'
 
 interface Phrase {
   phrase: string
@@ -16,19 +10,23 @@ interface Phrase {
 interface ModalContentProps {
   selectedCard: string | null
   closeModal: () => void
-  handleSpeakerClick: (id: string) => void
   phrases: Phrase[]
 }
 
 const ModalContent: React.FC<ModalContentProps> = ({
   selectedCard,
   closeModal,
-  handleSpeakerClick,
   phrases,
 }) => {
+  useEffect(() => {
+    return () => {
+      stopCurrentAudio()
+    }
+  }, [])
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900 bg-opacity-50">
-      <div className="w-3/4 max-w-xl rounded-2xl bg-white p-8 dark:bg-[#213343] ">
+      <div className="w-3/4 max-w-xl rounded-2xl bg-white p-8 dark:bg-[#213343]">
         <h2 className="mb-4 text-center text-3xl font-bold">{selectedCard}</h2>
         <div className="max-h-96 space-y-4 overflow-y-auto">
           {phrases.map((phrase, index) => (
@@ -37,7 +35,6 @@ const ModalContent: React.FC<ModalContentProps> = ({
               phrase={phrase.phrase}
               translation={phrase.translation}
               audio={phrase.audio}
-              onSpeakerClick={handleSpeakerClick}
             />
           ))}
         </div>
