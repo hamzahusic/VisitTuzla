@@ -11,6 +11,7 @@ import LoginButton from '@/components/loginButton'
 import LoginLink from '@/components/textLinkRegister'
 import { signIn, useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 
 const Login = () => {
   const [email, setEmail] = useState('')
@@ -61,8 +62,10 @@ const Login = () => {
         <div className="overflow-y: auto flex w-full justify-end md:h-1/2 md:w-full">
           <LoginImage />
         </div>
-        <div className="absolute left-0 top-0">
-          <Logo />
+        <div className="absolute left-0 top-0 z-50">
+          <Link href="/">
+            <Logo />
+          </Link>
         </div>
         <div className="absolute left-0 top-0 hidden md:mt-0 md:block md:w-1/2">
           <TextComponentLogin />
