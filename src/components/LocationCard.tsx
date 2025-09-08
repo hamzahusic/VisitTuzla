@@ -66,7 +66,7 @@ const LocationCard = ({
                 height={20}
                 alt="Review star icon"
               />
-              {rating}
+              {rating.toFixed(2)}
             </p>
           </div>
         </div>
