@@ -41,6 +41,11 @@ const CurrencyConverter: React.FC = () => {
         <div
           contentEditable
           suppressContentEditableWarning
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+            e.preventDefault() // to prevent new row
+            }
+            }}
           onInput={(e) => {
             const value = (e.target as HTMLDivElement).textContent ?? ''
             if (/^\d*\.?\d*$/.test(value)) {
