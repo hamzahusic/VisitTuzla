@@ -47,32 +47,39 @@ export const authOptions: NextAuthOptions = {
     signIn: '/login',
   },
   callbacks: {
-    async session({ session, token }) {
-      const cookieHeader = getAllCookies()
-      const client = createClient(cookieHeader)
-
-      const { data: userData } = await client
-        .from('users')
-        .select('id, first_name, last_name, email, img')
-        .eq('email', token.email)
-
-      if (userData) {
+    session({ session, token }) {
+      if (token) {
         session.user = {
           ...session.user,
-          id: userData[0]?.id as string,
-          first_name: userData[0]?.first_name as string,
-          last_name: userData[0]?.last_name as string,
-          img: userData[0]?.img as string,
+          id: token.id as string,
+          first_name: token.first_name as string,
+          last_name: token.last_name as string,
+          img: token.img as string,
         }
       }
 
       return session
     },
-    // Removed 'async' keyword since no await is used
-    jwt({ token, user }) {
+    async jwt({ token, user }) {
       if (user) {
         token.id = user.id
         token.email = user.email
+
+        // Fetch additional user data from database and cache in token
+        const cookieHeader = getAllCookies()
+        const client = createClient(cookieHeader)
+
+        const { data: userData, error } = await client
+          .from('users')
+          .select('id, first_name, last_name, email, img')
+          .eq('email', user.email)
+          .single()
+
+        if (!error && userData) {
+          token.first_name = userData.first_name
+          token.last_name = userData.last_name
+          token.img = userData.img
+        }
       }
       return token
     },
