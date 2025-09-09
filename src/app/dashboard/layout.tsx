@@ -1,3 +1,5 @@
+'use client'
+
 import {
   SidebarInset,
   SidebarProvider,
@@ -5,8 +7,25 @@ import {
 } from '@/components/ui/sidebar'
 import { AppSidebar } from '@/components/AppSidebar'
 import { Separator } from '@/components/ui/separator'
+import { useSession } from 'next-auth/react'
+import Link from 'next/link'
 
 export default function Layout({ children }: { children: React.ReactNode }) {
+  const { data: session } = useSession()
+
+  if (session?.user?.role !== 'admin') {
+    return (
+      <div className="flex h-screen items-center justify-center text-center">
+        <div>
+          <p className="text-xl font-bold">Access Denied</p>
+          <Link href={'/'} className="underline">
+            Go Back to Home
+          </Link>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <SidebarProvider>
       <AppSidebar />

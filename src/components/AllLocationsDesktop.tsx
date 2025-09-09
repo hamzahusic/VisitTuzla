@@ -19,7 +19,7 @@ const AllLocationsDesktop = () => {
     } else if (sortBy === 'high_to_low') {
       sorted.sort((a, b) => b.average_price - a.average_price)
     } else if (sortBy === 'rating') {
-      sorted.sort((a, b) => b.rating - a.rating)
+      sorted.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))
     }
     // If you had a 'distance' sort and 'location' was available and stable:
     // else if (sortBy === 'distance' && location) {
@@ -68,7 +68,7 @@ const AllLocationsDesktop = () => {
                     ? String(establishment.close_time).slice(0, 5) + 'PM'
                     : String(establishment.open_time).slice(0, 5) + 'AM')
                 }
-                rating={establishment.rating}
+                rating={establishment.rating ?? 0}
                 price={establishment.average_price}
               />
             </div>

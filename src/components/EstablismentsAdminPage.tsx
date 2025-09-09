@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
@@ -28,132 +28,19 @@ import {
   Pencil,
   Trash2,
 } from 'lucide-react'
+import { type Establishment } from '@/types/types'
+import { createClient } from '@/utils/supabase/client'
 
 // Mock data for establishments
-const mockEstablishments = [
-  {
-    id: 1,
-    name: 'The Coffee Corner',
-    type: 'Coffee Shop',
-    address: '123 Main St, Downtown',
-    open_time: '07:00',
-    close_time: '19:00',
-    average_price: 12.5,
-    description: 'Cozy coffee shop with artisanal brews and fresh pastries',
-    latitude: 40.7128,
-    longitude: -74.006,
-    image:
-      'https://bnrguqmlfoaalfgqkucx.supabase.co/storage/v1/object/public/images/establishment_images/cafe_pauza.jpg',
-  },
-  {
-    id: 2,
-    name: 'Bella Vista Restaurant',
-    type: 'Italian Restaurant',
-    address: '456 Oak Ave, Little Italy',
-    open_time: '17:00',
-    close_time: '23:00',
-    average_price: 45.0,
-    description: 'Authentic Italian cuisine with a modern twist',
-    latitude: 40.7589,
-    longitude: -73.9851,
-    image:
-      'https://bnrguqmlfoaalfgqkucx.supabase.co/storage/v1/object/public/images/establishment_images/cafe_pauza.jpg',
-  },
-  {
-    id: 3,
-    name: 'Green Garden Bistro',
-    type: 'Vegetarian Restaurant',
-    address: '789 Pine St, Garden District',
-    open_time: '11:00',
-    close_time: '22:00',
-    average_price: 28.75,
-    description: 'Farm-to-table vegetarian dishes in a garden setting',
-    latitude: 40.7505,
-    longitude: -73.9934,
-    image:
-      'https://bnrguqmlfoaalfgqkucx.supabase.co/storage/v1/object/public/images/establishment_images/cafe_pauza.jpg',
-  },
-  {
-    id: 4,
-    name: 'Sunset Bar & Grill',
-    type: 'Bar & Grill',
-    address: '321 Beach Blvd, Waterfront',
-    open_time: '16:00',
-    close_time: '02:00',
-    average_price: 35.0,
-    description: 'Waterfront dining with stunning sunset views',
-    latitude: 40.7282,
-    longitude: -74.0776,
-    image:
-      'https://bnrguqmlfoaalfgqkucx.supabase.co/storage/v1/object/public/images/establishment_images/cafe_pauza.jpg',
-  },
-  {
-    id: 5,
-    name: 'Tokyo Ramen House',
-    type: 'Japanese Restaurant',
-    address: '654 Elm St, Japan Town',
-    open_time: '12:00',
-    close_time: '21:00',
-    average_price: 18.5,
-    description: 'Authentic ramen and Japanese comfort food',
-    latitude: 40.7614,
-    longitude: -73.9776,
-    image:
-      'https://bnrguqmlfoaalfgqkucx.supabase.co/storage/v1/object/public/images/establishment_images/cafe_pauza.jpg',
-  },
-  {
-    id: 6,
-    name: 'The Book Nook Cafe',
-    type: 'Bookstore Cafe',
-    address: '987 Library Lane, Arts District',
-    open_time: '08:00',
-    close_time: '20:00',
-    average_price: 15.25,
-    description: 'Quiet cafe surrounded by books and literary charm',
-    latitude: 40.7505,
-    longitude: -73.9857,
-    image:
-      'https://bnrguqmlfoaalfgqkucx.supabase.co/storage/v1/object/public/images/establishment_images/cafe_pauza.jpg',
-  },
-  {
-    id: 7,
-    name: 'Spice Route Indian',
-    type: 'Indian Restaurant',
-    address: '147 Curry St, Spice Quarter',
-    open_time: '17:30',
-    close_time: '22:30',
-    average_price: 32.0,
-    description:
-      'Traditional Indian spices and flavors from across the subcontinent',
-    latitude: 40.7282,
-    longitude: -73.9942,
-    image:
-      'https://bnrguqmlfoaalfgqkucx.supabase.co/storage/v1/object/public/images/establishment_images/cafe_pauza.jpg',
-  },
-]
 
 const ITEMS_PER_PAGE = 5
 
 export function EstablishmentsAdminPage() {
   const [searchTerm, setSearchTerm] = useState('')
   const [currentPage, setCurrentPage] = useState(1)
-
-  // Filter establishments based on search term
-  const filteredEstablishments = useMemo(() => {
-    return mockEstablishments.filter((establishment) =>
-      establishment.name.toLowerCase().includes(searchTerm.toLowerCase())
-    )
-  }, [searchTerm])
-
-  // Calculate pagination
-  const totalPages = Math.ceil(filteredEstablishments.length / ITEMS_PER_PAGE)
-  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE
-  const endIndex = startIndex + ITEMS_PER_PAGE
-  const currentEstablishments = filteredEstablishments.slice(
-    startIndex,
-    endIndex
-  )
-
+  const [establishments, setEstablishments] = useState<Establishment[]>([])
+  const [isLoading, setIsLoading] = useState(true)
+  const supabase = createClient()
   // Reset to first page when search changes
   const handleSearchChange = (value: string) => {
     setSearchTerm(value)
@@ -168,10 +55,116 @@ export function EstablishmentsAdminPage() {
     return `${displayHour}:${minutes} ${am_pm}`
   }
 
-  const handleDelete = (id: number, name: string) => {
-    console.log(`Deleting establishment ${id}: ${name}`)
-    // TODO: Implement actual delete functionality
+  const handleDelete = async (id: number, name: string) => {
+    if (!id || !name) return
+
+    setIsLoading(true)
+
+    try {
+      const { error } = await supabase
+        .from('establishments')
+        .delete()
+        .eq('id', id)
+
+      if (error) throw error
+
+      setEstablishments((prev) =>
+        prev.filter((establishment) => establishment.id !== id)
+      )
+    } catch (error) {
+      if (error instanceof Error && error.name !== 'AbortError') {
+        console.error('Error fetching establishments:', error)
+      }
+      alert('Failed to delete establishment. Please try again later.')
+    }
+
+    setIsLoading(false)
   }
+
+  useEffect(() => {
+    console.log('Fetching establishments...')
+    const controller = new AbortController()
+
+    const getEstablishments = async () => {
+      setIsLoading(true)
+
+      try {
+        const { data, error } = await supabase.from('establishments').select(
+          `
+            id,
+            name,
+            type,
+            address,
+            open_time,
+            close_time,
+            average_price,
+            description,
+            latitude,
+            longitude,
+            establishment_resources (
+                type,
+                content
+            )
+            `
+        )
+
+        if (error) {
+          throw error
+        }
+
+        const establishments = data.map((establishment) => {
+          const images = establishment.establishment_resources
+            .filter((resource) => resource.type === 'image')
+            .map((resource) => String(resource.content))
+
+          return {
+            id: establishment.id as number,
+            type: establishment.type as string,
+            name: establishment.name as string,
+            address: establishment.address as string,
+            open_time: establishment.open_time as string,
+            close_time: establishment.close_time as string,
+            average_price: establishment.average_price as number,
+            description: establishment.description as string,
+            latitude: establishment.latitude as number,
+            longitude: establishment.longitude as number,
+            images: images,
+          }
+        })
+
+        setEstablishments(establishments)
+      } catch (error) {
+        if (error instanceof Error && error.name !== 'AbortError') {
+          console.error('Error fetching establishments:', error)
+        }
+        alert('Failed to fetch establishments. Please try again later.')
+      }
+
+      setIsLoading(false)
+    }
+
+    void getEstablishments()
+
+    return () => {
+      controller.abort()
+    }
+  }, [])
+
+  // Filter establishments based on search term
+  const filteredEstablishments = useMemo(() => {
+    return establishments.filter((establishment) =>
+      establishment.name.toLowerCase().includes(searchTerm.toLowerCase())
+    )
+  }, [searchTerm, establishments])
+
+  // Calculate pagination
+  const totalPages = Math.ceil(filteredEstablishments.length / ITEMS_PER_PAGE)
+  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE
+  const endIndex = startIndex + ITEMS_PER_PAGE
+  const currentEstablishments = filteredEstablishments.slice(
+    startIndex,
+    endIndex
+  )
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -202,8 +195,15 @@ export function EstablishmentsAdminPage() {
         </p>
       </div>
 
+      {/* Loading State */}
+      {isLoading && (
+        <div className="flex h-48 w-full items-center justify-center">
+          <div className="loader"></div>
+        </div>
+      )}
+
       {/* Establishments Grid */}
-      {currentEstablishments.length > 0 ? (
+      {currentEstablishments.length > 0 && !isLoading ? (
         <div className="mb-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {currentEstablishments.map((establishment) => (
             <Card
@@ -212,7 +212,7 @@ export function EstablishmentsAdminPage() {
             >
               <div className="relative aspect-video overflow-hidden">
                 <img
-                  src={establishment.image || '/placeholder.svg'}
+                  src={establishment.images[0] ?? ''}
                   alt={establishment.name}
                   className="h-full w-full object-cover"
                 />
@@ -292,19 +292,19 @@ export function EstablishmentsAdminPage() {
 
                 <div className="flex items-center gap-2 text-sm font-medium">
                   <DollarSign className="h-4 w-4 shrink-0" />
-                  <span>Avg. ${establishment.average_price.toFixed(2)}</span>
+                  <span>
+                    Avg. ${establishment.average_price?.toFixed(2) ?? ''}
+                  </span>
                 </div>
               </CardContent>
             </Card>
           ))}
         </div>
-      ) : (
+      ) : !isLoading && currentEstablishments.length === 0 ? (
         <div className="py-12 text-center">
-          <p className="text-muted-foreground">
-            No establishments found matching your search.
-          </p>
+          <p className="text-muted-foreground">No establishments found.</p>
         </div>
-      )}
+      ) : null}
 
       {/* Pagination */}
       {totalPages > 1 && (
