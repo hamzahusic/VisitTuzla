@@ -55,6 +55,7 @@ export const authOptions: NextAuthOptions = {
           first_name: token.first_name as string,
           last_name: token.last_name as string,
           img: token.img as string,
+          role: token.role as string,
         }
       }
 
@@ -71,7 +72,7 @@ export const authOptions: NextAuthOptions = {
 
         const { data: userData, error } = await client
           .from('users')
-          .select('id, first_name, last_name, email, img')
+          .select('id, first_name, last_name, email, img, role')
           .eq('email', user.email)
           .single()
 
@@ -79,6 +80,7 @@ export const authOptions: NextAuthOptions = {
           token.first_name = userData.first_name
           token.last_name = userData.last_name
           token.img = userData.img
+          token.role = userData.role
         }
       }
       return token
@@ -96,6 +98,7 @@ declare module 'next-auth' {
       first_name?: string
       last_name?: string
       img?: string
+      role?: string
     }
   }
 }

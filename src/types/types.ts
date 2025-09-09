@@ -12,7 +12,7 @@ export type Establishment = {
   latitude: number
   longitude: number
   images: string[]
-  rating: number
+  rating?: number
 }
 
 export interface CommentUser {
