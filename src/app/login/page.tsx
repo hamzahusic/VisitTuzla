@@ -21,11 +21,16 @@ const Login = () => {
 
   const { data: session, status } = useSession()
 
-  useEffect(() => {
-    if (session) {
-      router.push('/map')
+   useEffect(() => {
+    if (!session) return
+
+    if (session.user.role === 'admin') {
+      router.push('/dashboard/admin') 
+    } else {
+      router.push('/map') 
     }
   }, [session, router])
+
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()

@@ -158,9 +158,9 @@ export function EstablishmentForm({
   }
 
   return (
-    <Card className="mx-auto max-w-2xl">
+    <Card className="mx-auto max-w-2xl bg-white dark:bg-[#213343]">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
+        <CardTitle className="flex items-center gap-2 ">
           <MapPin className="h-5 w-5" />
           {mode === 'create'
             ? 'Create New Establishment'

@@ -58,9 +58,9 @@ const LocationsMap: React.FC = () => {
 
     return L.icon({
       iconUrl: icons[type.toLowerCase()] ?? '/defaultPin.png',
-      iconSize: [150, 150], // Reduced size to be more reasonable
-      iconAnchor: [20, 40], // Adjusted to center the icon appropriately
-      popupAnchor: [0, 0],
+      iconSize: [50, 50], // Reduced size to be more reasonable
+      iconAnchor: [20, 50], // Adjusted to center the icon appropriately
+      popupAnchor: [0, -50],
     })
   }
 
