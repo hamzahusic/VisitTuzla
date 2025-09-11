@@ -59,7 +59,7 @@ const Navbar = () => {
           toggleDropdown={toggleDropdown}
           isDropdownOpen={isDropdownOpen}
           img={session?.user.img}
-          name={session?.user.first_name + ' ' + session?.user.last_name}
+          name={session?.user.first_name + ' ' + (session?.user.last_name ?? ' ')}
           email={session?.user.email ?? ''}
           signOut={signOut}
         />

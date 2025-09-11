@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { signOut, useSession } from 'next-auth/react'
 import UserProfile from './UserProfile'
 import LoginAndRegisterLinks from './LoginRegisterLinks'
+import { ThemeToggle } from './ThemeToggle'
+
 
 interface HeaderProps {
   toggleDropdown: () => void
@@ -34,6 +36,9 @@ const Header: React.FC<HeaderProps> = ({ toggleDropdown, isDropdownOpen }) => {
 
       {/* Navigation Section */}
       <nav className="relative flex items-center space-x-4">
+        <div className="z-[50]">
+          <ThemeToggle />
+        </div>
         <Link
           href="/map"
           className="text-black-500 cursor-pointer font-semibold hover:underline"

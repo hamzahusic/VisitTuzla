@@ -43,7 +43,7 @@ function calculateDistance(
   lat2: number,
   lon2: number
 ): number {
-  const R = 6371 // Radius of the earth in km
+  const R = 6371.0088 // Radius of the earth in km
   const dLat = deg2rad(lat2 - lat1)
   const dLon = deg2rad(lon2 - lon1)
   const a =
@@ -53,7 +53,7 @@ function calculateDistance(
       Math.sin(dLon / 2) *
       Math.sin(dLon / 2)
   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
-  const distance = R * c * 1000 // Distance in meters
+  const distance = R * c  // Distance in kilometers
   return distance
 }
 
@@ -176,27 +176,18 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
       )
     }
 
-    if (
-      location &&
-      maxDistance &&
-      location.latitude !== undefined &&
-      location.longitude !== undefined
-    ) {
-      //const distanceInMeters = Number.parseFloat(maxDistance as string)
+        if (location && maxDistance && location.latitude !== undefined && location.longitude !== undefined) {
       const distanceInKilometers = Number.parseFloat(maxDistance as string)
       filtered = filtered.filter((establishment) => {
         // Make sure establishment coordinates are also defined
-        if (
-          establishment.latitude !== undefined &&
-          establishment.longitude !== undefined
-        ) {
+        if (establishment.latitude !== undefined && establishment.longitude !== undefined) {
           const distance = calculateDistance(
             location.latitude!,
             location.longitude!,
             establishment.latitude,
-            establishment.longitude
+            establishment.longitude,
           )
-          return distance / 1000 <= distanceInKilometers
+          return distance <= distanceInKilometers
         }
         return false // Skip establishments with undefined coordinates
       })

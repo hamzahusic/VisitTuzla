@@ -1,6 +1,7 @@
 'use client'
 
 import { Home, Inbox } from 'lucide-react'
+import { useSession } from 'next-auth/react'
 
 import {
   Sidebar,
@@ -17,9 +18,12 @@ import {
 import { NavUser } from './NavUser'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useSession } from 'next-auth/react'
 
 export function AppSidebar() {
+  const { data: session } = useSession()
+
+  if (!session?.user) return null 
+
   const items = [
     {
       title: 'Establishments',
@@ -32,8 +36,6 @@ export function AppSidebar() {
       icon: Inbox,
     },
   ]
-
-  const { data: session } = useSession()
 
   return (
     <Sidebar collapsible="icon">
@@ -81,11 +83,9 @@ export function AppSidebar() {
       <SidebarFooter>
         <NavUser
           user={{
-            name:
-              `${session?.user?.first_name ?? ''} ${session?.user?.last_name ?? ''}`.trim() ||
-              'Unknown User',
-            email: session?.user?.email ?? 'No email',
-            avatar: session?.user?.img ?? 'https://github.com/shadcn.png',
+            name: `${session.user.first_name ?? ''} ${session.user.last_name ?? ''}`,
+            email: session.user.email ?? '',
+            avatar: session.user.img ?? '/placeholder-avatar.png',
           }}
         />
       </SidebarFooter>
