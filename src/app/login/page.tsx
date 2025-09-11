@@ -25,7 +25,7 @@ const Login = () => {
     if (!session) return
 
     if (session.user.role === 'admin') {
-      router.push('/dashboard/admin') 
+      router.push('/dashboard') 
     } else {
       router.push('/map') 
     }

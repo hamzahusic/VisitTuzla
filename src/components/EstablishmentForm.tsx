@@ -158,7 +158,7 @@ export function EstablishmentForm({
   }
 
   return (
-    <Card className="mx-auto max-w-2xl bg-white dark:bg-[#213343]">
+    <Card className="mx-auto max-w-2xl">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 ">
           <MapPin className="h-5 w-5" />
@@ -381,7 +381,7 @@ export function EstablishmentForm({
             )}
             <Button
               type="submit"
-              className="flex-1"
+              className="flex-1 dark:text-blue-900"
               disabled={
                 isSubmitting ||
                 !formData.name ||

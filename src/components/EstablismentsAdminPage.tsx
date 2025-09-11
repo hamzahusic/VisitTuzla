@@ -326,7 +326,11 @@ export function EstablishmentsAdminPage() {
                 variant={currentPage === page ? 'default' : 'outline'}
                 size="sm"
                 onClick={() => setCurrentPage(page)}
-                className="w-10"
+                className= {`w-10 ${
+                    currentPage === page
+                        ? 'dark:bg-white dark:text-[#141e2b] font-semibold'
+                        : 'dark:text-white'                       
+                    }`}
               >
                 {page}
               </Button>
