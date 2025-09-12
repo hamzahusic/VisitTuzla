@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { ThemeToggle } from '@/components/ThemeToggle'
 
 interface Flight {
   id: string
@@ -41,6 +42,8 @@ interface FlightData {
   inbound: Flight[]
   outbound: Flight[]
   lastUpdated?: string
+  cached?: boolean
+  nextUpdate?: string
 }
 
 function getStatusColor(status: Flight['status']) {
@@ -154,19 +157,17 @@ export default function AirportPage() {
     setLoading(true)
     setError(null)
 
+    console.log('Fetching')
     try {
-      const response = await fetch('/api/flights')
+      const response = await fetch(`/api/flights`)
       const data: unknown = await response.json()
 
       if (!response.ok) {
         const errorMsg =
-          typeof data === 'object' &&
-          data !== null &&
-          'error' in data &&
-          typeof (data as { error?: unknown }).error === 'string'
-            ? (data as { error: string }).error
-            : 'Failed to fetch flights'
-        throw new Error(errorMsg)
+          typeof data === 'object' && data !== null && 'error' in data
+            ? (data as { error?: string }).error
+            : undefined
+        throw new Error(errorMsg ?? 'Failed to fetch flights')
       }
 
       setFlights(data as FlightData)
@@ -187,7 +188,7 @@ export default function AirportPage() {
   }, [fetchFlights])
 
   const filteredFlights = useMemo(() => {
-    if (!searchQuery.trim()) return flights
+    if (!searchQuery.trim() || error !== null) return flights
 
     const query = searchQuery.toLowerCase()
 
@@ -204,6 +205,8 @@ export default function AirportPage() {
       inbound: filterFlights(flights.inbound),
       outbound: filterFlights(flights.outbound),
       lastUpdated: flights.lastUpdated,
+      cached: flights.cached,
+      nextUpdate: flights.nextUpdate,
     }
   }, [searchQuery, flights])
 
@@ -233,6 +236,7 @@ export default function AirportPage() {
           </Link>
 
           <div className="flex items-center gap-3">
+            <ThemeToggle />
             <Link href="/login">
               <Button
                 variant="ghost"
@@ -306,8 +310,18 @@ export default function AirportPage() {
               <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-900/20 dark:text-emerald-300">
                 <div className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
                 <span className="text-sm font-medium">
-                  Live data • Updated{' '}
+                  {flights.cached ? 'Cached data' : 'Live data'} • Updated{' '}
                   {new Date(flights.lastUpdated).toLocaleTimeString()}
+                </span>
+              </div>
+            )}
+
+            {flights.nextUpdate && flights.cached && (
+              <div className="flex items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-4 py-2 text-blue-700 dark:border-blue-800 dark:bg-blue-900/20 dark:text-blue-300">
+                <Clock className="h-4 w-4" />
+                <span className="text-sm font-medium">
+                  Next update:{' '}
+                  {new Date(flights.nextUpdate).toLocaleTimeString()}
                 </span>
               </div>
             )}

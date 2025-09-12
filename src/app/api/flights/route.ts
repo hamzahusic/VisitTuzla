@@ -1,95 +1,57 @@
-import { type NextRequest, NextResponse } from 'next/server'
+import { NextResponse } from 'next/server'
 
 const AVIATIONSTACK_API_KEY = process.env.AVIATIONSTACK_API_KEY
 const TUZLA_AIRPORT_IATA = 'TZL' // Tuzla International Airport IATA code
 
-interface CodesharedInfo {
-  airline_name: string
-  airline_iata: string
-  airline_icao: string
-  flight_number: string
-  flight_iata: string
-  flight_icao: string
-}
-
-interface LiveInfo {
-  updated: string
-  latitude: number
-  longitude: number
-  altitude: number
-  direction: number
-  speed_horizontal: number
-  speed_vertical: number
-  is_ground: boolean
-}
-
-interface AviationstackFlight {
-  flight_date: string
-  flight_status: string
-  departure: {
-    airport: string
-    timezone: string
-    iata: string
-    icao: string
-    terminal: string | null
-    gate: string | null
-    delay: number | null
-    scheduled: string
-    estimated: string
-    actual: string | null
-    estimated_runway: string | null
-    actual_runway: string | null
+interface TimetableFlight {
+  airline: {
+    iataCode: string
+    icaoCode: string
+    name: string
   }
   arrival: {
-    airport: string
-    timezone: string
-    iata: string
-    icao: string
-    terminal: string | null
-    gate: string | null
+    actualRunway: string | null
+    actualTime: string | null
     baggage: string | null
-    delay: number | null
-    scheduled: string
-    estimated: string
-    actual: string | null
-    estimated_runway: string | null
-    actual_runway: string | null
+    delay: string | null
+    estimatedRunway: string | null
+    estimatedTime: string | null
+    gate: string | null
+    iataCode: string
+    icaoCode: string
+    scheduledTime: string
+    terminal: string | null
   }
-  airline: {
-    name: string
-    iata: string
-    icao: string
+  departure: {
+    actualRunway: string | null
+    actualTime: string | null
+    baggage: string | null
+    delay: string | null
+    estimatedRunway: string | null
+    estimatedTime: string | null
+    gate: string | null
+    iataCode: string
+    icaoCode: string
+    scheduledTime: string
+    terminal: string | null
   }
   flight: {
+    iataNumber: string
+    icaoNumber: string
     number: string
-    iata: string
-    icao: string
-    codeshared: CodesharedInfo | null
   }
-  aircraft: {
-    registration: string | null
-    iata: string | null
-    icao: string | null
-    icao24: string | null
-  }
-  live: LiveInfo | null
-}
-
-interface AviationstackError {
-  code: string
-  message: string
+  status: string
   type: string
 }
 
-interface AviationstackResponse {
-  error?: AviationstackError
+interface TimetableResponse {
   pagination: {
     limit: number
     offset: number
     count: number
     total: number
   }
-  data: AviationstackFlight[]
+  data: TimetableFlight[]
 }
 
 interface ProcessedFlight {
@@ -104,6 +66,16 @@ interface ProcessedFlight {
   gate?: string
   terminal?: string
 }
+
+interface CachedFlightData {
+  inbound: ProcessedFlight[]
+  outbound: ProcessedFlight[]
+  lastUpdated: string
+  cacheTimestamp: number
+}
+
+let flightCache: CachedFlightData | null = null
+const CACHE_DURATION = 12 * 60 * 60 * 1000 // 12 hours in milliseconds (2 calls per day)
 
 function mapFlightStatus(status: string): string {
   switch (status.toLowerCase()) {
@@ -124,17 +96,21 @@ function mapFlightStatus(status: string): string {
   }
 }
 
-function formatTime(dateTimeString: string): string {
-  if (!dateTimeString) return 'N/A'
-  const date = new Date(dateTimeString)
-  return date.toLocaleTimeString('en-US', {
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  })
+function formatTime(timeString: string): string {
+  if (!timeString) return 'N/A'
+  try {
+    const date = new Date(timeString)
+    return date.toLocaleTimeString('en-US', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    })
+  } catch {
+    return timeString.slice(0, 5) // Fallback for HH:MM format
+  }
 }
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   if (!AVIATIONSTACK_API_KEY) {
     return NextResponse.json(
       {
@@ -145,15 +121,22 @@ export async function GET(request: NextRequest) {
     )
   }
 
-  const { searchParams } = new URL(request.url)
-  const search = searchParams.get('search') ?? ''
+  const now = Date.now()
+  if (flightCache && now - flightCache.cacheTimestamp < CACHE_DURATION) {
+    return NextResponse.json({
+      inbound: flightCache.inbound,
+      outbound: flightCache.outbound,
+      lastUpdated: flightCache.lastUpdated,
+      cached: true,
+      nextUpdate: new Date(
+        flightCache.cacheTimestamp + CACHE_DURATION
+      ).toISOString(),
+    })
+  }
 
   try {
-    // Fetch departures (outbound flights from Tuzla)
-    const departuresUrl = `https://api.aviationstack.com/v1/flights?access_key=${AVIATIONSTACK_API_KEY}&dep_iata=${TUZLA_AIRPORT_IATA}`
-
-    // Fetch arrivals (inbound flights to Tuzla)
-    const arrivalsUrl = `https://api.aviationstack.com/v1/flights?access_key=${AVIATIONSTACK_API_KEY}&arr_iata=${TUZLA_AIRPORT_IATA}`
+    const departuresUrl = `https://api.aviationstack.com/v1/timetable?access_key=${AVIATIONSTACK_API_KEY}&iataCode=${TUZLA_AIRPORT_IATA}&type=departure`
+    const arrivalsUrl = `https://api.aviationstack.com/v1/timetable?access_key=${AVIATIONSTACK_API_KEY}&iataCode=${TUZLA_AIRPORT_IATA}&type=arrival`
 
     const [departuresResponse, arrivalsResponse] = await Promise.all([
       fetch(departuresUrl),
@@ -161,90 +144,82 @@ export async function GET(request: NextRequest) {
     ])
 
     if (!departuresResponse.ok || !arrivalsResponse.ok) {
-      const depError = !departuresResponse.ok
-        ? await departuresResponse.text()
-        : null
-      const arrError = !arrivalsResponse.ok
-        ? await arrivalsResponse.text()
-        : null
-      console.error('[v0] Departures error:', depError)
-      console.error('[v0] Arrivals error:', arrError)
       throw new Error(
-        `Failed to fetch flight data. Departures: ${departuresResponse.status}, Arrivals: ${arrivalsResponse.status}`
+        `Departures: ${departuresResponse.status}, Arrivals: ${arrivalsResponse.status}`
       )
     }
 
     const departuresData =
-      (await departuresResponse.json()) as AviationstackResponse
+      (await departuresResponse.json()) as unknown as TimetableResponse
     const arrivalsData =
-      (await arrivalsResponse.json()) as AviationstackResponse
+      (await arrivalsResponse.json()) as unknown as TimetableResponse
 
-    if (departuresData.error) {
-      console.error('[v0] Departures API error:', departuresData.error)
+    interface ApiErrorResponse {
+      error?: {
+        message?: string
+      }
+    }
+
+    if ((departuresData as ApiErrorResponse).error) {
       throw new Error(
-        `API Error: ${departuresData.error.message ?? 'Unknown error'}`
+        `API Error: ${(departuresData as ApiErrorResponse).error?.message ?? 'Unknown error'}`
       )
     }
 
-    if (arrivalsData.error) {
-      console.error('[v0] Arrivals API error:', arrivalsData.error)
+    if ((arrivalsData as ApiErrorResponse).error) {
       throw new Error(
-        `API Error: ${arrivalsData.error.message ?? 'Unknown error'}`
+        `API Error: ${(arrivalsData as ApiErrorResponse).error?.message ?? 'Unknown error'}`
       )
     }
 
-    // Process outbound flights
-    const outbound = (departuresData.data ?? []).map(
-      (flight: AviationstackFlight): ProcessedFlight => ({
-        id: `${flight.flight.iata}-${flight.flight_date}-dep`,
-        flightNumber: flight.flight.iata,
+    const outbound: ProcessedFlight[] = (departuresData.data ?? []).map(
+      (flight: TimetableFlight) => ({
+        id: `${flight.flight.iataNumber}-dep`,
+        flightNumber: flight.flight.iataNumber,
         airline: flight.airline.name,
-        city: flight.arrival.airport.split(' ')[0] ?? 'Unknown',
-        country: 'International', // API doesn't always provide country info
-        scheduledTime: formatTime(flight.departure.scheduled),
+        city: flight.arrival.iataCode,
+        country: 'International',
+        scheduledTime: formatTime(flight.departure.scheduledTime),
         estimatedTime: formatTime(
-          flight.departure.estimated ?? flight.departure.scheduled
+          flight.departure.estimatedTime ?? flight.departure.scheduledTime
         ),
-        status: mapFlightStatus(flight.flight_status),
+        status: mapFlightStatus(flight.status),
         gate: flight.departure.gate ?? undefined,
         terminal: flight.departure.terminal ?? undefined,
       })
     )
 
-    // Process inbound flights
-    const inbound = (arrivalsData.data ?? []).map(
-      (flight: AviationstackFlight): ProcessedFlight => ({
-        id: `${flight.flight.iata}-${flight.flight_date}-arr`,
-        flightNumber: flight.flight.iata,
+    const inbound: ProcessedFlight[] = (arrivalsData.data ?? []).map(
+      (flight: TimetableFlight) => ({
+        id: `${flight.flight.iataNumber}-arr`,
+        flightNumber: flight.flight.iataNumber,
         airline: flight.airline.name,
-        city: flight.departure.airport.split(' ')[0] ?? 'Unknown',
+        city: flight.departure.iataCode,
         country: 'International',
-        scheduledTime: formatTime(flight.arrival.scheduled),
+        scheduledTime: formatTime(flight.arrival.scheduledTime),
         estimatedTime: formatTime(
-          flight.arrival.estimated ?? flight.arrival.scheduled
+          flight.arrival.estimatedTime ?? flight.arrival.scheduledTime
         ),
-        status: mapFlightStatus(flight.flight_status),
+        status: mapFlightStatus(flight.status),
         gate: flight.arrival.gate ?? undefined,
         terminal: flight.arrival.terminal ?? undefined,
       })
     )
 
-    // Apply search filter if provided
-    const filterFlights = (flights: ProcessedFlight[]): ProcessedFlight[] => {
-      if (!search) return flights
-      const query = search.toLowerCase()
-      return flights.filter(
-        (flight) =>
-          flight.flightNumber.toLowerCase().includes(query) ||
-          flight.city.toLowerCase().includes(query) ||
-          flight.airline.toLowerCase().includes(query)
-      )
+    const lastUpdated = new Date().toISOString()
+    flightCache = {
+      inbound,
+      outbound,
+      lastUpdated,
+      cacheTimestamp: now,
     }
 
     return NextResponse.json({
-      inbound: filterFlights(inbound),
-      outbound: filterFlights(outbound),
-      lastUpdated: new Date().toISOString(),
+      inbound: inbound,
+      outbound: outbound,
+      lastUpdated,
+      cached: false,
+      nextUpdate: new Date(now + CACHE_DURATION).toISOString(),
     })
   } catch (error) {
     return NextResponse.json(
