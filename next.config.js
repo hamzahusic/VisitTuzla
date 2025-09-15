@@ -18,6 +18,9 @@ const plausibleSettings = {
 /** @type {import("next").NextConfig} */
 const config = {
   reactStrictMode: true,
+  images: {
+    domains: ['bnrguqmlfoaalfgqkucx.supabase.co'], 
+  },
 }
 
 const configWithPlausible = withPlausibleProxy(plausibleSettings)(config)

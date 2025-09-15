@@ -13,6 +13,7 @@ export type Establishment = {
   longitude: number
   images: string[]
   rating?: number
+  image_url?: string 
 }
 
 export interface CommentUser {

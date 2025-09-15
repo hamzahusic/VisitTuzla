@@ -1,7 +1,7 @@
 'use client'
 
 import type React from 'react'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import {
@@ -59,7 +59,6 @@ export function EstablishmentForm({
         }
       }
     }
-
     return {
       name: initialData.name ?? '',
       type: initialData.type ?? '',
@@ -79,13 +78,6 @@ export function EstablishmentForm({
   )
   const [isSubmitting, setIsSubmitting] = useState(false)
 
-  useEffect(() => {
-    if (mode === 'create') {
-      const dataToSave = { ...formData, image: null } // Don't save file objects
-      sessionStorage.setItem('establishment-form', JSON.stringify(dataToSave))
-    }
-  }, [formData, mode])
-
   const handleInputChange = (field: keyof FormData, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }))
   }
@@ -94,11 +86,9 @@ export function EstablishmentForm({
     const file = event.target.files?.[0]
     if (file) {
       setFormData((prev) => ({ ...prev, image: file }))
-
-      // Create preview URL
       const reader = new FileReader()
       reader.onload = (e) => {
-        setImagePreview(e.target?.result as string)
+        if (e.target?.result) setImagePreview(e.target.result as string)
       }
       reader.readAsDataURL(file)
     }
@@ -110,7 +100,7 @@ export function EstablishmentForm({
   }
 
   const handleReset = () => {
-    const emptyForm = {
+    setFormData({
       name: '',
       type: '',
       address: '',
@@ -121,54 +111,48 @@ export function EstablishmentForm({
       latitude: '',
       longitude: '',
       image: null,
-    }
-    setFormData(emptyForm)
+    })
     setImagePreview(null)
-    if (mode === 'create') {
-      sessionStorage.removeItem('establishment-form')
-    }
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
-
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 2000))
-
-    console.log('Form submitted:', formData)
-    setIsSubmitting(false)
-
-    if (mode === 'create') {
-      sessionStorage.removeItem('establishment-form')
-      setFormData({
-        name: '',
-        type: '',
-        address: '',
-        open_time: '',
-        close_time: '',
-        average_price: '',
-        description: '',
-        latitude: '',
-        longitude: '',
-        image: null,
+    try {
+      const body = new FormData()
+      Object.entries(formData).forEach(([key, value]) => {
+        if (key !== 'image') body.append(key, value as string)
       })
-      setImagePreview(null)
+      if (formData.image) body.append('image', formData.image)
+
+      const res = await fetch('/api/establishments', {
+        method: 'POST',
+        body,
+      })
+
+      const data = (await res.json()) as { error?: string }
+      if (!res.ok) throw new Error(data.error ?? 'Something went wrong')
+
+      alert('Establishment added successfully!')
+      handleReset()
+    } catch (err) {
+      if (err instanceof Error) alert(err.message)
+      else alert('Unexpected error occurred')
+    } finally {
+      setIsSubmitting(false)
     }
   }
 
   return (
     <Card className="mx-auto max-w-2xl">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 ">
+        <CardTitle className="flex items-center gap-2">
           <MapPin className="h-5 w-5" />
-          {mode === 'create'
-            ? 'Create New Establishment'
-            : 'Update Establishment'}
+          {mode === 'create' ? 'Create New Establishment' : 'Update Establishment'}
         </CardTitle>
         <CardDescription>
           {mode === 'create'
-            ? 'Add a new establishment with all the required details and an optional image.'
+            ? 'Add a new establishment with all required details and optional image.'
             : 'Update the establishment details and image.'}
         </CardDescription>
       </CardHeader>
@@ -217,8 +201,7 @@ export function EstablishmentForm({
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="open_time" className="flex items-center gap-2">
-                <Clock className="h-4 w-4" />
-                Opening Time *
+                <Clock className="h-4 w-4" /> Opening Time *
               </Label>
               <Input
                 id="open_time"
@@ -230,16 +213,13 @@ export function EstablishmentForm({
             </div>
             <div className="space-y-2">
               <Label htmlFor="close_time" className="flex items-center gap-2">
-                <Clock className="h-4 w-4" />
-                Closing Time *
+                <Clock className="h-4 w-4" /> Closing Time *
               </Label>
               <Input
                 id="close_time"
                 type="time"
                 value={formData.close_time}
-                onChange={(e) =>
-                  handleInputChange('close_time', e.target.value)
-                }
+                onChange={(e) => handleInputChange('close_time', e.target.value)}
                 required
               />
             </div>
@@ -248,8 +228,7 @@ export function EstablishmentForm({
           {/* Average Price */}
           <div className="space-y-2">
             <Label htmlFor="average_price" className="flex items-center gap-2">
-              <DollarSign className="h-4 w-4" />
-              Average Price *
+              <DollarSign className="h-4 w-4" /> Average Price *
             </Label>
             <Input
               id="average_price"
@@ -257,9 +236,7 @@ export function EstablishmentForm({
               step="0.01"
               min="0"
               value={formData.average_price}
-              onChange={(e) =>
-                handleInputChange('average_price', e.target.value)
-              }
+              onChange={(e) => handleInputChange('average_price', e.target.value)}
               placeholder="0.00"
               required
             />
@@ -309,8 +286,7 @@ export function EstablishmentForm({
           {/* Image Upload */}
           <div className="space-y-4">
             <Label className="flex items-center gap-2">
-              <ImageIcon className="h-4 w-4" />
-              Establishment Image *
+              <ImageIcon className="h-4 w-4" /> Establishment Image
             </Label>
 
             {!imagePreview ? (
@@ -322,8 +298,7 @@ export function EstablishmentForm({
                   <div className="flex flex-col items-center justify-center pb-6 pt-5">
                     <Upload className="mb-2 h-8 w-8 text-muted-foreground" />
                     <p className="mb-2 text-sm text-muted-foreground">
-                      <span className="font-semibold">Click to upload</span> or
-                      drag and drop
+                      <span className="font-semibold">Click to upload</span> or drag and drop
                     </p>
                     <p className="text-xs text-muted-foreground">
                       PNG, JPG or JPEG (MAX. 10MB)
@@ -335,7 +310,6 @@ export function EstablishmentForm({
                     className="hidden"
                     accept="image/*"
                     onChange={handleImageUpload}
-                    required
                   />
                 </label>
               </div>
@@ -392,8 +366,7 @@ export function EstablishmentForm({
                 !formData.average_price ||
                 !formData.description ||
                 !formData.latitude ||
-                !formData.longitude ||
-                (!formData.image && !imagePreview)
+                !formData.longitude
               }
             >
               {isSubmitting

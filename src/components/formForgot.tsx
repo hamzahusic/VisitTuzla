@@ -46,7 +46,7 @@ const ForgotForm = () => {
       </div>
     </form>
   ) : (
-    <h1 className="font-gray-200 rounded-md bg-white px-4 py-2 text-2xl dark:bg-[#213343]">
+    <h1 className="font-gray-200 rounded-md bg-white px-4 py-2 text-2xl dark:bg-[#213343]gg">
       Password reset link was sent to {email ?? ''}!
     </h1>
   )
