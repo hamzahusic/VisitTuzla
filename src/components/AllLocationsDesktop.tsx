@@ -9,11 +9,11 @@ const AllLocationsDesktop = () => {
     filteredEstablishments, // This is now the input list from the context
     setEstablishmentsOverview,
   } = useEstablishmentContext()
-  const [sortBy, setSortBy] = useState('newest')
+  const [sortBy, setSortBy] = useState('rating')
 
   // Use useMemo to create the sorted list
   const displayedEstablishments = useMemo(() => {
-    const sorted = [...filteredEstablishments] // Create a shallow copy to sort
+    const sorted = [...filteredEstablishments] 
     if (sortBy === 'low_to_high') {
       sorted.sort((a, b) => a.average_price - b.average_price)
     } else if (sortBy === 'high_to_low') {
@@ -21,12 +21,9 @@ const AllLocationsDesktop = () => {
     } else if (sortBy === 'rating') {
       sorted.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))
     }
-    // If you had a 'distance' sort and 'location' was available and stable:
-    // else if (sortBy === 'distance' && location) {
-    //   // ... your Leaflet distance sorting logic here ...
-    // }
+  
     return sorted
-  }, [filteredEstablishments, sortBy]) // Recalculate only when filteredEstablishments or sortBy changes
+  }, [filteredEstablishments, sortBy])
 
   return (
     <div className="hidden max-w-[400px] pl-[20px] pr-[25px] xl:block">
