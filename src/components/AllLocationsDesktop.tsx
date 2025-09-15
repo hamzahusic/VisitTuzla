@@ -2,16 +2,15 @@
 import { isOpen } from '@/utils/calculateIsOpen'
 import { useEstablishmentContext } from './EstablishmentsContext'
 import LocationCard from './LocationCard'
-import { useState, useMemo } from 'react' // Import useMemo
+import { useState, useMemo } from 'react' 
 
 const AllLocationsDesktop = () => {
   const {
-    filteredEstablishments, // This is now the input list from the context
+    filteredEstablishments, 
     setEstablishmentsOverview,
   } = useEstablishmentContext()
   const [sortBy, setSortBy] = useState('rating')
 
-  // Use useMemo to create the sorted list
   const displayedEstablishments = useMemo(() => {
     const sorted = [...filteredEstablishments] 
     if (sortBy === 'low_to_high') {
@@ -48,7 +47,7 @@ const AllLocationsDesktop = () => {
         </div>
       </div>
       <div className="custom-scrollbar max-h-[700px] w-fit overflow-y-scroll pr-2">
-        {displayedEstablishments.length > 0 ? ( // Use displayedEstablishments here
+        {displayedEstablishments.length > 0 ? ( 
           displayedEstablishments.map((establishment) => (
             <div
               key={establishment.id}
