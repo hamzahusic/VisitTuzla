@@ -39,7 +39,19 @@ export async function POST(req: NextRequest) {
     const formData = await req.formData();
     const client = createClient(req.headers.get("cookie") ?? "");
 
-    // Tipizirani insert
+    const {
+      data: { user },
+      error: authError,
+    } = await client.auth.getUser();
+
+    if (authError ?? !user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    if (user.user_metadata?.role !== "admin") {
+      return NextResponse.json({ error: "Forbidden – Admins only" }, { status: 403 });
+    }
+
     const insertData: Omit<Establishment, "id"> = {
       name: "",
       type: "",
@@ -84,7 +96,7 @@ export async function POST(req: NextRequest) {
         type: "image",
         content: publicUrlData.publicUrl,
         location_id: establishment.id,
-        user_id: null, 
+        user_id: user.id, 
       };
 
       const { error: resourceError } = await client.from("establishment_resources").insert([resourceInsert]);
@@ -102,6 +114,19 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
   try {
     const formData = await req.formData();
     const client = createClient(req.headers.get("cookie") ?? "");
+
+    const {
+      data: { user },
+      error: authError,
+    } = await client.auth.getUser();
+
+    if (authError ?? !user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    if (user.user_metadata?.role !== "admin") {
+      return NextResponse.json({ error: "Forbidden – Admins only" }, { status: 403 });
+    }
 
     const updateData: Partial<Omit<Establishment, "id">> = {};
 
@@ -137,7 +162,7 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
         type: "image",
         content: publicUrlData.publicUrl,
         location_id: establishment.id,
-        user_id: null,
+        user_id: user.id,
       };
 
       const { error: resourceError } = await client.from("establishment_resources").insert([resourceInsert]);
@@ -154,6 +179,18 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
 export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
   try {
     const client = createClient(req.headers.get("cookie") ?? "");
+    const {
+      data: { user },
+      error: authError,
+    } = await client.auth.getUser();
+
+    if (authError ?? !user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    if (user.user_metadata?.role !== "admin") {
+      return NextResponse.json({ error: "Forbidden – Admins only" }, { status: 403 });
+    }
     const { error } = await client.from("establishments").delete().eq("id", params.id);
     if (error) return NextResponse.json({ error: error.message }, { status: 400 });
     return NextResponse.json({ message: "Deleted successfully" });
