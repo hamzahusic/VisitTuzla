@@ -1,108 +1,122 @@
-import type { NextRequest } from "next/server";
-import { NextResponse } from "next/server";
-import { createClient } from "@/utils/supabase/server";
-import type { Establishment } from "@/types/types";
-
+import type { NextRequest } from 'next/server'
+import { NextResponse } from 'next/server'
+import { createClient } from '@/utils/supabase/server'
+import type { Establishment } from '@/types/types'
 
 type ImageResource = {
-  content: string;
-  id?: number;
+  content: string
+  id?: number
 }
 
 // === GET endpoint ===
-export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
-  const client = createClient(req.headers.get("cookie") ?? "");
+export async function GET(
+  req: NextRequest,
+  { params }: { params: { id: string } }
+) {
+  const client = createClient(req.headers.get('cookie') ?? '')
 
   const { data: estData, error: estError } = await client
-    .from("establishments")
-    .select("*")
-    .eq("id", params.id)
-    .single<Establishment>();
+    .from('establishments')
+    .select('*')
+    .eq('id', params.id)
+    .single<Establishment>()
 
   if (estError ?? !estData) {
-    return NextResponse.json({ error: estError?.message ?? "Not found" }, { status: 400 });
+    return NextResponse.json(
+      { error: estError?.message ?? 'Not found' },
+      { status: 400 }
+    )
   }
 
   const { data: imagesData, error: imagesError } = await client
-    .from("establishment_resources")
-    .select("content")
-    .eq("location_id", params.id)
-    .eq("type", "image");
+    .from('establishment_resources')
+    .select('content')
+    .eq('location_id', params.id)
+    .eq('type', 'image')
 
   if (imagesError) {
-    return NextResponse.json({ error: imagesError.message }, { status: 400 });
+    return NextResponse.json({ error: imagesError.message }, { status: 400 })
   }
 
-  const imagesDataTyped = (imagesData ?? []) as ImageResource[];
-  const images: string[] = imagesDataTyped.map(r => r.content ?? "");
-
+  const imagesDataTyped = (imagesData ?? []) as ImageResource[]
+  const images: string[] = imagesDataTyped.map((r) => r.content ?? '')
 
   return NextResponse.json({
     ...estData,
-    images
-  });
+    images,
+  })
 }
 
 // === PUT endpoint ===
-export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
-  const client = createClient(req.headers.get("cookie") ?? "");
-  const formData = await req.formData();
+export async function PUT(
+  req: NextRequest,
+  { params }: { params: { id: string } }
+) {
+  const client = createClient(req.headers.get('cookie') ?? '')
+  const formData = await req.formData()
 
   const fields = [
-    "name",
-    "type",
-    "address",
-    "open_time",
-    "close_time",
-    "average_price",
-    "description",
-    "latitude",
-    "longitude"
-  ] as const;
+    'name',
+    'type',
+    'address',
+    'open_time',
+    'close_time',
+    'average_price',
+    'description',
+    'latitude',
+    'longitude',
+  ] as const
 
-  const updateData: Partial<Establishment> = {};
+  const updateData: Partial<Establishment> = {}
 
   fields.forEach((field) => {
-    const value = formData.get(field);
-    if (value !== null && typeof value === "string") {
-      if (field === "average_price" || field === "latitude" || field === "longitude") {
-        updateData[field] = Number(value);
+    const value = formData.get(field)
+    if (value !== null && typeof value === 'string') {
+      if (
+        field === 'average_price' ||
+        field === 'latitude' ||
+        field === 'longitude'
+      ) {
+        updateData[field] = Number(value)
       } else {
-        updateData[field] = value;
+        updateData[field] = value
       }
     }
-  });
+  })
 
   const { data: updatedEst, error: updateError } = await client
-    .from("establishments")
+    .from('establishments')
     .update(updateData)
-    .eq("id", params.id)
+    .eq('id', params.id)
     .select()
-    .single<Establishment>();
+    .single<Establishment>()
 
   if (updateError ?? !updatedEst) {
-    return NextResponse.json({ error: updateError?.message ?? "Update failed" }, { status: 400 });
+    return NextResponse.json(
+      { error: updateError?.message ?? 'Update failed' },
+      { status: 400 }
+    )
   }
 
-  const image = formData.get("image") as File | null
+  const image = formData.get('image') as File | null
   if (image) {
     const { data: existingImagesData, error: fetchError } = await client
-      .from("establishment_resources")
-      .select("id, content")
-      .eq("location_id", params.id)
-      .eq("type", "image")
+      .from('establishment_resources')
+      .select('id, content')
+      .eq('location_id', params.id)
+      .eq('type', 'image')
 
     if (fetchError) {
       return NextResponse.json({ error: fetchError.message }, { status: 400 })
     }
 
-    const existingImages: ImageResource[] = (existingImagesData ?? []) as ImageResource[];
+    const existingImages: ImageResource[] = (existingImagesData ??
+      []) as ImageResource[]
 
-
-     for (const img of existingImages) {
-      const path  = img.content.split('/storage/v1/object/public/images/')[1];
-      if (path) await client.storage.from('images').remove([path]);
-      await client.from("establishment_resources").delete().eq("id", img.id);
+    for (const img of existingImages) {
+      const path = img.content.split('/storage/v1/object/public/images/')[1]
+      if (path) await client.storage.from('images').remove([path])
+      await client.from('establishment_resources').delete().eq('id', img.id)
     }
 
     const arrayBuffer = await image.arrayBuffer()
@@ -110,7 +124,7 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
     const filePath = `establishment_images/${Date.now()}-${image.name}`
 
     const { error: uploadError } = await client.storage
-      .from("images")
+      .from('images')
       .upload(filePath, buffer, { contentType: image.type })
 
     if (uploadError) {
@@ -118,34 +132,30 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
     }
 
     const { data: publicUrlData } = client.storage
-      .from("images")
+      .from('images')
       .getPublicUrl(filePath)
 
-    await client
-      .from("establishment_resources")
-      .insert([{ type: "image", content: publicUrlData.publicUrl, location_id: Number(params.id), user_id: null }])
+    await client.from('establishment_resources').insert([
+      {
+        type: 'image',
+        content: publicUrlData.publicUrl,
+        location_id: Number(params.id),
+        user_id: null,
+      },
+    ])
   }
 
   const { data: imagesData } = await client
-    .from("establishment_resources")
-    .select("content")
-    .eq("location_id", params.id)
-    .eq("type", "image")
+    .from('establishment_resources')
+    .select('content')
+    .eq('location_id', params.id)
+    .eq('type', 'image')
 
-  const imagesDataTyped = (imagesData ?? []) as ImageResource[];
-  const images: string[] = imagesDataTyped.map(r => r.content ?? "");
-
+  const imagesDataTyped = (imagesData ?? []) as ImageResource[]
+  const images: string[] = imagesDataTyped.map((r) => r.content ?? '')
 
   return NextResponse.json({
     ...updatedEst,
-    images
+    images,
   })
-}
-
-// === DELETE endpoint ===
-export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
-  const client = createClient(req.headers.get("cookie") ?? "");
-  const { error } = await client.from("establishments").delete().eq("id", params.id);
-  if (error) return NextResponse.json({ error: error.message }, { status: 400 });
-  return NextResponse.json({ message: "Deleted successfully" });
 }

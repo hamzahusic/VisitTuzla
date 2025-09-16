@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo, useEffect, useCallback } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
@@ -33,79 +33,20 @@ import { createClient } from '@/utils/supabase/client'
 
 const ITEMS_PER_PAGE = 6
 
-type EstablishmentDB = {
-  id: number
-  type: string
-  name: string
-  address: string
-  open_time: string
-  close_time: string
-  average_price: number
-  description: string
-  latitude: number
-  longitude: number
-  image_url?: string
-  establishment_resources?: {
-    type: string
-    content: string
-  }[]
-}
-
 export function EstablishmentsAdminPage() {
   const [searchTerm, setSearchTerm] = useState('')
   const [currentPage, setCurrentPage] = useState(1)
   const [establishments, setEstablishments] = useState<Establishment[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const supabase = createClient()
-
-  const getEstablishments = useCallback(async () => {
-    setIsLoading(true)
-    try {
-      const { data, error } = await supabase
-        .from('establishments')
-        .select(`
-          *,
-          establishment_resources (
-            type,
-            content
-          )
-        `)
-        .returns<EstablishmentDB[]>()
-
-      if (error) throw error
-
-      const mapped: Establishment[] =
-        data?.map((est) => {
-          const images = est.establishment_resources
-            ?.filter((r) => r.type === 'image')
-            .map((r) =>
-              r.content.startsWith('http')
-                ? r.content
-                : `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/images/${r.content}`
-            ) ?? []
-
-          return { ...est, images }
-        }) ?? []
-
-      setEstablishments(mapped)
-    } catch (err) {
-      console.error('Failed to fetch establishments:', err)
-      alert('Failed to fetch establishments. Please try again later.')
-    }
-    setIsLoading(false)
-  }, [supabase])
-
-  useEffect(() => {
-    void getEstablishments()
-  }, [getEstablishments])
-
+  // Reset to first page when search changes
   const handleSearchChange = (value: string) => {
     setSearchTerm(value)
     setCurrentPage(1)
   }
 
   const formatTime = (time: string) => {
-    const [hours, minutes = '00'] = time.split(':')
+    const [hours, minutes] = time.split(':')
     const hour = Number.parseInt(hours ?? '0')
     const am_pm = hour >= 12 ? 'PM' : 'AM'
     const displayHour = hour % 12 || 12
@@ -114,6 +55,7 @@ export function EstablishmentsAdminPage() {
 
   const handleDelete = async (id: number, name: string) => {
     if (!id || !name) return
+
     setIsLoading(true)
 
     try {
@@ -129,7 +71,7 @@ export function EstablishmentsAdminPage() {
       )
     } catch (error) {
       if (error instanceof Error && error.name !== 'AbortError') {
-        console.error('Error deleting establishment:', error)
+        console.error('Error fetching establishments:', error)
       }
       alert('Failed to delete establishment. Please try again later.')
     }
@@ -138,64 +80,56 @@ export function EstablishmentsAdminPage() {
   }
 
   useEffect(() => {
+    const controller = new AbortController()
+
     const getEstablishments = async () => {
       setIsLoading(true)
 
       try {
-        const { data, error } = await supabase
-          .from('establishments')
-          .select(
-            `
-            *,
-            establishment_resources (
-              type,
-              content
-            )
+        const { data, error } = await supabase.from('establishments').select(
           `
-          )
-          .returns<EstablishmentDB[]>()
+            id,
+            name,
+            type,
+            address,
+            open_time,
+            close_time,
+            average_price,
+            description,
+            latitude,
+            longitude,
+            establishment_resources (
+                type,
+                content
+            )
+            `
+        )
 
-        if (error) throw error
+        if (error) {
+          throw error
+        }
 
-        const mapped: Establishment[] =
-          data?.map((establishment) => {
-            const images: string[] = []
+        const establishments = data.map((establishment) => {
+          const images = establishment.establishment_resources
+            .filter((resource) => resource.type === 'image')
+            .map((resource) => String(resource.content))
 
-            if (establishment.image_url) {
-              images.push(
-                establishment.image_url.startsWith('http')
-                  ? establishment.image_url
-                  : `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/images/${establishment.image_url}`
-              )
-            }
+          return {
+            id: establishment.id as number,
+            type: establishment.type as string,
+            name: establishment.name as string,
+            address: establishment.address as string,
+            open_time: establishment.open_time as string,
+            close_time: establishment.close_time as string,
+            average_price: establishment.average_price as number,
+            description: establishment.description as string,
+            latitude: establishment.latitude as number,
+            longitude: establishment.longitude as number,
+            images: images,
+          }
+        })
 
-            if (establishment.establishment_resources) {
-              const resourceImages = establishment.establishment_resources
-                .filter((r) => r.type === 'image')
-                .map((r) =>
-                  r.content.startsWith('http')
-                    ? r.content
-                    : `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/images/${r.content}`
-                )
-              images.push(...resourceImages)
-            }
-
-            return {
-              id: establishment.id,
-              type: establishment.type,
-              name: establishment.name,
-              address: establishment.address,
-              open_time: establishment.open_time,
-              close_time: establishment.close_time,
-              average_price: establishment.average_price,
-              description: establishment.description,
-              latitude: establishment.latitude,
-              longitude: establishment.longitude,
-              images,
-            }
-          }) ?? []
-
-        setEstablishments(mapped)
+        setEstablishments(establishments)
       } catch (error) {
         if (error instanceof Error && error.name !== 'AbortError') {
           console.error('Error fetching establishments:', error)
@@ -207,14 +141,20 @@ export function EstablishmentsAdminPage() {
     }
 
     void getEstablishments()
-  }, [supabase])
 
+    return () => {
+      controller.abort()
+    }
+  }, [])
+
+  // Filter establishments based on search term
   const filteredEstablishments = useMemo(() => {
     return establishments.filter((establishment) =>
       establishment.name.toLowerCase().includes(searchTerm.toLowerCase())
     )
   }, [searchTerm, establishments])
 
+  // Calculate pagination
   const totalPages = Math.ceil(filteredEstablishments.length / ITEMS_PER_PAGE)
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE
   const endIndex = startIndex + ITEMS_PER_PAGE
@@ -383,11 +323,11 @@ export function EstablishmentsAdminPage() {
                 variant={currentPage === page ? 'default' : 'outline'}
                 size="sm"
                 onClick={() => setCurrentPage(page)}
-                className= {`w-10 ${
-                    currentPage === page
-                        ? 'dark:bg-white dark:text-[#141e2b] font-semibold'
-                        : 'dark:text-white'                       
-                    }`}
+                className={`w-10 ${
+                  currentPage === page
+                    ? 'font-semibold dark:bg-white dark:text-[#141e2b]'
+                    : 'dark:text-white'
+                }`}
               >
                 {page}
               </Button>

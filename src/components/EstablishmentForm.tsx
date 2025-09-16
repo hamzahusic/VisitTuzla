@@ -1,7 +1,7 @@
 'use client'
 
 import type React from 'react'
-import { useState, useEffect } from "react"
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import {
@@ -35,7 +35,10 @@ interface EstablishmentFormProps {
   establishmentId?: string
 }
 
-export function EstablishmentForm({ mode = 'create', establishmentId }: EstablishmentFormProps) {
+export function EstablishmentForm({
+  mode = 'create',
+  establishmentId,
+}: EstablishmentFormProps) {
   const [formData, setFormData] = useState<FormData>({
     name: '',
     type: '',
@@ -53,7 +56,6 @@ export function EstablishmentForm({ mode = 'create', establishmentId }: Establis
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
 
-  
   useEffect(() => {
     if (mode === 'update' && establishmentId) {
       setIsLoading(true)
@@ -62,7 +64,6 @@ export function EstablishmentForm({ mode = 'create', establishmentId }: Establis
           const res = await fetch(`/api/establishments/${establishmentId}`)
           if (!res.ok) throw new Error('Failed to fetch establishment')
           const data = (await res.json()) as Establishment
-
 
           setFormData({
             name: data.name,
@@ -77,8 +78,7 @@ export function EstablishmentForm({ mode = 'create', establishmentId }: Establis
             image: null,
           })
 
-        setImagePreview(data.images?.[0] ?? null)
-
+          setImagePreview(data.images?.[0] ?? null)
         } catch (err) {
           console.error(err)
         } finally {
@@ -90,13 +90,13 @@ export function EstablishmentForm({ mode = 'create', establishmentId }: Establis
   }, [mode, establishmentId])
 
   const handleInputChange = (field: keyof FormData, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value }))
+    setFormData((prev) => ({ ...prev, [field]: value }))
   }
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] ?? null
     if (file) {
-      setFormData(prev => ({ ...prev, image: file }))
+      setFormData((prev) => ({ ...prev, image: file }))
       const reader = new FileReader()
       reader.onload = (event) => {
         if (event.target?.result) setImagePreview(event.target.result as string)
@@ -106,7 +106,7 @@ export function EstablishmentForm({ mode = 'create', establishmentId }: Establis
   }
 
   const removeImage = () => {
-    setFormData(prev => ({ ...prev, image: null }))
+    setFormData((prev) => ({ ...prev, image: null }))
     setImagePreview(null)
   }
 
@@ -120,7 +120,10 @@ export function EstablishmentForm({ mode = 'create', establishmentId }: Establis
       })
       if (formData.image) body.append('image', formData.image)
 
-      const url = mode === 'create' ? '/api/establishments' : `/api/establishments/${establishmentId}`
+      const url =
+        mode === 'create'
+          ? '/api/establishments'
+          : `/api/establishments/${establishmentId}`
       const method = mode === 'create' ? 'POST' : 'PUT'
 
       const res = await fetch(url, { method, body })
@@ -135,7 +138,9 @@ export function EstablishmentForm({ mode = 'create', establishmentId }: Establis
 
       //if (!res.ok) throw new Error('error' in data ? data.error : 'Something went wrong')
 
-      alert(mode === 'create' ? 'Establishment created!' : 'Establishment updated!')
+      alert(
+        mode === 'create' ? 'Establishment created!' : 'Establishment updated!'
+      )
 
       if (mode === 'create') {
         setFormData({
@@ -153,7 +158,7 @@ export function EstablishmentForm({ mode = 'create', establishmentId }: Establis
         setImagePreview(null)
       } else {
         if ('images' in data && data.images.length > 0) {
-         setImagePreview(data.images[0] ?? null)
+          setImagePreview(data.images[0] ?? null)
         } else {
           setImagePreview(null)
         }
@@ -168,27 +173,27 @@ export function EstablishmentForm({ mode = 'create', establishmentId }: Establis
   }
 
   const handleReset = () => {
-  setFormData({
-    name: '',
-    type: '',
-    address: '',
-    open_time: '',
-    close_time: '',
-    average_price: '',
-    description: '',
-    latitude: '',
-    longitude: '',
-    image: null,
-  })
-  setImagePreview(null)
-}
+    setFormData({
+      name: '',
+      type: '',
+      address: '',
+      open_time: '',
+      close_time: '',
+      average_price: '',
+      description: '',
+      latitude: '',
+      longitude: '',
+      image: null,
+    })
+    setImagePreview(null)
+  }
 
-    if (isLoading) {
+  if (isLoading) {
     return (
       <Card className="mx-auto max-w-2xl">
         <CardContent className="flex items-center justify-center py-8">
           <div className="text-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
+            <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-b-2 border-primary"></div>
             <p>Loading establishment data...</p>
           </div>
         </CardContent>
@@ -201,7 +206,9 @@ export function EstablishmentForm({ mode = 'create', establishmentId }: Establis
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <MapPin className="h-5 w-5" />
-          {mode === 'create' ? 'Create New Establishment' : 'Update Establishment'}
+          {mode === 'create'
+            ? 'Create New Establishment'
+            : 'Update Establishment'}
         </CardTitle>
         <CardDescription>
           {mode === 'create'
@@ -272,7 +279,9 @@ export function EstablishmentForm({ mode = 'create', establishmentId }: Establis
                 id="close_time"
                 type="time"
                 value={formData.close_time}
-                onChange={(e) => handleInputChange('close_time', e.target.value)}
+                onChange={(e) =>
+                  handleInputChange('close_time', e.target.value)
+                }
                 required
               />
             </div>
@@ -289,7 +298,9 @@ export function EstablishmentForm({ mode = 'create', establishmentId }: Establis
               step="0.01"
               min="0"
               value={formData.average_price}
-              onChange={(e) => handleInputChange('average_price', e.target.value)}
+              onChange={(e) =>
+                handleInputChange('average_price', e.target.value)
+              }
               placeholder="0.00"
               required
             />
@@ -351,7 +362,8 @@ export function EstablishmentForm({ mode = 'create', establishmentId }: Establis
                   <div className="flex flex-col items-center justify-center pb-6 pt-5">
                     <Upload className="mb-2 h-8 w-8 text-muted-foreground" />
                     <p className="mb-2 text-sm text-muted-foreground">
-                      <span className="font-semibold">Click to upload</span> or drag and drop
+                      <span className="font-semibold">Click to upload</span> or
+                      drag and drop
                     </p>
                     <p className="text-xs text-muted-foreground">
                       PNG, JPG or JPEG (MAX. 10MB)
@@ -419,7 +431,10 @@ export function EstablishmentForm({ mode = 'create', establishmentId }: Establis
                 !formData.average_price ||
                 !formData.description ||
                 !formData.latitude ||
-                !formData.longitude
+                !formData.longitude ||
+                isLoading ||
+                (mode === 'update' && !establishmentId) ||
+                !imagePreview
               }
             >
               {isSubmitting
