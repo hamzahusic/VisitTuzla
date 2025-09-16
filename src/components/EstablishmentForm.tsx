@@ -15,6 +15,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { Upload, X, MapPin, Clock, DollarSign, ImageIcon } from 'lucide-react'
+import type { Establishment } from '@/types/types'
 
 interface FormData {
   name: string
@@ -31,74 +32,74 @@ interface FormData {
 
 interface EstablishmentFormProps {
   mode?: 'create' | 'update'
-  initialData?: Partial<FormData>
-  initialImageUrl?: string
+  establishmentId?: string
 }
 
 export function EstablishmentForm({
   mode = 'create',
-  initialData = {},
-  initialImageUrl,
+  establishmentId,
 }: EstablishmentFormProps) {
-  const [formData, setFormData] = useState<FormData>(() => {
-    if (mode === 'create' && typeof window !== 'undefined') {
-      const saved = sessionStorage.getItem('establishment-form')
-      if (saved) {
-        const parsed = JSON.parse(saved) as Partial<FormData>
-        return {
-          name: parsed.name ?? '',
-          type: parsed.type ?? '',
-          address: parsed.address ?? '',
-          open_time: parsed.open_time ?? '',
-          close_time: parsed.close_time ?? '',
-          average_price: parsed.average_price ?? '',
-          description: parsed.description ?? '',
-          latitude: parsed.latitude ?? '',
-          longitude: parsed.longitude ?? '',
-          image: null,
-        }
-      }
-    }
-
-    return {
-      name: initialData.name ?? '',
-      type: initialData.type ?? '',
-      address: initialData.address ?? '',
-      open_time: initialData.open_time ?? '',
-      close_time: initialData.close_time ?? '',
-      average_price: initialData.average_price ?? '',
-      description: initialData.description ?? '',
-      latitude: initialData.latitude ?? '',
-      longitude: initialData.longitude ?? '',
-      image: null,
-    }
+  const [formData, setFormData] = useState<FormData>({
+    name: '',
+    type: '',
+    address: '',
+    open_time: '',
+    close_time: '',
+    average_price: '',
+    description: '',
+    latitude: '',
+    longitude: '',
+    image: null,
   })
 
-  const [imagePreview, setImagePreview] = useState<string | null>(
-    initialImageUrl ?? null
-  )
+  const [imagePreview, setImagePreview] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
 
   useEffect(() => {
-    if (mode === 'create') {
-      const dataToSave = { ...formData, image: null } // Don't save file objects
-      sessionStorage.setItem('establishment-form', JSON.stringify(dataToSave))
+    if (mode === 'update' && establishmentId) {
+      setIsLoading(true)
+      const fetchEstablishment = async () => {
+        try {
+          const res = await fetch(`/api/establishments/${establishmentId}`)
+          if (!res.ok) throw new Error('Failed to fetch establishment')
+          const data = (await res.json()) as Establishment
+
+          setFormData({
+            name: data.name,
+            type: data.type,
+            address: data.address,
+            open_time: data.open_time,
+            close_time: data.close_time,
+            average_price: data.average_price.toString(),
+            description: data.description,
+            latitude: data.latitude.toString(),
+            longitude: data.longitude.toString(),
+            image: null,
+          })
+
+          setImagePreview(data.images?.[0] ?? null)
+        } catch (err) {
+          console.error(err)
+        } finally {
+          setIsLoading(false)
+        }
+      }
+      void fetchEstablishment()
     }
-  }, [formData, mode])
+  }, [mode, establishmentId])
 
   const handleInputChange = (field: keyof FormData, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }))
   }
 
-  const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0]
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0] ?? null
     if (file) {
       setFormData((prev) => ({ ...prev, image: file }))
-
-      // Create preview URL
       const reader = new FileReader()
-      reader.onload = (e) => {
-        setImagePreview(e.target?.result as string)
+      reader.onload = (event) => {
+        if (event.target?.result) setImagePreview(event.target.result as string)
       }
       reader.readAsDataURL(file)
     }
@@ -109,8 +110,70 @@ export function EstablishmentForm({
     setImagePreview(null)
   }
 
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setIsSubmitting(true)
+    try {
+      const body = new FormData()
+      Object.entries(formData).forEach(([key, value]) => {
+        if (key !== 'image') body.append(key, value as string)
+      })
+      if (formData.image) body.append('image', formData.image)
+
+      const url =
+        mode === 'create'
+          ? '/api/establishments'
+          : `/api/establishments/${establishmentId}`
+      const method = mode === 'create' ? 'POST' : 'PUT'
+
+      const res = await fetch(url, { method, body })
+
+      const rawData: unknown = await res.json()
+
+      if ('error' in (rawData as Record<string, unknown>)) {
+        const errorData = rawData as { error?: string }
+        throw new Error(errorData.error ?? 'Something went wrong')
+      }
+      const data = rawData as Establishment
+
+      //if (!res.ok) throw new Error('error' in data ? data.error : 'Something went wrong')
+
+      alert(
+        mode === 'create' ? 'Establishment created!' : 'Establishment updated!'
+      )
+
+      if (mode === 'create') {
+        setFormData({
+          name: '',
+          type: '',
+          address: '',
+          open_time: '',
+          close_time: '',
+          average_price: '',
+          description: '',
+          latitude: '',
+          longitude: '',
+          image: null,
+        })
+        setImagePreview(null)
+      } else {
+        if ('images' in data && data.images.length > 0) {
+          setImagePreview(data.images[0] ?? null)
+        } else {
+          setImagePreview(null)
+        }
+      }
+    } catch (err) {
+      console.error(err)
+      if (err instanceof Error) alert(err.message)
+      else alert('Unexpected error')
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
   const handleReset = () => {
-    const emptyForm = {
+    setFormData({
       name: '',
       type: '',
       address: '',
@@ -121,46 +184,27 @@ export function EstablishmentForm({
       latitude: '',
       longitude: '',
       image: null,
-    }
-    setFormData(emptyForm)
+    })
     setImagePreview(null)
-    if (mode === 'create') {
-      sessionStorage.removeItem('establishment-form')
-    }
   }
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 2000))
-
-    console.log('Form submitted:', formData)
-    setIsSubmitting(false)
-
-    if (mode === 'create') {
-      sessionStorage.removeItem('establishment-form')
-      setFormData({
-        name: '',
-        type: '',
-        address: '',
-        open_time: '',
-        close_time: '',
-        average_price: '',
-        description: '',
-        latitude: '',
-        longitude: '',
-        image: null,
-      })
-      setImagePreview(null)
-    }
+  if (isLoading) {
+    return (
+      <Card className="mx-auto max-w-2xl">
+        <CardContent className="flex items-center justify-center py-8">
+          <div className="text-center">
+            <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-b-2 border-primary"></div>
+            <p>Loading establishment data...</p>
+          </div>
+        </CardContent>
+      </Card>
+    )
   }
 
   return (
     <Card className="mx-auto max-w-2xl">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 ">
+        <CardTitle className="flex items-center gap-2">
           <MapPin className="h-5 w-5" />
           {mode === 'create'
             ? 'Create New Establishment'
@@ -168,7 +212,7 @@ export function EstablishmentForm({
         </CardTitle>
         <CardDescription>
           {mode === 'create'
-            ? 'Add a new establishment with all the required details and an optional image.'
+            ? 'Add a new establishment with all required details and optional image.'
             : 'Update the establishment details and image.'}
         </CardDescription>
       </CardHeader>
@@ -217,8 +261,7 @@ export function EstablishmentForm({
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="open_time" className="flex items-center gap-2">
-                <Clock className="h-4 w-4" />
-                Opening Time *
+                <Clock className="h-4 w-4" /> Opening Time *
               </Label>
               <Input
                 id="open_time"
@@ -230,8 +273,7 @@ export function EstablishmentForm({
             </div>
             <div className="space-y-2">
               <Label htmlFor="close_time" className="flex items-center gap-2">
-                <Clock className="h-4 w-4" />
-                Closing Time *
+                <Clock className="h-4 w-4" /> Closing Time *
               </Label>
               <Input
                 id="close_time"
@@ -248,8 +290,7 @@ export function EstablishmentForm({
           {/* Average Price */}
           <div className="space-y-2">
             <Label htmlFor="average_price" className="flex items-center gap-2">
-              <DollarSign className="h-4 w-4" />
-              Average Price *
+              <DollarSign className="h-4 w-4" /> Average Price *
             </Label>
             <Input
               id="average_price"
@@ -309,8 +350,7 @@ export function EstablishmentForm({
           {/* Image Upload */}
           <div className="space-y-4">
             <Label className="flex items-center gap-2">
-              <ImageIcon className="h-4 w-4" />
-              Establishment Image *
+              <ImageIcon className="h-4 w-4" /> Establishment Image
             </Label>
 
             {!imagePreview ? (
@@ -335,7 +375,6 @@ export function EstablishmentForm({
                     className="hidden"
                     accept="image/*"
                     onChange={handleImageUpload}
-                    required
                   />
                 </label>
               </div>
@@ -393,7 +432,9 @@ export function EstablishmentForm({
                 !formData.description ||
                 !formData.latitude ||
                 !formData.longitude ||
-                (!formData.image && !imagePreview)
+                isLoading ||
+                (mode === 'update' && !establishmentId) ||
+                !imagePreview
               }
             >
               {isSubmitting

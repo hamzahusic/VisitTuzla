@@ -1,17 +1,17 @@
 import { EstablishmentForm } from '@/components/EstablishmentForm'
 
-export default async function UpdateBlogPost({
+export default function UpdateBlogPost({
   params,
 }: {
-  params: Promise<{ id: string }>
+  params: { id: string }
 }) {
-  const { id } = await params
+  const { id } = params
 
   console.log('UpdateBlogPost ID:', id)
 
   return (
     <div className="container mx-auto px-4">
-      <EstablishmentForm mode="update" />
+      <EstablishmentForm mode="update" establishmentId={id}/>
     </div>
   )
 }

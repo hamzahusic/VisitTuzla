@@ -31,9 +31,7 @@ import {
 import { type Establishment } from '@/types/types'
 import { createClient } from '@/utils/supabase/client'
 
-// Mock data for establishments
-
-const ITEMS_PER_PAGE = 5
+const ITEMS_PER_PAGE = 6
 
 export function EstablishmentsAdminPage() {
   const [searchTerm, setSearchTerm] = useState('')
@@ -82,7 +80,6 @@ export function EstablishmentsAdminPage() {
   }
 
   useEffect(() => {
-    console.log('Fetching establishments...')
     const controller = new AbortController()
 
     const getEstablishments = async () => {
@@ -326,11 +323,11 @@ export function EstablishmentsAdminPage() {
                 variant={currentPage === page ? 'default' : 'outline'}
                 size="sm"
                 onClick={() => setCurrentPage(page)}
-                className= {`w-10 ${
-                    currentPage === page
-                        ? 'dark:bg-white dark:text-[#141e2b] font-semibold'
-                        : 'dark:text-white'                       
-                    }`}
+                className={`w-10 ${
+                  currentPage === page
+                    ? 'font-semibold dark:bg-white dark:text-[#141e2b]'
+                    : 'dark:text-white'
+                }`}
               >
                 {page}
               </Button>

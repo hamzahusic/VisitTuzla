@@ -138,12 +138,10 @@ const LocationsMap: React.FC = () => {
     console.log('FILTERED:', filteredEstablishments)
 
     if (routingMachineRef.current) {
-      // Ako postoji ruta, ukloni je sa mape
       map?.removeControl(routingMachineRef.current)
       routingMachineRef.current = null
     }
 
-    // Očisti sve markere na mapi
     map?.eachLayer((layer) => {
       if (layer instanceof L.Marker) {
         map?.removeLayer(layer)
