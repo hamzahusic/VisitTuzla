@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo, useEffect } from 'react'
+import { useState, useMemo, useEffect, useCallback } from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
@@ -57,6 +57,47 @@ export function EstablishmentsAdminPage() {
   const [establishments, setEstablishments] = useState<Establishment[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const supabase = createClient()
+
+  const getEstablishments = useCallback(async () => {
+    setIsLoading(true)
+    try {
+      const { data, error } = await supabase
+        .from('establishments')
+        .select(`
+          *,
+          establishment_resources (
+            type,
+            content
+          )
+        `)
+        .returns<EstablishmentDB[]>()
+
+      if (error) throw error
+
+      const mapped: Establishment[] =
+        data?.map((est) => {
+          const images = est.establishment_resources
+            ?.filter((r) => r.type === 'image')
+            .map((r) =>
+              r.content.startsWith('http')
+                ? r.content
+                : `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/images/${r.content}`
+            ) ?? []
+
+          return { ...est, images }
+        }) ?? []
+
+      setEstablishments(mapped)
+    } catch (err) {
+      console.error('Failed to fetch establishments:', err)
+      alert('Failed to fetch establishments. Please try again later.')
+    }
+    setIsLoading(false)
+  }, [supabase])
+
+  useEffect(() => {
+    void getEstablishments()
+  }, [getEstablishments])
 
   const handleSearchChange = (value: string) => {
     setSearchTerm(value)

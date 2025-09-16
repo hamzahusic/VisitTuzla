@@ -1,7 +1,7 @@
 'use client'
 
 import type React from 'react'
-import { useState } from 'react'
+import { useState, useEffect } from "react"
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import {
@@ -15,6 +15,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { Upload, X, MapPin, Clock, DollarSign, ImageIcon } from 'lucide-react'
+import type { Establishment } from '@/types/types'
 
 interface FormData {
   name: string
@@ -31,87 +32,81 @@ interface FormData {
 
 interface EstablishmentFormProps {
   mode?: 'create' | 'update'
-  initialData?: Partial<FormData>
-  initialImageUrl?: string
+  establishmentId?: string
 }
 
-export function EstablishmentForm({
-  mode = 'create',
-  initialData = {},
-  initialImageUrl,
-}: EstablishmentFormProps) {
-  const [formData, setFormData] = useState<FormData>(() => {
-    if (mode === 'create' && typeof window !== 'undefined') {
-      const saved = sessionStorage.getItem('establishment-form')
-      if (saved) {
-        const parsed = JSON.parse(saved) as Partial<FormData>
-        return {
-          name: parsed.name ?? '',
-          type: parsed.type ?? '',
-          address: parsed.address ?? '',
-          open_time: parsed.open_time ?? '',
-          close_time: parsed.close_time ?? '',
-          average_price: parsed.average_price ?? '',
-          description: parsed.description ?? '',
-          latitude: parsed.latitude ?? '',
-          longitude: parsed.longitude ?? '',
-          image: null,
-        }
-      }
-    }
-    return {
-      name: initialData.name ?? '',
-      type: initialData.type ?? '',
-      address: initialData.address ?? '',
-      open_time: initialData.open_time ?? '',
-      close_time: initialData.close_time ?? '',
-      average_price: initialData.average_price ?? '',
-      description: initialData.description ?? '',
-      latitude: initialData.latitude ?? '',
-      longitude: initialData.longitude ?? '',
-      image: null,
-    }
+export function EstablishmentForm({ mode = 'create', establishmentId }: EstablishmentFormProps) {
+  const [formData, setFormData] = useState<FormData>({
+    name: '',
+    type: '',
+    address: '',
+    open_time: '',
+    close_time: '',
+    average_price: '',
+    description: '',
+    latitude: '',
+    longitude: '',
+    image: null,
   })
 
-  const [imagePreview, setImagePreview] = useState<string | null>(
-    initialImageUrl ?? null
-  )
+  const [imagePreview, setImagePreview] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
+
+  
+  useEffect(() => {
+    if (mode === 'update' && establishmentId) {
+      setIsLoading(true)
+      const fetchEstablishment = async () => {
+        try {
+          const res = await fetch(`/api/establishments/${establishmentId}`)
+          if (!res.ok) throw new Error('Failed to fetch establishment')
+          const data = (await res.json()) as Establishment
+
+
+          setFormData({
+            name: data.name,
+            type: data.type,
+            address: data.address,
+            open_time: data.open_time,
+            close_time: data.close_time,
+            average_price: data.average_price.toString(),
+            description: data.description,
+            latitude: data.latitude.toString(),
+            longitude: data.longitude.toString(),
+            image: null,
+          })
+
+        setImagePreview(data.images?.[0] ?? null)
+
+        } catch (err) {
+          console.error(err)
+        } finally {
+          setIsLoading(false)
+        }
+      }
+      void fetchEstablishment()
+    }
+  }, [mode, establishmentId])
 
   const handleInputChange = (field: keyof FormData, value: string) => {
-    setFormData((prev) => ({ ...prev, [field]: value }))
+    setFormData(prev => ({ ...prev, [field]: value }))
   }
 
-  const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0]
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0] ?? null
     if (file) {
-      setFormData((prev) => ({ ...prev, image: file }))
+      setFormData(prev => ({ ...prev, image: file }))
       const reader = new FileReader()
-      reader.onload = (e) => {
-        if (e.target?.result) setImagePreview(e.target.result as string)
+      reader.onload = (event) => {
+        if (event.target?.result) setImagePreview(event.target.result as string)
       }
       reader.readAsDataURL(file)
     }
   }
 
   const removeImage = () => {
-    setFormData((prev) => ({ ...prev, image: null }))
-    setImagePreview(null)
-  }
-
-  const handleReset = () => {
-    setFormData({
-      name: '',
-      type: '',
-      address: '',
-      open_time: '',
-      close_time: '',
-      average_price: '',
-      description: '',
-      latitude: '',
-      longitude: '',
-      image: null,
-    })
+    setFormData(prev => ({ ...prev, image: null }))
     setImagePreview(null)
   }
 
@@ -125,22 +120,80 @@ export function EstablishmentForm({
       })
       if (formData.image) body.append('image', formData.image)
 
-      const res = await fetch('/api/establishments', {
-        method: 'POST',
-        body,
-      })
+      const url = mode === 'create' ? '/api/establishments' : `/api/establishments/${establishmentId}`
+      const method = mode === 'create' ? 'POST' : 'PUT'
 
-      const data = (await res.json()) as { error?: string }
-      if (!res.ok) throw new Error(data.error ?? 'Something went wrong')
+      const res = await fetch(url, { method, body })
 
-      alert('Establishment added successfully!')
-      handleReset()
+      const rawData: unknown = await res.json()
+
+      if ('error' in (rawData as Record<string, unknown>)) {
+        const errorData = rawData as { error?: string }
+        throw new Error(errorData.error ?? 'Something went wrong')
+      }
+      const data = rawData as Establishment
+
+      //if (!res.ok) throw new Error('error' in data ? data.error : 'Something went wrong')
+
+      alert(mode === 'create' ? 'Establishment created!' : 'Establishment updated!')
+
+      if (mode === 'create') {
+        setFormData({
+          name: '',
+          type: '',
+          address: '',
+          open_time: '',
+          close_time: '',
+          average_price: '',
+          description: '',
+          latitude: '',
+          longitude: '',
+          image: null,
+        })
+        setImagePreview(null)
+      } else {
+        if ('images' in data && data.images.length > 0) {
+         setImagePreview(data.images[0] ?? null)
+        } else {
+          setImagePreview(null)
+        }
+      }
     } catch (err) {
+      console.error(err)
       if (err instanceof Error) alert(err.message)
-      else alert('Unexpected error occurred')
+      else alert('Unexpected error')
     } finally {
       setIsSubmitting(false)
     }
+  }
+
+  const handleReset = () => {
+  setFormData({
+    name: '',
+    type: '',
+    address: '',
+    open_time: '',
+    close_time: '',
+    average_price: '',
+    description: '',
+    latitude: '',
+    longitude: '',
+    image: null,
+  })
+  setImagePreview(null)
+}
+
+    if (isLoading) {
+    return (
+      <Card className="mx-auto max-w-2xl">
+        <CardContent className="flex items-center justify-center py-8">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
+            <p>Loading establishment data...</p>
+          </div>
+        </CardContent>
+      </Card>
+    )
   }
 
   return (

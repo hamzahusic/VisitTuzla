@@ -63,14 +63,12 @@ export async function POST(req: NextRequest) {
       }
     });
 
-    // Insert u establishments
     const { data, error } = await client.from("establishments").insert([insertData]).select();
     if (error) return NextResponse.json({ error: error.message }, { status: 400 });
     if (!data?.[0]) return NextResponse.json({ error: "No data returned" }, { status: 500 });
 
     const establishment: Establishment = data[0] as Establishment;
 
-    // Upload slike
     const image = formData.get("image") as File | null;
     if (image) {
       const arrayBuffer = await image.arrayBuffer();
@@ -86,7 +84,7 @@ export async function POST(req: NextRequest) {
         type: "image",
         content: publicUrlData.publicUrl,
         location_id: establishment.id,
-        user_id: null, // ovdje stavi ID trenutnog korisnika ako imaš
+        user_id: null, 
       };
 
       const { error: resourceError } = await client.from("establishment_resources").insert([resourceInsert]);
@@ -124,7 +122,6 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
 
     const establishment: Establishment = data[0] as Establishment;
 
-    // Upload nove slike ako postoji
     const image = formData.get("image") as File | null;
     if (image) {
       const arrayBuffer = await image.arrayBuffer();
