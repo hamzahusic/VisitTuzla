@@ -6,14 +6,13 @@ import type { Establishment } from "@/types/types";
 
 type ImageResource = {
   content: string;
-  id?: number; // ako ti treba id za brisanje
+  id?: number;
 }
 
 // === GET endpoint ===
 export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
   const client = createClient(req.headers.get("cookie") ?? "");
 
-  // Dohvati establishment
   const { data: estData, error: estError } = await client
     .from("establishments")
     .select("*")
@@ -24,7 +23,6 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
     return NextResponse.json({ error: estError?.message ?? "Not found" }, { status: 400 });
   }
 
-  // Dohvati sve slike iz establishment_resources
   const { data: imagesData, error: imagesError } = await client
     .from("establishment_resources")
     .select("content")
@@ -75,7 +73,6 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
     }
   });
 
-  // Update osnovnih podataka
   const { data: updatedEst, error: updateError } = await client
     .from("establishments")
     .update(updateData)
@@ -87,10 +84,8 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
     return NextResponse.json({ error: updateError?.message ?? "Update failed" }, { status: 400 });
   }
 
-  // Upload nove slike ako postoji
   const image = formData.get("image") as File | null
   if (image) {
-    // 1️⃣ Dohvati postojeću sliku iz establishment_resources (ako postoji)
     const { data: existingImagesData, error: fetchError } = await client
       .from("establishment_resources")
       .select("id, content")
@@ -110,7 +105,6 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
       await client.from("establishment_resources").delete().eq("id", img.id);
     }
 
-    // 3️⃣ Upload nove slike
     const arrayBuffer = await image.arrayBuffer()
     const buffer = Buffer.from(arrayBuffer)
     const filePath = `establishment_images/${Date.now()}-${image.name}`
@@ -127,13 +121,11 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
       .from("images")
       .getPublicUrl(filePath)
 
-    // 4️⃣ Dodaj novu sliku u establishment_resources
     await client
       .from("establishment_resources")
       .insert([{ type: "image", content: publicUrlData.publicUrl, location_id: Number(params.id), user_id: null }])
   }
 
-  // Ponovo dohvatimo sve slike nakon update-a
   const { data: imagesData } = await client
     .from("establishment_resources")
     .select("content")
