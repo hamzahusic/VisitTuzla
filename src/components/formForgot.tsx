@@ -10,23 +10,43 @@ const ForgotForm = () => {
 
   const handlePasswordReset = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    if (!email || email.length < 5) {
+    if (!email.trim() || email.length < 5) {
       return
     }
 
-    const supabase = createClient()
-    const { data, error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: process.env.NEXT_PUBLIC_SITE_URL + '/update-password',
-    })
+    try {
+      const supabase = createClient()
 
-    if (error ?? !data) {
-      alert('Something went wrong, please try again!')
+      const {
+        data: user,
+        error: fetchError,
+      }: { data: unknown; error: unknown } = await supabase
+        .from('users')
+        .select('*')
+        .eq('email', email)
+        .single()
+
+      if (fetchError ?? !user) {
+        alert('No user found with this email address.')
+        return
+      }
+
+      const { data, error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: process.env.NEXT_PUBLIC_SITE_URL + '/update-password',
+      })
+
+      if (error ?? !data) {
+        alert('Something went wrong, please try again!')
+        setPasswordSent(false)
+      }
+
+      if (data) {
+        setPasswordSent(true)
+        localStorage.setItem('requested_password_change', 'true')
+      }
+    } catch (_error) {
+      alert('An unexpected error occurred. Please try again later.')
       setPasswordSent(false)
-    }
-
-    if (data) {
-      setPasswordSent(true)
-      localStorage.setItem('requested_password_change', 'true')
     }
   }
 
@@ -46,7 +66,7 @@ const ForgotForm = () => {
       </div>
     </form>
   ) : (
-    <h1 className="font-gray-200 rounded-md bg-white px-4 py-2 text-2xl dark:bg-[#213343]gg">
+    <h1 className="font-gray-200 rounded-md bg-white px-4 py-2 text-2xl dark:bg-[#213343]">
       Password reset link was sent to {email ?? ''}!
     </h1>
   )
