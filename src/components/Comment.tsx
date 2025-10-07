@@ -130,10 +130,10 @@ const Comment = ({
             <div
               className={`dropdown-menu absolute right-1 top-5 ${
                 isOpen ? 'flex' : 'hidden'
-              } z-10 w-[92px] flex-col items-start gap-1 rounded-[10px] border border-black/50 bg-white px-[12px] py-[10px] text-sm shadow-md`}
+              } z-10 w-[92px] flex-col items-start gap-1 rounded-[10px] border border-black/50 dark:border-white/50 bg-white px-[12px] py-[10px] text-sm shadow-md dark:bg-[#334155]`}
             >
               <button
-                className="w-full border-b border-black pb-[2px] text-start hover:text-[#118FF0]"
+                className="w-full border-b border-black dark:border-white/50 pb-[2px] text-start hover:text-[#118FF0]"
                 onClick={() => {
                   setIsEditing(true)
                   setIsOpen(false)
@@ -158,7 +158,7 @@ const Comment = ({
               value={newContent}
               onChange={(e) => setNewContent(e.target.value)}
               placeholder="Edit your comment"
-              className="w-full rounded-[10px] border border-black/20 bg-[#F9F9F9] px-[10px] py-[8px] text-sm font-light outline-none"
+              className="w-full rounded-[10px] border border-black/20 bg-[#F9F9F9] dark:bg-[#4f5c6e] px-[10px] py-[8px] text-sm font-light outline-none dark:text-white"
             />
             <div className="flex items-center">
               <button
