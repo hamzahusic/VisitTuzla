@@ -11,6 +11,7 @@ const ReviewBlur = () => {
         alt="Blur review skeleton"
         width={250}
         height={30}
+        className="object-cover rounded-xl brightness-100 dark:brightness-75 transition-all duration-300"
       />
       <p className="absolute text-center text-sm">
         Want to leave a review?{' '}

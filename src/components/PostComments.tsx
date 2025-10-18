@@ -145,7 +145,7 @@ const PostComments = ({ post }: { post: Establishment | undefined }) => {
             value={newComment}
             onChange={(e) => setNewComment(e.target.value)}
             placeholder="Share your thoughts"
-            className="flex-1 rounded-[10px] border border-black/20 bg-[#F9F9F9] px-[10px] py-[8px] text-sm font-light outline-none"
+            className="flex-1 rounded-[10px] border border-black/20 bg-[#F9F9F9] px-[10px] py-[8px] text-sm font-light outline-none dark:bg-[#4f5c6e]"
           />
           <button
             onClick={handleSubmitComment}
