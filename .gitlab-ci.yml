@@ -36,8 +36,6 @@ build:
     - if: $CI_PIPELINE_SOURCE != "trigger"
   image: node:20
   stage: build
-  tags:
-    - test
   script:
     - pnpm install --frozen-lockfile
     - pnpm run build
