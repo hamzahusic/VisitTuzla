@@ -82,7 +82,9 @@ const LocationMobile = ({
                   height={20}
                   alt="Review star icon"
                 />
-                {locationData.rating}
+                {Number.isFinite(Number(locationData.rating))
+                  ? Number(locationData.rating).toFixed(2)
+                  : 'No ratings'}
               </span>
             </p>
           </div>
