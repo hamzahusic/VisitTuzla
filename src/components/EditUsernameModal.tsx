@@ -75,10 +75,18 @@ const EditUsernameModal = ({
   }
 
   return (
-    <div className="fixed inset-0 z-[999] !ml-0 flex items-center justify-center bg-black bg-opacity-50 ">
-      <div className="w-full max-w-md rounded-lg bg-white p-6 shadow-lg dark:bg-[#213343]">
+    <div
+      className="fixed inset-0 z-[999] !ml-0 flex items-center justify-center bg-black bg-opacity-50"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-md rounded-lg bg-white p-6 shadow-lg dark:bg-[#213343]"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="mb-6 flex items-center justify-between dark:bg-[#213343]">
-          <h2 className="text-lg font-semibold dark:text-white">Edit Username</h2>
+          <h2 className="text-lg font-semibold dark:text-white">
+            Edit Username
+          </h2>
           <button
             onClick={onClose}
             className="text-gray-500 transition-colors hover:text-gray-700 dark:bg-[#213343]"

@@ -76,8 +76,14 @@ const EditProfilePictureModal = ({
   }
 
   return (
-    <div className="fixed inset-0 z-[999] !ml-0 flex items-center justify-center bg-black bg-opacity-50">
-      <div className="rounded-md bg-white p-5 shadow-lg dark:bg-[#213343]">
+    <div
+      className="fixed inset-0 z-[999] !ml-0 flex items-center justify-center bg-black bg-opacity-50"
+      onClick={onClose}
+    >
+      <div
+        className="rounded-md bg-white p-5 shadow-lg dark:bg-[#213343]"
+        onClick={(e) => e.stopPropagation()}
+      >
         <h2 className="text-lg font-semibold">Edit Profile Picture</h2>
         <input
           type="file"
