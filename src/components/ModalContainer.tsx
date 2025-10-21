@@ -19,8 +19,12 @@ const ModalContainer = ({
   return (
     <div
       className={`inset-0 z-[9999] flex items-center justify-center bg-gray-900 bg-opacity-50 px-[10px] ${modalState ? 'fixed' : 'hidden'}`}
+      onClick={closeModal}
     >
-      <div className="w-fit rounded-2xl bg-white p-5 dark:bg-slate-700">
+      <div
+        className="w-fit rounded-2xl bg-white p-5 dark:bg-slate-700"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="flex w-full items-center justify-between">
           <div className="flex gap-[5px]">
             {modalIcon ? (
