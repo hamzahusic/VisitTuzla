@@ -37,7 +37,7 @@ build:
   image: node:20
   stage: build
   tags:
-    - test
+    - debacode
   script:
     - pnpm install --frozen-lockfile
     - pnpm run build
