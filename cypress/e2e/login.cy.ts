@@ -1,15 +1,15 @@
+import { LoginPage } from '../pages/login_page'
+
 describe('Authentication - Login', () => {
+  const loginPage = new LoginPage()
+
   beforeEach(() => {
-    // očisti prethodnu sesiju
-    cy.clearCookies()
-    cy.clearLocalStorage()
-    cy.visit('/login')
+    loginPage.clearSession()
+    loginPage.visit()
   })
 
   it('LOG-001: Valid login', () => {
-    cy.get('#email').type('testvisittuzla1@gmail.com')
-    cy.get('#password').type('pass1deba1!')
-    cy.contains('button', 'Login').click()
+    loginPage.login('testvisittuzla1@gmail.com', 'pass1deba1!')
 
     cy.url().then((url) => {
       if (url.includes('/login')) {
@@ -19,40 +19,28 @@ describe('Authentication - Login', () => {
       }
     })
 
-    cy.contains('nav span', 'testuser1').should('be.visible')
+    loginPage.getNavUser().should('be.visible')
   })
 
   it('LOG-002: Empty fields', () => {
-    cy.contains('button', 'Login').click()
-    cy.contains('Please fill in both fields.').should('be.visible')
+    loginPage.getLoginButton().click()
+    loginPage.getEmptyFieldsError().should('be.visible')
   })
 
   it('LOG-003: Invalid email format', () => {
-    cy.get('#email').type('test@com')
-    cy.get('#password').type('Passw0rd!')
-    cy.contains('button', 'Login').click()
-    cy.contains(
-      'Invalid credentials, please verify them and try again.'
-    ).should('be.visible')
+    loginPage.login('test@com', 'Passw0rd!')
+    loginPage.getErrorMessage().should('be.visible')
   })
 
   it('LOG-004: Wrong password', () => {
-    cy.get('#email').type('testvisittuzla1@gmail.com')
-    cy.get('#password').type('Wrong123')
-    cy.contains('button', 'Login').click()
-    cy.contains(
-      'Invalid credentials, please verify them and try again.'
-    ).should('be.visible')
+    loginPage.login('testvisittuzla1@gmail.com', 'Wrong123')
+    loginPage.getErrorMessage().should('be.visible')
     cy.url().should('include', '/login')
   })
 
   it('LOG-005: Unregistered email', () => {
-    cy.get('#email').type('notfound@test.com')
-    cy.get('#password').type('Passw0rd!')
-    cy.contains('button', 'Login').click()
-    cy.contains(
-      'Invalid credentials, please verify them and try again.'
-    ).should('be.visible')
+    loginPage.login('notfound@test.com', 'Passw0rd!')
+    loginPage.getErrorMessage().should('be.visible')
     cy.url().should('include', '/login')
   })
 })
