@@ -31,7 +31,7 @@ const ModalContainer = ({
               <img
                 src={modalIcon}
                 alt="Modal icon"
-                className="max-h-[20px] max-w-[20px] object-cover"
+                className="max-h-[20px] max-w-[20px] object-cover dark:invert"
               />
             ) : (
               ''

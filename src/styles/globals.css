@@ -164,3 +164,13 @@ html.dark .leaflet-routing-container {
     rgba(0, 0, 0, 0.4) 100%
   );
 }
+
+@media (max-width: 768px) {
+  .navbar-container:has(#searchBarInput:focus) .hide-on-focus {
+    display: none;
+  }
+
+  .navbar-container:has(#searchBarInput:focus) #searchBarInput {
+    margin-top: 1.5px;
+  }
+}

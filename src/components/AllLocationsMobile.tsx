@@ -28,7 +28,7 @@ const AllLocationsMobile = () => {
           {filtered.map((establishment, index) => (
             <div
               key={index}
-              className="embla__slide min-w-0 flex-[0_0_100%] cursor-pointer bg-white"
+              className="embla__slide min-w-0 flex-[0_0_100%] cursor-pointer bg-white dark:bg-[#1e293b]"
             >
               <LocationMobile
                 locationData={establishment}

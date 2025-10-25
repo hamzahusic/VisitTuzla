@@ -29,8 +29,8 @@ const Map = () => {
   return (
     <LocationProvider>
       <LocationPermission />
-      <Navbar />
       <EstablishmentProvider>
+        <Navbar />
         <MapFilterMobile />
         <div className="mx-auto grid max-w-[1440px] grid-cols-1 md:grid-cols-[auto_1fr] lg:grid-cols-[auto_2fr_auto]">
           <MapFilterDesktop />

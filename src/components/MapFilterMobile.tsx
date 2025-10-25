@@ -40,6 +40,7 @@ const MapFilterMobile = () => {
     setSelectedType(null)
     setAveragePrice('')
     setMaxDistance('')
+    toggleModal()
   }
 
   return (
@@ -102,21 +103,33 @@ const MapFilterMobile = () => {
       </button>
 
       {isModalOpen && (
-        <div className="fixed inset-0 z-[999] flex items-center justify-center bg-black/50">
-          <div className="relative w-full max-w-sm rounded-lg bg-white p-6 dark:bg-slate-800">
+        <div
+          className="fixed inset-0 z-[999] flex items-center justify-center bg-black/50"
+          onClick={toggleModal}
+        >
+          <div
+            className="relative w-full max-w-sm rounded-lg bg-white p-6 dark:bg-slate-800"
+            onClick={(e) => e.stopPropagation()}
+          >
             <button
               className="absolute right-4 top-4 hover:opacity-80"
               onClick={toggleModal}
               aria-label="Close"
             >
-              <Image src="/Close.svg" alt="Close" width={20} height={20} />
+              <Image
+                src="/Close.svg"
+                alt="Close"
+                width={20}
+                height={20}
+                className="dark:invert"
+              />
             </button>
 
             <div className="mt-8 flex items-center gap-2">
               <p className="s text-lg font-bold">Want to explore Tuzla?</p>
 
               <Link href="/get-around">
-                <button className="rounded-[15px] bg-black px-[20px] py-[8px] text-[15px] text-white">
+                <button className="rounded-[15px] bg-black px-[20px] py-[8px] text-[15px] text-white dark:bg-white/20">
                   Get around
                 </button>
               </Link>
@@ -151,9 +164,9 @@ const MapFilterMobile = () => {
                 min="0"
                 max="250"
                 step="0.1"
-                defaultValue={maxDistance || 20}
+                defaultValue={maxDistance ?? 20}
                 onChange={handleDistanceChange}
-                className="w-full p-2 accent-black"
+                className="w-full p-2 accent-black dark:accent-white"
               />
               <input
                 type="number"
@@ -168,7 +181,7 @@ const MapFilterMobile = () => {
             </div>
             <div className="mt-6 flex gap-2">
               <button
-                className="w-full rounded-[10px] bg-black py-2 text-white"
+                className="w-full rounded-[10px] bg-black py-2 text-white dark:bg-white/20"
                 onClick={toggleModal}
               >
                 Apply Filters
