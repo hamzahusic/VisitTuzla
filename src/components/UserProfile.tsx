@@ -33,12 +33,12 @@ const UserProfile = ({
     (default_img[1]?.substring(0, 1) ?? '')
 
   return (
-    <div className="relative flex cursor-pointer items-center space-x-2 dark:bg-[#213343]">
+    <div className="hide-on-focus relative flex cursor-pointer items-center space-x-2 dark:bg-[#213343]">
       {profileImg ? (
         <img
           src={profileImg || '/placeholder.svg'}
           alt="User profile image"
-          className="h-12 w-12 rounded-full border-2 border-black/50 object-cover object-top"
+          className="h-12 w-12 rounded-full border-2 border-black/10 object-cover object-top dark:border-white/50"
           onClick={toggleDropdown}
         />
       ) : (
@@ -97,7 +97,7 @@ const UserProfile = ({
                 Edit username
               </button>
             </li>
-            <hr className="mx-4 my-2 border-gray-300" />
+            {/* <hr className="mx-4 my-2 border-gray-300" />
             <li>
               <Link
                 href="#"
@@ -105,7 +105,7 @@ const UserProfile = ({
               >
                 Change account
               </Link>
-            </li>
+            </li> */}
             {/* 
             <li>
                <Link

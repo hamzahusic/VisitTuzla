@@ -9,7 +9,7 @@ export const ThemeToggle = () => {
   return (
     <button
       onClick={toggleTheme}
-      className="rounded-full p-2 transition hover:bg-gray-200 dark:hover:bg-gray-700"
+      className="hide-on-focus rounded-full p-2 transition hover:bg-gray-200 dark:hover:bg-gray-700"
       aria-label="Toggle theme"
     >
       {theme === 'light' ? (

@@ -40,6 +40,7 @@ const MapFilterMobile = () => {
     setSelectedType(null)
     setAveragePrice('')
     setMaxDistance('')
+    toggleModal()
   }
 
   return (
