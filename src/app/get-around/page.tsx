@@ -175,13 +175,17 @@ const GetAroundPage: React.FC = () => {
       </main>
 
       {mobileOverlay && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 md:hidden">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 md:hidden"
+          onClick={() => setMobileOverlay(null)}
+        >
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 50 }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
             className="relative w-11/12 max-w-sm rounded-lg bg-white p-4 shadow-lg dark:bg-[#213343]"
+            onClick={(e) => e.stopPropagation()}
           >
             <button
               className="absolute right-2 top-2 text-gray-600"
