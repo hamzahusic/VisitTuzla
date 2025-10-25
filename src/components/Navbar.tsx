@@ -59,13 +59,15 @@ const Navbar = () => {
           toggleDropdown={toggleDropdown}
           isDropdownOpen={isDropdownOpen}
           img={session?.user.img}
-          name={session?.user.first_name + ' ' + (session?.user.last_name ?? ' ')}
+          name={
+            session?.user.first_name + ' ' + (session?.user.last_name ?? ' ')
+          }
           email={session?.user.email ?? ''}
           signOut={signOut}
         />
       )}
       <Link href="/get-around">
-        <button className="hidden w-full rounded-[20px] bg-black p-4 py-[14px] text-[16px] text-white md:block">
+        <button className="dark:border-[hsla(0, 0%, 100%, .3)] hidden w-full rounded-[20px] bg-black p-4 py-[14px] text-[16px] text-white dark:border dark:bg-white/20 md:block">
           Get around
         </button>
       </Link>

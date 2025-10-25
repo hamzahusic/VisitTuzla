@@ -250,7 +250,7 @@ const MapFilterDesktop = () => {
         </div>
       </div>
       <button
-        className="mb-4 w-full rounded-[20px] bg-black py-[14px] text-[15px] text-white"
+        className="dark:border-[hsla(0, 0%, 100%, .3)] mb-4 w-full rounded-[20px] bg-black py-[14px] text-[16px] text-white dark:border dark:bg-white/20"
         onClick={clearAllFilters}
       >
         Clear filters
