@@ -124,7 +124,6 @@ const Navbar = () => {
               {searchResults.map((establishment) => (
                 <button
                   key={establishment.id}
-                  onClick={() => handleSelectEstablishment(establishment)}
                   className="flex w-full items-start gap-3 border-b border-black/10 px-4 py-3 text-left transition-colors last:border-b-0 hover:bg-black/5 dark:border-white/10 dark:hover:bg-white/5"
                   type="button"
                   onMouseDown={(e) => {
