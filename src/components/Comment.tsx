@@ -158,7 +158,7 @@ const Comment = ({
               value={newContent}
               onChange={(e) => setNewContent(e.target.value)}
               placeholder="Edit your comment"
-              className="w-full rounded-[10px] border border-black/20 bg-[#F9F9F9] dark:bg-[#4f5c6e] px-[10px] py-[8px] text-sm font-light outline-none dark:text-white"
+              className="w-full rounded-[10px] border border-black/20 bg-[#F9F9F9] dark:bg-[#4f5c6e] px-[10px] py-[8px] text-sm font-light outline-none"
             />
             <div className="flex items-center">
               <button

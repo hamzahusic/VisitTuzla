@@ -11,10 +11,9 @@ import { AnimatePresence, motion } from 'framer-motion'
 
 interface ReviewProps {
   post?: Establishment
-  onRate?: (newRating: number) => void 
 }
 
-export default function Review({ post, onRate }: ReviewProps) {
+export default function Review({ post }: ReviewProps) {
   const [review, setReview] = useState<number>(0)
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const [showSaved, setShowSaved] = useState<boolean>(false)
@@ -86,7 +85,6 @@ export default function Review({ post, onRate }: ReviewProps) {
       }
 
       setReview(value)
-      onRate?.(value) 
       setShowSaved(true)
       setTimeout(() => setShowSaved(false), 2000)
     } catch (error) {

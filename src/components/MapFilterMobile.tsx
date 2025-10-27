@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import { useEstablishmentContext } from './EstablishmentsContext'
 import Image from 'next/image'
 import Link from 'next/link'
+import { useTranslation } from 'react-i18next'
 
 const MapFilterMobile = () => {
   const {
@@ -43,6 +44,9 @@ const MapFilterMobile = () => {
     toggleModal()
   }
 
+  const { t } = useTranslation()
+
+
   return (
     <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-[10px] md:hidden">
       <div className="scrollbar-hide z-50 flex items-center gap-2 overflow-y-scroll pb-2">
@@ -50,49 +54,49 @@ const MapFilterMobile = () => {
           className={`rounded-[10px] p-2 ${selectedType === 'bakery' ? 'bg-black text-white' : 'bg-[#f2f2f2] text-black dark:bg-[#384856] dark:text-white'}`}
           onClick={() => handleTypeSelect('bakery')}
         >
-          Bakery
+          {t('bakery')}
         </button>
         <button
           className={`rounded-[10px] p-2 ${selectedType === 'caffe' ? 'bg-black text-white' : 'bg-[#f2f2f2] text-black dark:bg-[#384856] dark:text-white'}`}
           onClick={() => handleTypeSelect('caffe')}
         >
-          Cafe
+          {t('cafe')}
         </button>
         <button
           className={`rounded-[10px] p-2 ${selectedType === 'restaurant' ? 'bg-black text-white' : 'bg-[#f2f2f2] text-black dark:bg-[#384856] dark:text-white'}`}
           onClick={() => handleTypeSelect('restaurant')}
         >
-          Restaurant
+          {t('restaurant')}
         </button>
         <button
           className={`rounded-[10px] p-2 ${selectedType === 'souvenirs' ? 'bg-black text-white' : 'bg-[#f2f2f2] text-black dark:bg-[#384856] dark:text-white'}`}
           onClick={() => handleTypeSelect('souvenirs')}
         >
-          Souvenirs
+          {t('souvenirs')}
         </button>
         <button
           className={`rounded-[10px] p-2 ${selectedType === 'hotel' ? 'bg-black text-white' : 'bg-[#f2f2f2] text-black dark:bg-[#384856] dark:text-white'}`}
           onClick={() => handleTypeSelect('hotel')}
         >
-          Hotel
+          {t('hotel')}
         </button>
         <button
           className={`rounded-[10px] p-2 ${selectedType === 'airport' ? 'bg-black text-white' : 'bg-[#f2f2f2] text-black dark:bg-[#384856] dark:text-white'}`}
           onClick={() => handleTypeSelect('airport')}
         >
-          Airport
+          {t('airport')}
         </button>
         <button
           className={`rounded-[10px] p-2 ${selectedType === 'mall' ? 'bg-black text-white' : 'bg-[#f2f2f2] text-black dark:bg-[#384856] dark:text-white'}`}
           onClick={() => handleTypeSelect('mall')}
         >
-          Mall
+          {t('mall')}
         </button>
         <button
           className={`rounded-[10px] p-2 ${selectedType === 'hospital' ? 'bg-black text-white' : 'bg-[#f2f2f2] text-black dark:bg-[#384856] dark:text-white'}`}
           onClick={() => handleTypeSelect('airport')}
         >
-          Hospital
+          {t('hospital')}
         </button>
       </div>
       <button
@@ -114,11 +118,11 @@ const MapFilterMobile = () => {
             <button
               className="absolute right-4 top-4 hover:opacity-80"
               onClick={toggleModal}
-              aria-label="Close"
+              aria-label={t('close')}
             >
               <Image
                 src="/Close.svg"
-                alt="Close"
+                alt={t('close') ?? 'Close'}
                 width={20}
                 height={20}
                 className="dark:invert"
@@ -126,22 +130,22 @@ const MapFilterMobile = () => {
             </button>
 
             <div className="mt-8 flex items-center gap-2">
-              <p className="s text-lg font-bold">Want to explore Tuzla?</p>
+              <p className="s text-lg font-bold">{t('exploreTuzla')}</p>
 
               <Link href="/get-around">
                 <button className="rounded-[15px] bg-black px-[20px] py-[8px] text-[15px] text-white dark:bg-white/20">
-                  Get around
+                 {t('getAround')}
                 </button>
               </Link>
             </div>
 
             <div className="mb-4 mt-2 border-t border-gray-500 dark:border-white/30 md:mt-6" />
 
-            <h2 className="mb-4 text-lg font-bold">Filters</h2>
+            <h2 className="mb-4 text-lg font-bold">{t('filters')}</h2>
 
             <div className="mb-4">
               <label className="mb-2 block" htmlFor="price">
-                Average Price (BAM)
+                 {t('averagePrice')}  (BAM)
               </label>
               <input
                 type="number"
@@ -149,13 +153,13 @@ const MapFilterMobile = () => {
                 value={averagePrice}
                 onChange={handlePriceChange}
                 className="w-full rounded-[10px] border border-gray-300 p-2 dark:bg-[#1f2937]"
-                placeholder="Enter price"
+                placeholder={t('enterPrice') ?? 'Enter price'}
               />
             </div>
 
             <div className="mb-4">
               <label className="mb-2 block" htmlFor="distance">
-                Maximum Distance (km)
+                  {t('maxDistance')} (km)
               </label>
               <input
                 type="range"
@@ -184,14 +188,14 @@ const MapFilterMobile = () => {
                 className="w-full rounded-[10px] bg-black py-2 text-white dark:bg-white/20"
                 onClick={toggleModal}
               >
-                Apply Filters
+                {t('applyFilters')}
               </button>
 
               <button
                 className="w-full rounded-lg bg-gray-300 py-2 text-black"
                 onClick={clearFilters}
               >
-                Clear Filters
+                {t('clearFilters')}
               </button>
             </div>
           </div>

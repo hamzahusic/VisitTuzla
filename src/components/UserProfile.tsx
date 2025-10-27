@@ -47,7 +47,7 @@ const UserProfile = ({
         </div>
       )}
       <span
-        className="hidden cursor-pointer text-[17px] sm:block"
+        className="hidden cursor-pointer text-[17px] sm:block px-2"
         onClick={toggleDropdown}
       >
         {userName}
