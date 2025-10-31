@@ -3,6 +3,7 @@ import { isOpen } from '@/utils/calculateIsOpen'
 import { useEstablishmentContext } from './EstablishmentsContext'
 import LocationCard from './LocationCard'
 import { useState, useMemo } from 'react' 
+import { useTranslation } from 'react-i18next'
 
 const AllLocationsDesktop = () => {
   const {
@@ -24,13 +25,15 @@ const AllLocationsDesktop = () => {
     return sorted
   }, [filteredEstablishments, sortBy])
 
+  const { t } = useTranslation()
+
   return (
     <div className="hidden max-w-[400px] pl-[20px] pr-[25px] xl:block">
-      <div className="mb-[18px] mt-[10px] flex items-start justify-between">
-        <h2 className="text-lg">Locations</h2>
+      <div className="mb-[18px] mt-[10px] flex flex-col gap-2">
+        <h2 className="text-lg">{t('location.title')}</h2>
         <div>
           <label htmlFor="sort" className="font-bold">
-            Sort by
+              {t('location.sortBy')}
           </label>
           <select
             name="sort"
@@ -39,9 +42,9 @@ const AllLocationsDesktop = () => {
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
           >
-            <option value="low_to_high">price (low to high)</option>
-            <option value="high_to_low">price (high to low)</option>
-            <option value="rating">rating (high to low)</option>
+            <option value="low_to_high">{t('location.sort.lowToHigh')}</option>
+            <option value="high_to_low">{t('location.sort.highToLow')}</option>
+            <option value="rating">{t('location.sort.rating')}</option>
             {/* <option value="distance">distance (close to far)</option> */}
           </select>
         </div>
@@ -59,7 +62,7 @@ const AllLocationsDesktop = () => {
                 address={establishment.address}
                 isOpen={isOpen(establishment.close_time)}
                 time={
-                  'until ' +
+                  ' ' + t('location.until') + ' ' +
                   (isOpen(establishment.close_time)
                     ? String(establishment.close_time).slice(0, 5) + 'PM'
                     : String(establishment.open_time).slice(0, 5) + 'AM')
@@ -71,7 +74,7 @@ const AllLocationsDesktop = () => {
           ))
         ) : (
           <div className="flex min-h-[200px] w-[355px] items-center justify-center rounded-lg border-gray-300 bg-white p-4 text-center dark:bg-[#213343]">
-            <p className="text-sm text-gray-500">No locations available.</p>
+            <p className="text-sm text-gray-500">{t('location.noLocations')}</p>
           </div>
         )}
       </div>

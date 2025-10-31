@@ -4,6 +4,7 @@ import { type Comments } from '@/types/types'
 import { createClient } from '@/utils/supabase/client'
 import { useSession } from 'next-auth/react'
 import { type Dispatch, type SetStateAction, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 const Comment = ({
   comment,
@@ -93,6 +94,9 @@ const Comment = ({
     })
   }
 
+
+const { t } = useTranslation()
+
   return (
     <div className="flex items-start gap-2">
       <div className="flex-shrink-0 overflow-hidden rounded-full border-[2px] border-black/60">
@@ -139,14 +143,14 @@ const Comment = ({
                   setIsOpen(false)
                 }}
               >
-                Edit
+                {t('comment.edit')}
               </button>
 
               <button
                 className="w-full text-start hover:text-red-500"
                 onClick={handleDelete}
               >
-                Delete
+                {t('comment.delete')}
               </button>
             </div>
           ) : null}
@@ -157,7 +161,7 @@ const Comment = ({
               type="text"
               value={newContent}
               onChange={(e) => setNewContent(e.target.value)}
-              placeholder="Edit your comment"
+              placeholder={t('comment.editYourComment')}
               className="w-full rounded-[10px] border border-black/20 bg-[#F9F9F9] dark:bg-[#4f5c6e] px-[10px] py-[8px] text-sm font-light outline-none"
             />
             <div className="flex items-center">
@@ -165,7 +169,7 @@ const Comment = ({
                 onClick={() => handleEdit()}
                 className="mt-2 rounded-[10px] bg-[#118FF0] px-[20px] py-[8px] text-sm text-white"
               >
-                Send
+                {t('comment.send')}
               </button>
               <button
                 onClick={() => {
@@ -175,7 +179,7 @@ const Comment = ({
                 }}
                 className="ml-1 mt-2 rounded-[10px] border border-black/20 bg-white px-[20px] py-[8px] text-sm text-black"
               >
-                Cancel
+                {t('comment.cancel')}
               </button>
             </div>
           </div>

@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { createClient } from '../utils/supabase/client'
+import { useTranslation } from 'react-i18next'
 
 const supabase = createClient()
 
@@ -16,7 +17,12 @@ const EditProfilePictureModal = ({
   onClose,
   onUpdate,
 }: EditProfilePictureModalProps) => {
+
+  const { t } = useTranslation()
+
   const [uploading, setUploading] = useState(false)
+  const [fileName, setFileName] = useState(t('profile.noFileChosen'))
+
 
   const handleFileUpload = async (
     event: React.ChangeEvent<HTMLInputElement>
@@ -24,6 +30,7 @@ const EditProfilePictureModal = ({
     const file = event.target.files?.[0]
     if (!file) return
 
+    setFileName(file.name)
     setUploading(true)
     const filePath = `user_images/${userEmail}-${Date.now()}`
 
@@ -75,6 +82,7 @@ const EditProfilePictureModal = ({
     onClose()
   }
 
+
   return (
     <div
       className="fixed inset-0 z-[999] !ml-0 flex items-center justify-center bg-black bg-opacity-50"
@@ -84,18 +92,32 @@ const EditProfilePictureModal = ({
         className="rounded-md bg-white p-5 shadow-lg dark:bg-[#213343]"
         onClick={(e) => e.stopPropagation()}
       >
-        <h2 className="text-lg font-semibold">Edit Profile Picture</h2>
-        <input
-          type="file"
-          accept="image/*"
-          onChange={handleFileUpload}
-          disabled={uploading}
-        />
+        <h2 className="text-lg font-semibold">{t('profile.editProfilePicture')}</h2>
+        <div className="relative inline-block">
+          <input
+            type="file"
+            id="fileInput"
+            accept="image/*"
+            onChange={handleFileUpload}
+            disabled={uploading}
+            className="absolute opacity-0 w-full h-full cursor-pointer"
+          />
+          <label
+            htmlFor="fileInput"
+            className="border border-gray-300 rounded px-3 py-1 bg-gray-200 text-black cursor-pointer hover:bg-gray-300 dark:border-gray-600 dark:bg-[#34495e] dark:text-white dark:hover:bg-[#3c566f]"
+          >
+            {t('profile.chooseFile')}
+          </label>
+           <span className="px-3 text-gray-500 dark:text-gray-300 truncate max-w-xs">
+            {fileName}
+          </span>
+        </div>
+
         <button
           onClick={onClose}
           className="mt-3 rounded bg-gray-300 px-4 py-2 dark:text-black"
         >
-          Cancel
+           {t('comment.cancel')}
         </button>
       </div>
     </div>

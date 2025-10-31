@@ -14,6 +14,7 @@ import {
 import { useLocationContext } from './LocationContext'
 import ModalContainer from './ModalContainer'
 import EstablishmentOverview from './EstablishmentOverview'
+import { useTranslation } from 'react-i18next'
 
 type LocationContextType = {
   establishments: Establishment[]
@@ -196,6 +197,8 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
     setFilteredEstablishments(filtered)
   }, [selectedType, averagePrice, maxDistance, establishments, location])
 
+  const { t } = useTranslation()
+
   return (
     <EstablishmentContext.Provider
       value={{
@@ -218,7 +221,7 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
       <ModalContainer
         modalState={establishmentOverview ? true : false}
         closeModal={() => setEstablishmentsOverview(undefined)}
-        modalTitle="Location Details"
+        modalTitle={t('location.details')} 
         modalIcon="/map-marker.png"
       >
         <EstablishmentOverview />

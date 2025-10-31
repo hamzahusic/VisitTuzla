@@ -8,6 +8,7 @@ import StartIconFill from '@/assets/icons/star-fill.png'
 import StartIconOutline from '@/assets/icons/star-outline.png'
 import { type Establishment } from '@/types/types'
 import { AnimatePresence, motion } from 'framer-motion'
+import { useTranslation } from 'react-i18next'
 
 interface ReviewProps {
   post?: Establishment
@@ -94,6 +95,8 @@ export default function Review({ post }: ReviewProps) {
     }
   }
 
+  const { t } = useTranslation() 
+
   return (
     <div className="relative flex flex-col items-start">
       <div className="flex gap-1" aria-label={`Rating: ${review} out of 5 stars`}>
@@ -124,7 +127,7 @@ export default function Review({ post }: ReviewProps) {
               transition={{ duration: 0.3 }}
               className="absolute left-0 top-[28px] text-sm font-medium text-green-600 dark:text-green-400"
             >
-              ✓ Review saved
+              ✓ {t('review.saved')}
             </motion.div>
           )}
         </AnimatePresence>

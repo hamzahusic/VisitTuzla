@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 import EditProfilePictureModal from './EditProfilePictureModal'
 import EditUsernameModal from './EditUsernameModal'
+import { useTranslation } from 'react-i18next'
 
 interface UserData {
   toggleDropdown: () => void
@@ -32,6 +33,9 @@ const UserProfile = ({
     (default_img[0]?.substring(0, 1) ?? '') +
     (default_img[1]?.substring(0, 1) ?? '')
 
+
+  const { t } = useTranslation()
+  
   return (
     <div className="hide-on-focus relative flex cursor-pointer items-center space-x-2 dark:bg-[#213343]">
       {profileImg ? (
@@ -86,7 +90,7 @@ const UserProfile = ({
                 onClick={() => setIsProfileModalOpen(true)}
                 className="block w-full px-4 py-2 text-left hover:bg-gray-100 dark:hover:bg-slate-900"
               >
-                Edit profile picture
+                {t('profile.editProfilePicture')}
               </button>
             </li>
             <li>
@@ -94,7 +98,7 @@ const UserProfile = ({
                 onClick={() => setIsUsernameModalOpen(true)}
                 className="block w-full px-4 py-2 text-left hover:bg-gray-100 dark:hover:bg-slate-900"
               >
-                Edit username
+                {t('profile.editUsername')}
               </button>
             </li>
             {/* <hr className="mx-4 my-2 border-gray-300" />
@@ -130,7 +134,7 @@ const UserProfile = ({
                 href="#"
                 className="block cursor-pointer px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-900"
               >
-                Enable location
+                 {t('profile.enableLocation')}
               </Link>
             </li>
             <hr className="mx-4 my-2 border-gray-300" />
@@ -139,7 +143,7 @@ const UserProfile = ({
                 onClick={() => signOut()}
                 className="block w-full px-4 py-2 text-left font-bold hover:bg-gray-100 dark:hover:bg-slate-900"
               >
-                Sign out
+                {t('profile.signOut')}
               </button>
             </li>
             <li>
@@ -147,7 +151,7 @@ const UserProfile = ({
                 href="#"
                 className="block cursor-pointer px-4 py-2 font-bold text-red-600 hover:bg-gray-100 dark:hover:bg-slate-900"
               >
-                Delete account
+                {t('profile.deleteAccount')}
               </Link>
             </li>
           </ul>

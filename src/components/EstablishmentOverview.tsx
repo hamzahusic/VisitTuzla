@@ -13,6 +13,7 @@ import ReviewBlur from './ReviewBlur'
 import { useGeoLocation } from '@/utils/useGeolocations'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 const EstablishmentOverview = () => {
   const [emblaRef, emblaApi] = useEmblaCarousel({ skipSnaps: true })
@@ -41,6 +42,8 @@ const EstablishmentOverview = () => {
     setEstablishmentsOverview(undefined)
   }
 
+  const { t } = useTranslation()
+
   return (
     <div className="scrollbar-hide max-h-[600px] overflow-scroll pt-[20px]">
       {establishmentOverview && establishmentOverview.type === 'airport' ? (
@@ -49,7 +52,7 @@ const EstablishmentOverview = () => {
             href="/airport"
             className="flex flex-1 items-center justify-start gap-1 rounded-[10px] border border-[#118FF0] bg-[#E0F3FF] p-4 px-[10px] py-[5px] text-[#118FF0] hover:underline"
           >
-            Airport page now available! View all flights
+             {t('location.airportMessage')}
             <ArrowRight size={20} />
           </Link>
         </div>
@@ -107,18 +110,18 @@ const EstablishmentOverview = () => {
           )}
           <div className="mt-3 w-full max-w-[330px] md:mt-0">
             <div>
-              <p className="mb-[14px] font-semibold">Description</p>
+              <p className="mb-[14px] font-semibold">{t('location.descriptionTitle')}</p>
               <p>
                 {establishmentOverview
                   ? establishmentOverview.description
-                  : 'No description for this establishment'}
+                : t('location.noDescription')}
               </p>
             </div>
             <div className="mt-[12px]">
               {/*#ffdf00*/}
               {session ? (
                 <div className="inline-flex items-center gap-2">
-                  <p>Leave star review :</p>{' '}
+                  <p>{t('location.leaveStarReview')}</p>{' '}
                   <Review post={establishmentOverview} />
                 </div>
               ) : (
@@ -138,7 +141,7 @@ const EstablishmentOverview = () => {
           onClick={handleGetDirection}
           disabled={location ? false : true}
         >
-          Get directions
+             {t('location.getDirections')}
           <Image
             src={NavigationIcon}
             width={18}
