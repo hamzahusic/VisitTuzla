@@ -1,5 +1,5 @@
 import { createClient, getAllCookies } from '@/utils/supabase/server'
-import type { NextAuthOptions } from 'next-auth'
+import type { NextAuthOptions, Session } from 'next-auth'
 import CredentialsProvider from 'next-auth/providers/credentials'
 
 export const authOptions: NextAuthOptions = {
@@ -61,7 +61,7 @@ export const authOptions: NextAuthOptions = {
 
       return session
     },
-    async jwt({ token, user }) {
+    async jwt({ token, user, trigger, session }) {
       if (user) {
         token.id = user.id
         token.email = user.email
@@ -83,6 +83,20 @@ export const authOptions: NextAuthOptions = {
           token.role = userData.role
         }
       }
+
+      if (trigger === 'update' && (session as Session)?.user) {
+        const typedSession = session as Session
+        if (typedSession.user.img !== undefined) {
+          token.img = typedSession.user.img
+        }
+        if (typedSession.user.first_name !== undefined) {
+          token.first_name = typedSession.user.first_name
+        }
+        if (typedSession.user.last_name !== undefined) {
+          token.last_name = typedSession.user.last_name
+        }
+      }
+
       return token
     },
   },

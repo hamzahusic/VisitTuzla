@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 import EditProfilePictureModal from './EditProfilePictureModal'
 import EditUsernameModal from './EditUsernameModal'
+import { useSession } from 'next-auth/react'
 
 interface UserData {
   toggleDropdown: () => void
@@ -24,13 +25,47 @@ const UserProfile = ({
 }: UserData) => {
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false)
   const [isUsernameModalOpen, setIsUsernameModalOpen] = useState(false)
-  const [profileImg, setProfileImg] = useState(img)
-  const [userName, setUserName] = useState(name)
+
+  const { data: session, update } = useSession()
+
+  // Use session data as source of truth
+  const profileImg = session?.user?.img ?? img
+  const userName =
+    session?.user?.first_name && session?.user?.last_name
+      ? `${session.user.first_name} ${session.user.last_name}`.trim()
+      : name
 
   const default_img: string[] = userName.split(' ')
   const img_initials =
     (default_img[0]?.substring(0, 1) ?? '') +
     (default_img[1]?.substring(0, 1) ?? '')
+
+  const updateProfileImage = async (newImgUrl: string) => {
+    try {
+      await update({
+        user: {
+          ...session?.user,
+          img: newImgUrl,
+        },
+      })
+    } catch (error) {
+      console.error('Failed to update profile image:', error)
+    }
+  }
+
+  const updateUsername = async (newName: string) => {
+    try {
+      await update({
+        user: {
+          ...session?.user,
+          first_name: newName.split(' ')[0] ?? '',
+          last_name: newName.split(' ').slice(1).join(' ') ?? '',
+        },
+      })
+    } catch (error) {
+      console.error('Failed to update username:', error)
+    }
+  }
 
   return (
     <div className="hide-on-focus relative flex cursor-pointer items-center space-x-2 dark:bg-[#213343]">
@@ -97,34 +132,6 @@ const UserProfile = ({
                 Edit username
               </button>
             </li>
-            {/* <hr className="mx-4 my-2 border-gray-300" />
-            <li>
-              <Link
-                href="#"
-                className="block cursor-pointer px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-900"
-              >
-                Change account
-              </Link>
-            </li> */}
-            {/* 
-            <li>
-               <Link
-                href="#"
-                className="block cursor-pointer px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-900"
-              >
-                BIH/EN
-              </Link>
-            </li>
-            <hr className="mx-4 my-2 border-gray-300" />
-            <li>
-              <Link
-                href="#"
-                className="block cursor-pointer px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-900"
-              >
-                Dark mode
-              </Link>
-            </li>
-            */}
             <li>
               <Link
                 href="#"
@@ -158,7 +165,9 @@ const UserProfile = ({
         <EditProfilePictureModal
           userEmail={email}
           onClose={() => setIsProfileModalOpen(false)}
-          onUpdate={(newImgUrl) => setProfileImg(newImgUrl)}
+          onUpdate={(newImgUrl) => {
+            void updateProfileImage(newImgUrl)
+          }}
         />
       )}
 
@@ -167,7 +176,9 @@ const UserProfile = ({
           userEmail={email}
           currentName={userName}
           onClose={() => setIsUsernameModalOpen(false)}
-          onUpdate={(newName) => setUserName(newName)}
+          onUpdate={(newName) => {
+            void updateUsername(newName)
+          }}
         />
       )}
     </div>
