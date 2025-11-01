@@ -102,6 +102,20 @@ const resources = {
                 saveChanges: "Save Changes",
                 cancel: "Cancel",
                 firstNameRequired: "First name is required"
+            },
+            login: {
+                alreadyLogged: "You are already logged in.",
+                welcomeBack: "Welcome back!",
+                subtitle: "Welcome to Visit Tuzla - Let’s log you in",
+                fillFields: "Please fill in both fields.",
+                invalidCredentials: "Invalid credentials, please verify them and try again.",
+                button: "Login",
+                emailLabel: "E-mail",
+                passwordLabel: "Password",
+                forgotPassword: "Forgot password?",
+                noAccount: "Don't have an account?",
+                register: "Register"
+
             }
         },
     },
@@ -206,6 +220,20 @@ const resources = {
                 saveChanges: "Änderungen speichern",
                 cancel: "Abbrechen",
                 firstNameRequired: "Vorname ist erforderlich"
+            },
+            login: {
+                alreadyLogged: "Sie sind bereits angemeldet.",
+                fillFields: "Bitte füllen Sie beide Felder aus.",
+                welcomeBack: "Willkommen zurück!",
+                subtitle: "Willkommen bei Visit Tuzla – Melden Sie sich an",
+                invalidCredentials: "Ungültige Anmeldedaten, bitte überprüfen Sie diese und versuchen Sie es erneut.",
+                button: "Anmelden",
+                emailLabel: "E-Mail",
+                passwordLabel: "Passwort",
+                forgotPassword: "Passwort vergessen?",
+                noAccount: "Sie haben kein Konto?",
+                register: "Registrieren"
+
             }
         },
     },
