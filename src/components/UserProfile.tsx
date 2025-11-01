@@ -5,6 +5,7 @@ import { useState } from 'react'
 import EditProfilePictureModal from './EditProfilePictureModal'
 import EditUsernameModal from './EditUsernameModal'
 import { useSession } from 'next-auth/react'
+import { useLocationContext } from './LocationContext'
 
 interface UserData {
   toggleDropdown: () => void
@@ -27,6 +28,7 @@ const UserProfile = ({
   const [isUsernameModalOpen, setIsUsernameModalOpen] = useState(false)
 
   const { data: session, update } = useSession()
+  const { location } = useLocationContext()
 
   // Use session data as source of truth
   const profileImg = session?.user?.img ?? img
@@ -118,7 +120,10 @@ const UserProfile = ({
           <ul className="space-y-1">
             <li>
               <button
-                onClick={() => setIsProfileModalOpen(true)}
+                onClick={() => {
+                  setIsProfileModalOpen(true)
+                  toggleDropdown()
+                }}
                 className="block w-full px-4 py-2 text-left hover:bg-gray-100 dark:hover:bg-slate-900"
               >
                 Edit profile picture
@@ -126,21 +131,40 @@ const UserProfile = ({
             </li>
             <li>
               <button
-                onClick={() => setIsUsernameModalOpen(true)}
+                onClick={() => {
+                  setIsUsernameModalOpen(true)
+                  toggleDropdown()
+                }}
                 className="block w-full px-4 py-2 text-left hover:bg-gray-100 dark:hover:bg-slate-900"
               >
                 Edit username
               </button>
             </li>
-            <li>
+
+            {!location ? (
+              <li>
+                <button
+                  onClick={() => {
+                    window.location.href = '/map'
+                  }}
+                  className="block w-full px-4 py-2 text-left hover:bg-gray-100 dark:hover:bg-slate-900"
+                >
+                  Enable location
+                </button>
+              </li>
+            ) : null}
+
+            <hr className="mx-4 my-2 border-gray-300" />
+
+            <li className="sm:hidden">
               <Link
-                href="#"
-                className="block cursor-pointer px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-900"
+                href="/get-around"
+                className="block cursor-pointer px-4 py-2 font-bold hover:bg-gray-100 dark:hover:bg-slate-900"
               >
-                Enable location
+                Get Arround
               </Link>
             </li>
-            <hr className="mx-4 my-2 border-gray-300" />
+
             <li>
               <button
                 onClick={() => signOut()}
@@ -149,6 +173,8 @@ const UserProfile = ({
                 Sign out
               </button>
             </li>
+            <hr className="mx-4 my-2 border-gray-300" />
+
             <li>
               <Link
                 href="#"
@@ -164,6 +190,7 @@ const UserProfile = ({
       {isProfileModalOpen && (
         <EditProfilePictureModal
           userEmail={email}
+          currentImage={profileImg}
           onClose={() => setIsProfileModalOpen(false)}
           onUpdate={(newImgUrl) => {
             void updateProfileImage(newImgUrl)
