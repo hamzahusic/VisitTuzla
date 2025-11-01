@@ -1,45 +1,151 @@
 'use client'
 
-import '@/styles/globals.css'
 import Image from 'next/image'
+import Link from 'next/link'
+import { Globe, MapPin } from 'lucide-react'
+import { useState } from 'react'
+import { Button } from '@/components/ui/button'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import WelcomeImage from '@/assets/welcome_image.jpg'
-import RoundedLogoBox from '@/components/welcomeLogo'
-import LanguageSelector from '@/components/welcomeLanguage'
-import BigText from '@/components/welcomeText'
-import Register from '@/components/welcomeRegister'
-import Login from '@/components/welcomeLogin'
-import Map from '@/components/welcomeGoToMap'
-import Footer from '@/components/welcomeFooter'
 
 const Welcome = () => {
+  const [selectedLanguage, setSelectedLanguage] = useState('English')
+  const languages = ['English', 'Bosnian', 'German']
+
   return (
-    <div className="relative flex h-screen w-screen flex-col items-center justify-between">
-      {/* Pozadinska slika */}
-      {
+    <div className="relative min-h-screen w-full overflow-hidden">
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0">
         <Image
           src={WelcomeImage}
-          alt="Welcome background"
-          layout="fill"
-          objectFit="cover"
+          alt="Beautiful view of Tuzla city"
+          fill
+          className="object-cover"
           quality={100}
-          className="absolute bottom-0 left-0 right-0 top-0 z-0 brightness-50"
+          priority
         />
-      }
-
-      <div>
-        <RoundedLogoBox />
-        <LanguageSelector />
+        <div className="hero-gradient absolute inset-0" />
       </div>
 
-      <BigText />
-      <div className="z-10 flex flex-col items-center">
-        <div className="flex flex-col gap-[20px] sm:flex-row">
-          <Register />
-          <Login />
-        </div>
-        <Map />
+      {/* Content */}
+      <div className="relative z-10 flex min-h-screen flex-col">
+        <header className="flex w-full items-center justify-between p-4 sm:p-6 lg:px-12">
+          {/* Logo with Visit Tuzla Text */}
+          <div className="flex items-center">
+            <div className="flex items-center gap-3 rounded-full bg-white/10 px-3 py-2 backdrop-blur-sm sm:gap-4 sm:px-6 sm:py-3">
+              <Image
+                src="/goaTZ.png"
+                alt="Visit Tuzla"
+                width={400}
+                height={80}
+                className="h-9 w-auto sm:h-8"
+              />
+              <div className="hidden flex-col sm:flex">
+                <span className="text-sm font-bold text-white sm:text-lg lg:text-xl">
+                  Visit Tuzla
+                </span>
+                <span className="hidden text-xs text-white/80 sm:block lg:text-sm">
+                  Tourism Guide
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Language Selector and Get Around Button */}
+          <div className="flex items-center gap-2 sm:gap-4">
+            <div className="flex items-center gap-2 rounded-full bg-white/10 px-3 py-2 backdrop-blur-sm sm:gap-3 sm:px-4">
+              <Globe className="h-4 w-4 text-white sm:h-5 sm:w-5" />
+              <Select
+                value={selectedLanguage}
+                onValueChange={setSelectedLanguage}
+              >
+                <SelectTrigger className="border-none bg-transparent text-sm text-white shadow-none focus:ring-0 sm:text-base">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {languages.map((lang) => (
+                    <SelectItem key={lang} value={lang}>
+                      {lang}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <Link
+              href={'/get-around'}
+              className="rounded-full bg-white px-3 py-[15px] text-sm text-black hover:bg-white/90 sm:px-4 sm:py-[13px] sm:text-base"
+            >
+              Get Around
+            </Link>
+          </div>
+        </header>
+
+        <main className="flex flex-1 flex-col items-center justify-center px-4 py-8 sm:py-12">
+          <div className="mx-auto max-w-4xl px-2 text-center">
+            <h1 className="mb-8 text-balance text-5xl font-extrabold leading-tight text-white sm:mb-6 md:text-5xl lg:text-7xl">
+              The best place to learn and find out about{' '}
+              <span className="text-white/90">Tuzla</span>
+            </h1>
+
+            <p className="mx-auto max-w-2xl text-pretty text-base leading-relaxed text-white/80 sm:text-lg md:text-xl">
+              Explore the heart of Tuzla, a city rich in history, culture, and
+              natural beauty. Visit Tuzla is here to make your visit
+              unforgettable by guiding you to the best attractions and helping
+              you navigate with ease using interactive maps.
+            </p>
+          </div>
+
+          <div className="mt-8 flex flex-col items-center gap-6 px-4 sm:mt-12">
+            {/* Primary Actions */}
+            <div className="flex w-full max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:gap-4">
+              <Link href="/register" className="w-full sm:w-auto">
+                <Button
+                  size="lg"
+                  className="w-full rounded-full bg-white px-6 py-3 text-base font-semibold text-black hover:bg-white/90 sm:px-8 sm:text-lg"
+                >
+                  Get Started
+                </Button>
+              </Link>
+
+              <Link href="/login" className="w-full sm:w-auto">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="w-full rounded-full border-white/30 bg-white/10 px-6 py-3 text-base font-semibold text-white backdrop-blur-sm hover:bg-white/20 sm:px-8 sm:text-lg"
+                >
+                  Sign In
+                </Button>
+              </Link>
+            </div>
+
+            {/* Secondary Action */}
+            <Link href="/map">
+              <Button
+                variant="ghost"
+                className="group flex items-center gap-2 py-3 text-white/80"
+              >
+                <MapPin className="h-4 w-4 transition-transform" />
+                <span className="text-sm sm:text-base">
+                  Explore Interactive Map
+                </span>
+              </Button>
+            </Link>
+          </div>
+        </main>
+
+        <footer className="flex w-full justify-center p-6">
+          <p className="text-center text-sm text-white/60">
+            © 2025 Visit Tuzla. All rights reserved.
+          </p>
+        </footer>
       </div>
-      <Footer />
     </div>
   )
 }

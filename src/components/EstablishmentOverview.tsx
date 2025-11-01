@@ -11,6 +11,8 @@ import Review from './Review'
 import { useSession } from 'next-auth/react'
 import ReviewBlur from './ReviewBlur'
 import { useGeoLocation } from '@/utils/useGeolocations'
+import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
 
 const EstablishmentOverview = () => {
   const [emblaRef, emblaApi] = useEmblaCarousel({ skipSnaps: true })
@@ -41,6 +43,17 @@ const EstablishmentOverview = () => {
 
   return (
     <div className="scrollbar-hide max-h-[600px] overflow-scroll pt-[20px]">
+      {establishmentOverview && establishmentOverview.type === 'airport' ? (
+        <div className="mb-4 flex w-full items-center justify-center">
+          <Link
+            href="/airport"
+            className="flex flex-1 items-center justify-start gap-1 rounded-[10px] border border-[#118FF0] bg-[#E0F3FF] p-4 px-[10px] py-[5px] text-[#118FF0] hover:underline"
+          >
+            Airport page now available! View all flights
+            <ArrowRight size={20} />
+          </Link>
+        </div>
+      ) : null}
       <div>
         {/* Embla, description and review*/}
         <div className="items-center justify-between md:flex md:gap-[32px]">

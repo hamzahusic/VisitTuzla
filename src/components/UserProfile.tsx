@@ -33,12 +33,12 @@ const UserProfile = ({
     (default_img[1]?.substring(0, 1) ?? '')
 
   return (
-    <div className="relative flex cursor-pointer items-center space-x-2">
+    <div className="hide-on-focus relative flex cursor-pointer items-center space-x-2 dark:bg-[#213343]">
       {profileImg ? (
         <img
           src={profileImg || '/placeholder.svg'}
           alt="User profile image"
-          className="h-12 w-12 rounded-full border-2 border-black/50 object-cover object-top"
+          className="h-12 w-12 rounded-full border-2 border-black/10 object-cover object-top dark:border-white/50"
           onClick={toggleDropdown}
         />
       ) : (
@@ -62,8 +62,8 @@ const UserProfile = ({
 
       {/* Dropdown Menu */}
       {isDropdownOpen && (
-        <div className="absolute right-0 top-full z-[999] mt-2 w-48 rounded-md border border-[rgba(0,_0,_0,_0.1)] bg-white">
-          <div className="flex items-center space-x-2 px-4 py-2 font-bold text-gray-800">
+        <div className="absolute right-0 top-full z-[999] mt-2 w-48 rounded-md border border-[rgba(0,_0,_0,_0.1)] bg-white dark:bg-[#213343]">
+          <div className="flex items-center space-x-2 px-4 py-2 font-bold text-gray-800 dark:text-white">
             {profileImg ? (
               <img
                 src={profileImg || '/placeholder.svg'}
@@ -84,7 +84,7 @@ const UserProfile = ({
             <li>
               <button
                 onClick={() => setIsProfileModalOpen(true)}
-                className="block w-full px-4 py-2 text-left hover:bg-gray-100"
+                className="block w-full px-4 py-2 text-left hover:bg-gray-100 dark:hover:bg-slate-900"
               >
                 Edit profile picture
               </button>
@@ -92,12 +92,12 @@ const UserProfile = ({
             <li>
               <button
                 onClick={() => setIsUsernameModalOpen(true)}
-                className="block w-full px-4 py-2 text-left hover:bg-gray-100"
+                className="block w-full px-4 py-2 text-left hover:bg-gray-100 dark:hover:bg-slate-900"
               >
                 Edit username
               </button>
             </li>
-            <hr className="mx-4 my-2 border-gray-300" />
+            {/* <hr className="mx-4 my-2 border-gray-300" />
             <li>
               <Link
                 href="#"
@@ -105,9 +105,10 @@ const UserProfile = ({
               >
                 Change account
               </Link>
-            </li>
+            </li> */}
+            {/* 
             <li>
-              <Link
+               <Link
                 href="#"
                 className="block cursor-pointer px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-900"
               >
@@ -123,6 +124,7 @@ const UserProfile = ({
                 Dark mode
               </Link>
             </li>
+            */}
             <li>
               <Link
                 href="#"
@@ -135,7 +137,7 @@ const UserProfile = ({
             <li>
               <button
                 onClick={() => signOut()}
-                className="block w-full px-4 py-2 text-left font-bold hover:bg-gray-100"
+                className="block w-full px-4 py-2 text-left font-bold hover:bg-gray-100 dark:hover:bg-slate-900"
               >
                 Sign out
               </button>

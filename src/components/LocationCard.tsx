@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import starIcon from '../assets/icons/star.png'
 import arrowIcon from '../assets/icons/arrow.png'
+import arrowIconWhite from '../assets/icons/arrow-white.png'
 
 type LocationCardProps = {
   img: string
@@ -33,7 +34,7 @@ const LocationCard = ({
       <div className="mt-[15px] flex items-center justify-between">
         <div>
           <h3 className="font-semibold">{name}</h3>
-          <p className="text-sm text-black/80">{address}</p>
+          <p className="text-sm text-black/80 dark:text-white">{address}</p>
           <p className="text-sm">
             <span className={isOpen ? 'text-[#118FF0]' : 'text-[#F01115]'}>
               {isOpen ? 'Open ' : 'Closed '}
@@ -48,7 +49,14 @@ const LocationCard = ({
                 width={15}
                 height={15}
                 alt="Open comments icon"
-                className="-rotate-90"
+                className="-rotate-90 block dark:hidden"
+              />
+              <Image
+                src={arrowIconWhite}
+                width={15}
+                height={15}
+                alt="Open comments icon white"
+                className="-rotate-90 hidden dark:block"
               />
             </button>
             <p className="flex items-center">
@@ -58,7 +66,7 @@ const LocationCard = ({
                 height={20}
                 alt="Review star icon"
               />
-              {rating}
+              {rating.toFixed(2)}
             </p>
           </div>
         </div>

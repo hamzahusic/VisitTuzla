@@ -1,69 +1,33 @@
 'use client'
-
 import { isOpen } from '@/utils/calculateIsOpen'
 import { useEstablishmentContext } from './EstablishmentsContext'
 import LocationCard from './LocationCard'
-import { useEffect, useState } from 'react'
-import { useLocationContext } from './LocationContext'
+import { useState, useMemo } from 'react' 
 
 const AllLocationsDesktop = () => {
   const {
-    filteredEstablishments,
-    setFilteredEstablishments,
+    filteredEstablishments, 
     setEstablishmentsOverview,
   } = useEstablishmentContext()
+  const [sortBy, setSortBy] = useState('rating')
 
-  const [sortBy, setSortBy] = useState('newest')
-  const { location } = useLocationContext()
-
-  useEffect(() => {
-    const sortEstablishments = async () => {
-      const sorted = [...filteredEstablishments]
-
-      if (sortBy === 'low_to_high') {
-        sorted.sort((a, b) => a.average_price - b.average_price)
-      } else if (sortBy === 'high_to_low') {
-        sorted.sort((a, b) => b.average_price - a.average_price)
-      } else if (sortBy === 'rating') {
-        sorted.sort((a, b) => b.rating - a.rating)
-      }
-      // else if (sortBy === 'distance' && location) {
-      //   try {
-      //     // Import Leaflet only on client side
-      //     if (typeof window !== 'undefined') {
-      //       // Dynamic import using regular import() instead of next/dynamic
-      //       const L = await import('leaflet')
-
-      //       const userLatLng = L.latLng(
-      //         location.latitude ?? 0,
-      //         location.longitude ?? 0
-      //       )
-
-      //       sorted.sort((a, b) => {
-      //         const distA = userLatLng.distanceTo(
-      //           L.latLng(a.latitude, a.longitude)
-      //         )
-      //         const distB = userLatLng.distanceTo(
-      //           L.latLng(b.latitude, b.longitude)
-      //         )
-      //         return distA - distB
-      //       })
-      //     }
-      //   } catch (error) {
-      //     console.error('Error sorting by distance:', error)
-      //   }
-      //}
-
-      setFilteredEstablishments(sorted)
+  const displayedEstablishments = useMemo(() => {
+    const sorted = [...filteredEstablishments] 
+    if (sortBy === 'low_to_high') {
+      sorted.sort((a, b) => a.average_price - b.average_price)
+    } else if (sortBy === 'high_to_low') {
+      sorted.sort((a, b) => b.average_price - a.average_price)
+    } else if (sortBy === 'rating') {
+      sorted.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))
     }
-
-    void sortEstablishments()
-  }, [sortBy])
+  
+    return sorted
+  }, [filteredEstablishments, sortBy])
 
   return (
     <div className="hidden max-w-[400px] pl-[20px] pr-[25px] xl:block">
       <div className="mb-[18px] mt-[10px] flex items-start justify-between">
-        <h2 className="text-lg">All locations</h2>
+        <h2 className="text-lg">Locations</h2>
         <div>
           <label htmlFor="sort" className="font-bold">
             Sort by
@@ -71,7 +35,7 @@ const AllLocationsDesktop = () => {
           <select
             name="sort"
             id="sort"
-            className="border-none outline-none dark:bg-white/10"
+            className="border-none outline-none dark:bg-[#213343] bg-white"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
           >
@@ -83,8 +47,8 @@ const AllLocationsDesktop = () => {
         </div>
       </div>
       <div className="custom-scrollbar max-h-[700px] w-fit overflow-y-scroll pr-2">
-        {filteredEstablishments.length > 0 ? (
-          filteredEstablishments.map((establishment) => (
+        {displayedEstablishments.length > 0 ? ( 
+          displayedEstablishments.map((establishment) => (
             <div
               key={establishment.id}
               onClick={() => setEstablishmentsOverview(establishment)}
@@ -100,13 +64,13 @@ const AllLocationsDesktop = () => {
                     ? String(establishment.close_time).slice(0, 5) + 'PM'
                     : String(establishment.open_time).slice(0, 5) + 'AM')
                 }
-                rating={establishment.rating}
+                rating={establishment.rating ?? 0}
                 price={establishment.average_price}
               />
             </div>
           ))
         ) : (
-          <div className="flex min-h-[200px] w-[355px] items-center justify-center rounded-lg border border-dashed border-gray-300 bg-gray-50 p-4 text-center">
+          <div className="flex min-h-[200px] w-[355px] items-center justify-center rounded-lg border-gray-300 bg-white p-4 text-center dark:bg-[#213343]">
             <p className="text-sm text-gray-500">No locations available.</p>
           </div>
         )}

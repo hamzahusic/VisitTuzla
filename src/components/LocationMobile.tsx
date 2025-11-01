@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import starIcon from '../assets/icons/star.png'
 import arrowIcon from '../assets/icons/arrow.png'
-import { Dispatch, SetStateAction } from 'react'
+import { type Dispatch, type SetStateAction } from 'react'
 import { useEstablishmentContext } from './EstablishmentsContext'
 import type { Establishment } from '@/types/types'
 import { isOpen } from '@/utils/calculateIsOpen'
@@ -58,7 +58,7 @@ const LocationMobile = ({
             <h3 className="max-w-[200px] text-lg font-semibold">
               {locationData.name}
             </h3>
-            <p className="my-1 max-w-[220px] text-sm text-black/80">
+            <p className="my-1 max-w-[220px] text-sm text-black/80 dark:text-white">
               {locationData.address}
             </p>
             <p className="flex items-center gap-1 text-sm">
@@ -82,7 +82,9 @@ const LocationMobile = ({
                   height={20}
                   alt="Review star icon"
                 />
-                {locationData.rating}
+                {Number.isFinite(Number(locationData.rating))
+                  ? Number(locationData.rating).toFixed(2)
+                  : 'No ratings'}
               </span>
             </p>
           </div>

@@ -16,18 +16,23 @@ import arrowDark from '../assets/icons/arrow.png'
 import Image from 'next/image'
 import { useLocationContext } from './LocationContext'
 import { useEstablishmentContext } from './EstablishmentsContext'
-import Link from 'next/link'
 
 const MapFilterDesktop = () => {
   const [emblaRef, emblaApi] = useEmblaCarousel({ skipSnaps: true })
   const [canScrollPrev, setCanScrollPrev] = useState(false)
   const [canScrollNext, setCanScrollNext] = useState(false)
   const { location } = useLocationContext()
-  const { selectedType, setSelectedType, averagePrice, setAveragePrice, maxDistance, setMaxDistance, setCurrentEstablishment } = useEstablishmentContext()
+  const {
+    selectedType,
+    setSelectedType,
+    averagePrice,
+    setAveragePrice,
+    setMaxDistance,
+    setCurrentEstablishment,
+  } = useEstablishmentContext()
 
   const distanceInputRef = useRef<HTMLInputElement>(null)
   const distanceNumberRef = useRef<HTMLInputElement>(null)
-
 
   const updateScrollButtons = () => {
     if (emblaApi) {
@@ -64,37 +69,39 @@ const MapFilterDesktop = () => {
     }
   }
 
-
   const handlePriceChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const price = e.target.value
-    setAveragePrice(price) 
+    if (Number(price) < 0) return
+    setAveragePrice(price)
   }
 
   const handleDistanceChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const distance = e.target.value
-    const distanceInMeters = String(Number(distance) * 1000)
     setMaxDistance(distance)
 
     // Update the other distance input to match
-    if (e.target.name === "distance" && distanceNumberRef.current) {
+    if (e.target.name === 'distance' && distanceNumberRef.current) {
       distanceNumberRef.current.value = distance
-    } else if (e.target.name === "distance_number" && distanceInputRef.current) {
+    } else if (
+      e.target.name === 'distance_number' &&
+      distanceInputRef.current
+    ) {
       distanceInputRef.current.value = distance
     }
   }
 
   const clearAllFilters = () => {
     setSelectedType(null)
-    setAveragePrice("")
-    setMaxDistance("")
+    setAveragePrice('')
+    setMaxDistance('')
     setCurrentEstablishment(undefined)
 
     // Reset distance inputs
     if (distanceInputRef.current) {
-      distanceInputRef.current.value = "200"
+      distanceInputRef.current.value = '200'
     }
     if (distanceNumberRef.current) {
-      distanceNumberRef.current.value = ""
+      distanceNumberRef.current.value = ''
     }
   }
 
@@ -106,33 +113,65 @@ const MapFilterDesktop = () => {
           <div className="embla__container">
             <div className="embla__slide">
               <div className="grid grid-cols-[146px_146px] gap-[25px_20px]">
-                <div onClick={() => handleTypeSelect("caffe")}>
-                  <Place icon={cafeIcon} description={"Cafe"} active={selectedType === "caffe"} />
+                <div onClick={() => handleTypeSelect('caffe')}>
+                  <Place
+                    icon={cafeIcon}
+                    description={'Cafe'}
+                    active={selectedType === 'caffe'}
+                  />
                 </div>
-                <div onClick={() => handleTypeSelect("bakery")}>
-                  <Place icon={bakeryIcon} description={"Bakery"} active={selectedType === "bakery"} />
+                <div onClick={() => handleTypeSelect('bakery')}>
+                  <Place
+                    icon={bakeryIcon}
+                    description={'Bakery'}
+                    active={selectedType === 'bakery'}
+                  />
                 </div>
-                <div onClick={() => handleTypeSelect("restaurant")}>
-                  <Place icon={restaurantIcon} description={"Restaurant"} active={selectedType === "restaurant"} />
+                <div onClick={() => handleTypeSelect('restaurant')}>
+                  <Place
+                    icon={restaurantIcon}
+                    description={'Restaurant'}
+                    active={selectedType === 'restaurant'}
+                  />
                 </div>
-                <div onClick={() => handleTypeSelect("souvenirs")}>
-                  <Place icon={souvenirsIcon} description={"Souvenirs"} active={selectedType === "souvenirs"} />
+                <div onClick={() => handleTypeSelect('souvenirs')}>
+                  <Place
+                    icon={souvenirsIcon}
+                    description={'Souvenirs'}
+                    active={selectedType === 'souvenirs'}
+                  />
                 </div>
               </div>
             </div>
             <div className="embla__slide">
               <div className="grid grid-cols-[146px_146px] gap-[25px_20px]">
-              <div onClick={() => handleTypeSelect("hotel")}>
-                  <Place icon={hotelIcon} description={"Hotel"} active={selectedType === "hotel"} />
+                <div onClick={() => handleTypeSelect('hotel')}>
+                  <Place
+                    icon={hotelIcon}
+                    description={'Hotel'}
+                    active={selectedType === 'hotel'}
+                  />
                 </div>
-                <div onClick={() => handleTypeSelect("hospital")}>
-                  <Place icon={hospitalIcon} description={"Hospital"} active={selectedType === "hospital"} />
+                <div onClick={() => handleTypeSelect('hospital')}>
+                  <Place
+                    icon={hospitalIcon}
+                    description={'Hospital'}
+                    active={selectedType === 'hospital'}
+                  />
                 </div>
-                <div onClick={() => handleTypeSelect("mall")}>
-                  <Place icon={mallIcon} description={"Mall"} active={selectedType === "mall"} />
+                <div onClick={() => handleTypeSelect('mall')}>
+                  <Place
+                    icon={mallIcon}
+                    description={'Mall'}
+                    active={selectedType === 'mall'}
+                  />
                 </div>
-                <div onClick={() => handleTypeSelect("airport")}>
-                  <Place icon={airportIcon} description={"Airport"} active={selectedType === "airport"} />
+                <div onClick={() => handleTypeSelect('airport')}>
+                  <Place
+                    icon={airportIcon}
+                    description={'Airport'}
+                    active={selectedType === 'airport'}
+                  />
                 </div>
               </div>
             </div>
@@ -143,7 +182,13 @@ const MapFilterDesktop = () => {
             className="embla__prev absolute left-[-10px] top-[40%] rounded-full border border-black/20 bg-black/5 p-[12px_14px_12px_12px] dark:border-white/30 dark:bg-white/10"
             onClick={scrollPrev}
           >
-            <Image src={Arrow || "/placeholder.svg"} width={30} height={30} alt="Arrow icon left" />
+            <Image
+              src={Arrow || '/placeholder.svg'}
+              width={30}
+              height={30}
+              alt="Arrow icon left"
+              className="dark:invert"
+            />
           </button>
         )}
         {canScrollNext && (
@@ -167,48 +212,50 @@ const MapFilterDesktop = () => {
           type="number"
           name="price"
           placeholder="BAM"
-          value={averagePrice}
+          value={averagePrice || ''}
           onChange={handlePriceChange}
-          className="mt-[15px] w-full rounded-[10px] border border-black px-[10px] py-[6px]"
+          min="0"
+          className="mt-[15px] w-full rounded-[10px] border border-black bg-white px-[10px] py-[6px] text-black placeholder-gray-500 dark:border-white dark:bg-gray-800 dark:text-white dark:placeholder-gray-400"
         />
       </div>
       <div>
-      <p className="text-lg">Maximum distance (km) </p>
+        <p className="text-lg">Maximum distance (km) </p>
         <div className="mb-[40px] flex items-center justify-between gap-5">
-        <input
-          type="range"
-          name="distance"
-          min="0"
-          max="250"
-          step="0.1"
-          defaultValue="20"
-          className="flex-1 accent-black z-50"
-          disabled={!location}
-          onChange={handleDistanceChange}
-          ref={distanceInputRef}
-        />
+          <input
+            type="range"
+            name="distance"
+            min="0"
+            max="250"
+            step="0.1"
+            defaultValue="20"
+            className="z-50 flex-1 accent-black"
+            disabled={!location}
+            onChange={handleDistanceChange}
+            ref={distanceInputRef}
+          />
 
-        <input
-          type="number"
-          name="distance_number"
-          min="0"
-          max="250"
-          placeholder="km"
-          className={`max-w-[85px] rounded-[10px] border z-50 ${
-            location ? "border-black" : "border-gray-200"
-          } p-[6px]`}
-          disabled={!location}
-          onChange={handleDistanceChange}
-          ref={distanceNumberRef}
-        />
-      
+          <input
+            type="number"
+            name="distance_number"
+            min="0"
+            max="250"
+            placeholder="km"
+            className={`z-50 max-w-[85px] rounded-[10px] border bg-white text-black placeholder-gray-500 dark:border-white dark:bg-gray-800 dark:text-white dark:placeholder-gray-400 ${
+              location ? 'border-black' : 'border-gray-200'
+            } p-[6px]`}
+            disabled={!location}
+            onChange={handleDistanceChange}
+            ref={distanceNumberRef}
+          />
         </div>
       </div>
-      <button className="w-full rounded-[20px] bg-black py-[14px] text-[15px] text-white mb-4" onClick={clearAllFilters}>
+      <button
+        className="dark:border-[hsla(0, 0%, 100%, .3)] mb-4 w-full rounded-[20px] bg-black py-[14px] text-[16px] text-white dark:border dark:bg-white/20"
+        onClick={clearAllFilters}
+      >
         Clear filters
       </button>
     </section>
-    
   )
 }
 

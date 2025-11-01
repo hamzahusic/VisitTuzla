@@ -75,13 +75,21 @@ const EditUsernameModal = ({
   }
 
   return (
-    <div className="fixed inset-0 z-[999] !ml-0 flex items-center justify-center bg-black bg-opacity-50">
-      <div className="w-full max-w-md rounded-lg bg-white p-6 shadow-lg">
-        <div className="mb-6 flex items-center justify-between">
-          <h2 className="text-lg font-semibold">Edit Username</h2>
+    <div
+      className="fixed inset-0 z-[999] !ml-0 flex items-center justify-center bg-black bg-opacity-50"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-md rounded-lg bg-white p-6 shadow-lg dark:bg-[#213343]"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="mb-6 flex items-center justify-between dark:bg-[#213343]">
+          <h2 className="text-lg font-semibold dark:text-white">
+            Edit Username
+          </h2>
           <button
             onClick={onClose}
-            className="text-gray-500 transition-colors hover:text-gray-700"
+            className="text-gray-500 transition-colors hover:text-gray-700 dark:bg-[#213343]"
             disabled={isSubmitting}
             aria-label="Close"
           >
@@ -90,11 +98,11 @@ const EditUsernameModal = ({
         </div>
 
         <form onSubmit={handleSubmit}>
-          <div className="mb-6 space-y-4">
+          <div className="mb-6 space-y-4 dark:bg-[#213343] dark:text-white">
             <div>
               <label
                 htmlFor="firstName"
-                className="mb-1 block text-sm font-medium text-gray-700"
+                className="mb-1 block text-sm font-medium text-gray-700 dark:text-white"
               >
                 First Name
               </label>
@@ -103,7 +111,7 @@ const EditUsernameModal = ({
                 type="text"
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
-                className="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700"
                 placeholder="Enter your first name"
                 disabled={isSubmitting}
               />
@@ -112,7 +120,7 @@ const EditUsernameModal = ({
             <div>
               <label
                 htmlFor="lastName"
-                className="mb-1 block text-sm font-medium text-gray-700"
+                className="mb-1 block text-sm font-medium text-gray-700 dark:text-white"
               >
                 Last Name
               </label>
@@ -121,7 +129,7 @@ const EditUsernameModal = ({
                 type="text"
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
-                className="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700"
                 placeholder="Enter your last name"
                 disabled={isSubmitting}
               />
@@ -135,7 +143,7 @@ const EditUsernameModal = ({
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className={`rounded bg-gray-200 px-4 py-2 transition-colors hover:bg-gray-300 ${
+              className={`rounded bg-gray-200 px-4 py-2 transition-colors hover:bg-gray-300 dark:text-black ${
                 isSubmitting ? 'cursor-not-allowed opacity-50' : ''
               }`}
             >

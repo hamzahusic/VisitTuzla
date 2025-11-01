@@ -6,15 +6,18 @@ import Image from 'next/image'
 import { createClient } from '@/utils/supabase/client'
 import StartIconFill from '@/assets/icons/star-fill.png'
 import StartIconOutline from '@/assets/icons/star-outline.png'
-import { Establishment } from '@/types/types'
+import { type Establishment } from '@/types/types'
+import { AnimatePresence, motion } from 'framer-motion'
 
 interface ReviewProps {
   post?: Establishment
+  onRate?: (newRating: number) => void 
 }
 
-export default function Review({ post }: ReviewProps) {
+export default function Review({ post, onRate }: ReviewProps) {
   const [review, setReview] = useState<number>(0)
   const [isLoading, setIsLoading] = useState<boolean>(false)
+  const [showSaved, setShowSaved] = useState<boolean>(false)
   const stars = Array.from({ length: 5 }, (_, i) => i + 1)
 
   const { data: session } = useSession()
@@ -83,6 +86,9 @@ export default function Review({ post }: ReviewProps) {
       }
 
       setReview(value)
+      onRate?.(value) 
+      setShowSaved(true)
+      setTimeout(() => setShowSaved(false), 2000)
     } catch (error) {
       console.error('Error setting review:', error)
     } finally {
@@ -91,24 +97,39 @@ export default function Review({ post }: ReviewProps) {
   }
 
   return (
-    <div className="flex gap-1" aria-label={`Rating: ${review} out of 5 stars`}>
-      {stars.map((starValue) => (
-        <button
-          key={starValue}
-          onClick={() => !isLoading && handleReview(starValue)}
-          disabled={isLoading}
-          className="focus:ring-primary rounded border-0 bg-transparent p-0 focus:outline-none focus:ring-2"
-          aria-label={`Rate ${starValue} star${starValue !== 1 ? 's' : ''}`}
-        >
-          <Image
-            src={review >= starValue ? StartIconFill : StartIconOutline}
-            height={22}
-            width={22}
-            alt={`Star icon ${review >= starValue ? 'filled' : 'outline'}`}
-            className={`cursor-pointer ${isLoading ? 'opacity-50' : ''}`}
-          />
-        </button>
-      ))}
-    </div>
+    <div className="relative flex flex-col items-start">
+      <div className="flex gap-1" aria-label={`Rating: ${review} out of 5 stars`}>
+        {stars.map((starValue) => (
+          <button
+            key={starValue}
+            onClick={() => !isLoading && handleReview(starValue)}
+            disabled={isLoading}
+            className="focus:ring-primary rounded border-0 bg-transparent p-0 focus:outline-none focus:ring-2"
+            aria-label={`Rate ${starValue} star${starValue !== 1 ? 's' : ''}`}
+          >
+            <Image
+              src={review >= starValue ? StartIconFill : StartIconOutline}
+              height={22}
+              width={22}
+              alt={`Star icon ${review >= starValue ? 'filled' : 'outline'}`}
+              className={`cursor-pointer ${isLoading ? 'opacity-50' : ''}`}
+            />
+          </button>
+        ))}
+      </div>
+      <AnimatePresence>
+          {showSaved && (
+            <motion.div
+              initial={{ opacity: 0, y: -5 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -5 }}
+              transition={{ duration: 0.3 }}
+              className="absolute left-0 top-[28px] text-sm font-medium text-green-600 dark:text-green-400"
+            >
+              ✓ Review saved
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
   )
 }

@@ -1,5 +1,6 @@
 'use client'
-import React, { useState } from 'react'
+import type React from 'react'
+import { useState } from 'react'
 import Header from '../../components/Header'
 import HeroSection from '../../components/HeroSection'
 import CurrencyConverter from '../../components/CurrencyConverter'
@@ -12,9 +13,7 @@ const GetAroundPage: React.FC = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [selectedCard, setSelectedCard] = useState<string | null>(null)
-  const [activeMobileSection, setActiveMobileSection] = useState<string | null>(
-    null
-  )
+  // Removed unused activeMobileSection state
   const [mobileOverlay, setMobileOverlay] = useState<
     'converter' | 'emergency' | null
   >(null)
@@ -31,10 +30,6 @@ const GetAroundPage: React.FC = () => {
   const closeModal = () => {
     setIsModalOpen(false)
     setSelectedCard(null)
-  }
-
-  const handleSpeakerClick = () => {
-    //komentar
   }
 
   const getPhrasesForCard = (card: string | null) => {
@@ -131,62 +126,66 @@ const GetAroundPage: React.FC = () => {
   }
 
   return (
-    <div className="bg-white-100 min-h-screen p-4 py-0">
+    <div className="bg-white-100 min-h-screen p-4 py-0 dark:bg-[#213343] dark:text-white">
       <Header toggleDropdown={toggleDropdown} isDropdownOpen={isDropdownOpen} />
       <HeroSection />
 
       <div className="mt-4 flex justify-center gap-2 md:hidden">
         <button
-          className="rounded-lg bg-gray-200 px-4 py-2"
+          className="rounded-lg bg-gray-200 px-4 py-2 dark:bg-[#384856]"
           onClick={() => setMobileOverlay('converter')}
         >
           Currency Converter
         </button>
         <button
-          className="rounded-lg bg-gray-200 px-4 py-2"
+          className="rounded-lg bg-gray-200 px-4 py-2 dark:bg-[#384856]"
           onClick={() => setMobileOverlay('emergency')}
         >
           Emergency Numbers
         </button>
       </div>
 
-      <div className="mt-4 md:hidden">
-        {activeMobileSection === 'converter' && (
+      {/* Fixed: Use mobileOverlay instead of activeMobileSection */}
+      <div className="mt-4 dark:bg-[#1e293b] md:hidden">
+        {mobileOverlay === 'converter' && (
           <div className="rounded-lg bg-white p-4">
             <CurrencyConverter />
           </div>
         )}
-        {activeMobileSection === 'emergency' && (
-          <div className="rounded-lg bg-white p-4">
+        {mobileOverlay === 'emergency' && (
+          <div className="rounded-lg bg-white p-4 dark:bg-[#1e293b]">
             <EmergencyNumbers />
           </div>
         )}
       </div>
 
-      <main className="mt-8 flex flex-col items-center md:flex-row md:justify-between md:gap-4">
-        <section className="hidden rounded-lg bg-white p-4 md:block md:w-1/6">
+      <main className="mt-8 flex flex-col items-center dark:bg-[#213343] md:flex-row md:justify-between md:gap-4">
+        <section className="hidden rounded-lg bg-white p-4 dark:bg-[#213343] dark:text-white md:block md:w-1/6">
           <CurrencyConverter />
         </section>
-
         <section className="flex w-full justify-center md:w-3/5">
           <div className="w-full">
             <InformationCardsSection handleCardClick={handleCardClick} />
           </div>
         </section>
 
-        <section className="hidden rounded-lg bg-white p-4 md:block md:w-1/6">
+        <section className="hidden rounded-lg bg-white p-4 dark:border-gray-600 dark:bg-[#213343] dark:text-white md:block md:w-1/6">
           <EmergencyNumbers />
         </section>
       </main>
 
       {mobileOverlay && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 md:hidden">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 md:hidden"
+          onClick={() => setMobileOverlay(null)}
+        >
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 50 }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
-            className="relative w-11/12 max-w-sm rounded-lg bg-white p-4 shadow-lg"
+            className="relative w-11/12 max-w-sm rounded-lg bg-white p-4 shadow-lg dark:bg-[#213343]"
+            onClick={(e) => e.stopPropagation()}
           >
             <button
               className="absolute right-2 top-2 text-gray-600"
@@ -204,7 +203,6 @@ const GetAroundPage: React.FC = () => {
         <ModalContent
           selectedCard={selectedCard}
           closeModal={closeModal}
-          handleSpeakerClick={handleSpeakerClick}
           phrases={getPhrasesForCard(selectedCard)}
         />
       )}

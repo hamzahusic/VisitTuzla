@@ -11,22 +11,35 @@ import LoginButton from '@/components/loginButton'
 import LoginLink from '@/components/textLinkRegister'
 import { signIn, useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 
 const Login = () => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [error, setError] = useState<string | null>(null)
   const router = useRouter()
 
   const { data: session, status } = useSession()
 
-  useEffect(() => {
-    if (session) {
-      router.push('/map')
+   useEffect(() => {
+    if (!session) return
+
+    if (session.user.role === 'admin') {
+      router.push('/dashboard') 
+    } else {
+      router.push('/map') 
     }
   }, [session, router])
 
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
+    setError(null)
+
+    if (!email.trim() || !password.trim()) {
+      setError('Please fill in both fields.')
+      return
+    }
 
     const result = await signIn('credentials', {
       redirect: false,
@@ -35,12 +48,8 @@ const Login = () => {
     })
 
     if (!result?.ok) {
-      // Handle error
-      console.log('Login failed, no user found')
+      setError('Invalid credentials, please verify them and try again.')
     } else {
-      // Handle successful login
-      console.log('Login successful', email, password)
-      console.log(result)
       router.push('/map')
     }
   }
@@ -58,8 +67,10 @@ const Login = () => {
         <div className="overflow-y: auto flex w-full justify-end md:h-1/2 md:w-full">
           <LoginImage />
         </div>
-        <div className="absolute left-0 top-0">
-          <Logo />
+        <div className="absolute left-0 top-0 z-50">
+          <Link href="/">
+            <Logo />
+          </Link>
         </div>
         <div className="absolute left-0 top-0 hidden md:mt-0 md:block md:w-1/2">
           <TextComponentLogin />
@@ -75,12 +86,22 @@ const Login = () => {
         <div className="md:mt-50 relative block px-5 md:hidden md:w-1/3">
           <Divider />
         </div>
-        <div className="absolute z-10 hidden md:ml-24 md:mt-80 md:block md:w-1/3 lg:ml-52 lg:w-1/4">
-          <LoginForm setEmail={setEmail} setPassword={setPassword} />
+        <div
+          className={`absolute z-10 hidden md:ml-24 ${error ? 'md:mt-[280px]' : 'md:mt-80'} md:block md:w-1/3 lg:ml-52 lg:w-1/4`}
+        >
+          <LoginForm
+            setEmail={setEmail}
+            setPassword={setPassword}
+            error={error}
+          />
         </div>
         {/*small*/}
         <div className="md:mt-50 relative block w-full px-5 md:hidden">
-          <LoginForm setEmail={setEmail} setPassword={setPassword} />
+          <LoginForm
+            setEmail={setEmail}
+            setPassword={setPassword}
+            error={error}
+          />
         </div>
 
         {/*small*/}

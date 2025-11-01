@@ -27,7 +27,7 @@ const EditProfilePictureModal = ({
     setUploading(true)
     const filePath = `user_images/${userEmail}-${Date.now()}`
 
-    const { data, error } = await supabase.storage
+    const { error } = await supabase.storage
       .from('images')
       .upload(filePath, file, { upsert: true })
 
@@ -76,8 +76,14 @@ const EditProfilePictureModal = ({
   }
 
   return (
-    <div className="fixed inset-0 z-[999] !ml-0 flex items-center justify-center bg-black bg-opacity-50">
-      <div className="rounded-md bg-white p-5 shadow-lg">
+    <div
+      className="fixed inset-0 z-[999] !ml-0 flex items-center justify-center bg-black bg-opacity-50"
+      onClick={onClose}
+    >
+      <div
+        className="rounded-md bg-white p-5 shadow-lg dark:bg-[#213343]"
+        onClick={(e) => e.stopPropagation()}
+      >
         <h2 className="text-lg font-semibold">Edit Profile Picture</h2>
         <input
           type="file"
@@ -87,7 +93,7 @@ const EditProfilePictureModal = ({
         />
         <button
           onClick={onClose}
-          className="mt-3 rounded bg-gray-300 px-4 py-2"
+          className="mt-3 rounded bg-gray-300 px-4 py-2 dark:text-black"
         >
           Cancel
         </button>
