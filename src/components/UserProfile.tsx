@@ -164,6 +164,7 @@ const UserProfile = ({
       {isProfileModalOpen && (
         <EditProfilePictureModal
           userEmail={email}
+          currentImage={profileImg}
           onClose={() => setIsProfileModalOpen(false)}
           onUpdate={(newImgUrl) => {
             void updateProfileImage(newImgUrl)
