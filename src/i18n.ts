@@ -116,6 +116,25 @@ const resources = {
                 noAccount: "Don't have an account?",
                 register: "Register"
 
+            },
+            register: {
+                getStarted: "Get Started",
+                subtitle: "Welcome to Visit Tuzla - Let’s create your account",
+                username: "Username",
+                email: "E-mail",
+                password: "Password",
+                confirmPassword: "Re-enter password",
+                errors: {
+                    username: "Username is required",
+                    email: "Email is required",
+                    password: "Password is required",
+                    confirmPassword: "Passwords do not match",
+                    allFieldsMissing: "Please fill in all required fields"
+                },
+                button: "Register",
+                alreadyHaveAccount: "Already have an account?",
+                login: "Login"
+
             }
         },
     },
@@ -233,6 +252,25 @@ const resources = {
                 forgotPassword: "Passwort vergessen?",
                 noAccount: "Sie haben kein Konto?",
                 register: "Registrieren"
+
+            },
+            register: {
+                getStarted: "Los geht’s",
+                subtitle: "Willkommen bei Visit Tuzla – Erstellen Sie Ihr Konto",
+                username: "Benutzername",
+                email: "E-Mail",
+                password: "Passwort",
+                confirmPassword: "Passwort erneut eingeben",
+                errors: {
+                    username: "Benutzername ist erforderlich",
+                    email: "E-Mail ist erforderlich",
+                    password: "Passwort ist erforderlich",
+                    confirmPassword: "Passwörter stimmen nicht überein",
+                    allFieldsMissing: "Bitte füllen Sie alle Pflichtfelder aus"
+                },
+                button: "Registrieren",
+                alreadyHaveAccount: "Hast du bereits ein Konto?",
+                login: "Anmelden"
 
             }
         },
