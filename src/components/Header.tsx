@@ -5,7 +5,6 @@ import UserProfile from './UserProfile'
 import LoginAndRegisterLinks from './LoginRegisterLinks'
 import { ThemeToggle } from './ThemeToggle'
 
-
 interface HeaderProps {
   toggleDropdown: () => void
   isDropdownOpen: boolean
@@ -17,7 +16,7 @@ const Header: React.FC<HeaderProps> = ({ toggleDropdown, isDropdownOpen }) => {
   return (
     <header className="relative flex items-center justify-between bg-white p-4 dark:bg-white/0">
       {/* Logo Section */}
-      <div className="flex cursor-pointer items-center">
+      <div className="z-20 flex cursor-pointer items-center">
         <Link href="/">
           <img
             src="/goaTZ.png"
@@ -28,20 +27,18 @@ const Header: React.FC<HeaderProps> = ({ toggleDropdown, isDropdownOpen }) => {
       </div>
 
       {/* Centered Title */}
-      <Link href="/" className="absolute inset-x-0 hidden lg:block">
-        <h1 className="cursor-pointer text-center text-2xl font-bold">
-          Visit Tuzla
-        </h1>
-      </Link>
+      <div className="absolute inset-x-0 z-10 hidden lg:block">
+        <h1 className="text-center text-2xl font-bold">Visit Tuzla</h1>
+      </div>
 
       {/* Navigation Section */}
-      <nav className="relative flex items-center space-x-4">
+      <nav className="relative z-20 flex items-center space-x-4">
         <div className="z-[50]">
           <ThemeToggle />
         </div>
         <Link
           href="/map"
-          className="text-black-500 cursor-pointer font-semibold hover:underline"
+          className="text-black-500 cursor-pointer font-semibold"
         >
           Map
         </Link>
