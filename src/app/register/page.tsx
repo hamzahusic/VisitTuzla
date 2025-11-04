@@ -183,7 +183,7 @@ const Register = () => {
           <RegisterLink />
         </div>
         {/*small*/}
-        <div className="relative mt-1 block w-full px-5 md:hidden">
+        <div className="relative mt-2 block w-full px-5 md:hidden">
           <RegisterLink />
         </div>
       </div>

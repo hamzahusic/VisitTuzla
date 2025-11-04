@@ -8,6 +8,7 @@ import InformationCardsSection from '../../components/InformationCardsSection'
 import ModalContent from '../../components/ModalContent'
 import EmergencyNumbers from '../../components/EmergencyNumbers'
 import { motion } from 'framer-motion'
+import { useTranslation } from 'react-i18next'
 
 const GetAroundPage: React.FC = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
@@ -32,77 +33,94 @@ const GetAroundPage: React.FC = () => {
     setSelectedCard(null)
   }
 
+
+  const cardKeys: Record<string, string> = {
+    "Getting directions": "gettingDirections",
+    "Basic interaction": "basicInteraction",
+    "Food and drinks": "foodAndDrinks",
+  }
+
+  const { t } = useTranslation()
+
   const getPhrasesForCard = (card: string | null) => {
     switch (card) {
       case 'Getting directions':
         return [
           {
-            phrase: 'Where is supermarket?',
+            phrase: t('phrases.Where is supermarket?'),
             translation: 'Gdje je supermarket?',
             audio: '/supermarket.mp3',
           },
           {
-            phrase: 'Can you help me?',
+            phrase: t('phrases.Can you help me?'),
             translation: 'Možete li mi pomoći?',
             audio: '/can_you_help_me.mp3',
           },
           {
-            phrase: 'Is there a good restaurant around here?',
+            phrase: t('phrases.Is there a good restaurant around here?'),
             translation: 'Gdje ovdje ima dobar restoran?',
             audio: '/dobar_restoran.mp3',
           },
           {
-            phrase: 'Cross the bridge',
+            phrase:  t('phrases.Cross the bridge'),
             translation: 'Pređite most',
             audio: '/predjite_most.mp3',
           },
           {
-            phrase: 'Simply get out at the last stop',
+            phrase: t('phrases.Simply get out at the last stop'),
             translation: 'Vozite se jednostavno do zadnje stanice',
             audio: '/stanice.mp3',
           },
           {
-            phrase: 'Where is the museum?',
+            phrase:  t('phrases.Where is the museum?'),
             translation: 'Gdje je muzej?',
             audio: '/muzej.mp3',
           },
           {
-            phrase: 'Where is the old city?',
+            phrase:  t('phrases.Where is the old city?'),
             translation: 'Gdje je stari grad?',
             audio: '/stari_grad.mp3',
           },
         ]
       case 'Basic interaction':
         return [
-          { phrase: 'Hello', translation: 'Zdravo', audio: '/zdravo.mp3' },
+          { 
+            phrase:  t('phrases.Hello'),
+            translation: 'Zdravo', 
+            audio: '/zdravo.mp3' 
+          },
           {
-            phrase: 'Can one reserve room here?',
+            phrase:  t('phrases.Can one reserve room here?'),
             translation: 'Može li se ovdje rezervisati hotelska soba?',
             audio: '/hotelska_soba.mp3',
           },
           {
-            phrase: 'Excuse me',
+            phrase: t('phrases.Excuse me'),
             translation: 'Izvinite',
             audio: '/izvinite.mp3',
           },
           {
-            phrase: 'Good afternoon',
+            phrase:  t('phrases.Good afternoon'),
             translation: 'Dobro dan',
             audio: '/dan.mp3',
           },
           {
-            phrase: 'Good morning',
+            phrase: t('phrases.Good morning'),
             translation: 'Dobro jutro',
             audio: '/jutro.mp3',
           },
           {
-            phrase: 'Thank you very much',
+            phrase: t('phrases.Thank you very much'),
             translation: 'Mnogo hvala',
             audio: '/mnogo_hvala.mp3',
           },
-          { phrase: 'Please', translation: 'Molim', audio: '/molim.mp3' },
+          { 
+            phrase:  t('phrases.Please'), 
+            translation: 'Molim', 
+            audio: '/molim.mp3' 
+          },
           {
-            phrase: 'Goodbye',
+            phrase: t('phrases.Goodbye'),
             translation: 'Doviđenja',
             audio: '/dovidjenja.mp3',
           },
@@ -110,12 +128,12 @@ const GetAroundPage: React.FC = () => {
       case 'Food and drinks':
         return [
           {
-            phrase: 'Is there a good restaurant around here?',
+            phrase:  t('phrases.Is there a good restaurant around here? (food)'),
             translation: 'Gdje ovdje ima dobar restoran?',
             audio: '/dobar_restoran.mp3',
           },
           {
-            phrase: 'Where is supermarket?',
+            phrase:  t('phrases.Where is supermarket? (food)'),
             translation: 'Gdje je supermarket?',
             audio: '/supermarket.mp3',
           },
@@ -135,17 +153,23 @@ const GetAroundPage: React.FC = () => {
           className="rounded-lg bg-gray-200 px-4 py-2 dark:bg-[#384856]"
           onClick={() => setMobileOverlay('converter')}
         >
-          Currency Converter
+         {t('currencyConverter.title')}
         </button>
         <button
           className="rounded-lg bg-gray-200 px-4 py-2 dark:bg-[#384856]"
           onClick={() => setMobileOverlay('emergency')}
         >
-          Emergency Numbers
+          {t('emergencyNumbers.title')}
         </button>
       </div>
 
-      {/* Fixed: Use mobileOverlay instead of activeMobileSection */}
+{/* 
+    
+    This coused currency converter and emergency numbers to double show up 
+    on mobile, by commenting this div just modal show up is left.
+    
+
+      {/* Fixed: Use mobileOverlay instead of activeMobileSection 
       <div className="mt-4 dark:bg-[#1e293b] md:hidden">
         {mobileOverlay === 'converter' && (
           <div className="rounded-lg bg-white p-4">
@@ -158,6 +182,7 @@ const GetAroundPage: React.FC = () => {
           </div>
         )}
       </div>
+*/}
 
       <main className="mt-8 flex flex-col items-center dark:bg-[#213343] md:flex-row md:justify-between md:gap-4">
         <section className="hidden rounded-lg bg-white p-4 dark:bg-[#213343] dark:text-white md:block md:w-1/6">
@@ -199,9 +224,10 @@ const GetAroundPage: React.FC = () => {
         </div>
       )}
 
+
       {isModalOpen && selectedCard && (
         <ModalContent
-          selectedCard={selectedCard}
+          selectedCard={cardKeys[selectedCard] ?? null}
           closeModal={closeModal}
           phrases={getPhrasesForCard(selectedCard)}
         />

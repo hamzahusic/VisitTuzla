@@ -135,7 +135,62 @@ const resources = {
                 alreadyHaveAccount: "Already have an account?",
                 login: "Login"
 
-            }
+            },
+            navigation: {
+                map: "Map"
+            },
+            phrases: {
+                // Getting directions
+                "Where is supermarket?": "Where is the supermarket?",
+                "Can you help me?": "Can you help me?",
+                "Is there a good restaurant around here?": "Is there a good restaurant around here?",
+                "Cross the bridge": "Cross the bridge",
+                "Simply get out at the last stop": "Simply get out at the last stop",
+                "Where is the museum?": "Where is the museum?",
+                "Where is the old city?": "Where is the old city?",
+
+                // Basic interaction
+                "Hello": "Hello",
+                "Can one reserve room here?": "Can one reserve a room here?",
+                "Excuse me": "Excuse me",
+                "Good afternoon": "Good afternoon",
+                "Good morning": "Good morning",
+                "Thank you very much": "Thank you very much",
+                "Please": "Please",
+                "Goodbye": "Goodbye",
+
+                // Food and drinks
+                "Is there a good restaurant around here? (food)": "Is there a good restaurant around here?",
+                "Where is supermarket? (food)": "Where is the supermarket?",
+            },
+            currencyConverter: {
+                title: "Currency Converter",
+                to: "To",
+                convertButton: "Convert",
+                invalidAmount: "Please enter a valid amount and select a currency."
+            },
+            emergencyNumbers: {
+                title: "Emergency Numbers",
+                police: "Police station",
+                fire: "Fire department",
+                ambulance: "Ambulance",
+                towing: "Towing service",
+                phoneAlt: "Phone Icon"
+            },
+            cards: {
+                gettingDirections: {
+                    title: "Getting directions",
+                    description: "Learn how to navigate Tuzla with ease using public transport, walking routes, and local tips for finding your way around the city."
+                },
+                basicInteraction: {
+                    title: "Basic interaction",
+                    description: "Master essential Bosnian phrases and cultural etiquette to communicate effectively with locals during your visit."
+                },
+                foodAndDrinks: {
+                    title: "Food and drinks",
+                    description: "Discover traditional Bosnian cuisine, popular local dishes, and must-visit spots to enjoy authentic flavors in Tuzla."
+                }
+            },  
         },
     },
 
@@ -272,6 +327,61 @@ const resources = {
                 alreadyHaveAccount: "Hast du bereits ein Konto?",
                 login: "Anmelden"
 
+            },
+            navigation: {
+                map: "Karte"
+            },
+            phrases: {
+                // Getting directions
+                "Where is supermarket?": "Wo ist der Supermarkt?",
+                "Can you help me?": "Können Sie mir helfen?",
+                "Is there a good restaurant around here?": "Gibt es hier in der Nähe ein gutes Restaurant?",
+                "Cross the bridge": "Überqueren Sie die Brücke",
+                "Simply get out at the last stop": "Steigen Sie einfach an der letzten Haltestelle aus",
+                "Where is the museum?": "Wo ist das Museum?",
+                "Where is the old city?": "Wo ist die Altstadt?",
+
+                // Basic interaction
+                "Hello": "Hallo",
+                "Can one reserve room here?": "Kann man hier ein Zimmer reservieren?",
+                "Excuse me": "Entschuldigung",
+                "Good afternoon": "Guten Tag",
+                "Good morning": "Guten Morgen",
+                "Thank you very much": "Vielen Dank",
+                "Please": "Bitte",
+                "Goodbye": "Auf Wiedersehen",
+
+                // Food and drinks
+                "Is there a good restaurant around here? (food)": "Gibt es hier in der Nähe ein gutes Restaurant?",
+                "Where is supermarket? (food)": "Wo ist der Supermarkt?",
+            },
+            currencyConverter: {
+                title: "Währungsrechner",
+                to: "Zu",
+                convertButton: "Konvertieren",
+                invalidAmount: "Bitte geben Sie einen gültigen Betrag ein und wählen Sie eine Währung."
+            },
+            emergencyNumbers: {
+                title: "Notrufnummern",
+                police: "Polizeistation",
+                fire: "Feuerwehr",
+                ambulance: "Krankenwagen",
+                towing: "Abschleppdienst",
+                phoneAlt: "Telefon Symbol"
+            },  
+            cards: {
+                gettingDirections: {
+                    title: "Wegbeschreibung",
+                    description: "Erfahren Sie, wie Sie sich in Tuzla mit öffentlichen Verkehrsmitteln, Fußwegen und lokalen Tipps leicht zurechtfinden."
+                },
+                basicInteraction: {
+                    title: "Grundlegende Interaktion",
+                    description: "Beherrschen Sie wichtige bosnische Redewendungen und kulturelle Etikette, um effektiv mit Einheimischen während Ihres Besuchs zu kommunizieren."
+                },
+                foodAndDrinks: {
+                    title: "Essen und Trinken",
+                    description: "Entdecken Sie die traditionelle bosnische Küche, beliebte lokale Gerichte und Orte, um authentische Aromen in Tuzla zu genießen."
+                }
             }
         },
     },

@@ -4,6 +4,8 @@ import { signOut, useSession } from 'next-auth/react'
 import UserProfile from './UserProfile'
 import LoginAndRegisterLinks from './LoginRegisterLinks'
 import { ThemeToggle } from './ThemeToggle'
+import { Languages } from './LanguageOptions'
+import { useTranslation } from 'react-i18next'
 
 
 interface HeaderProps {
@@ -13,6 +15,9 @@ interface HeaderProps {
 
 const Header: React.FC<HeaderProps> = ({ toggleDropdown, isDropdownOpen }) => {
   const { data: session } = useSession()
+
+  const { t } = useTranslation()
+
 
   return (
     <header className="relative flex items-center justify-between bg-white p-4 dark:bg-white/0">
@@ -36,15 +41,16 @@ const Header: React.FC<HeaderProps> = ({ toggleDropdown, isDropdownOpen }) => {
 
       {/* Navigation Section */}
       <nav className="relative flex items-center space-x-4">
-        <div className="z-[50]">
+        <div className="flex items-center z-[50] gap-0">
           <ThemeToggle />
+          <Languages />
         </div>
         <Link
           href="/map"
           className="text-black-500 cursor-pointer font-semibold hover:underline"
         >
-          Map
-        </Link>
+          {t('navigation.map')}
+         </Link>
 
         {/* Profile Section */}
         {session ? (
