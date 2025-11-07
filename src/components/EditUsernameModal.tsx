@@ -5,6 +5,7 @@ import type React from 'react'
 import { useState, useEffect } from 'react'
 import { createClient } from '../utils/supabase/client'
 import { X, Loader2 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 const supabase = createClient()
 
@@ -26,6 +27,9 @@ const EditUsernameModal = ({
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
+  const { t } = useTranslation()
+
+
   useEffect(() => {
     const nameParts = currentName.split(' ')
     if (nameParts.length > 0) {
@@ -38,7 +42,7 @@ const EditUsernameModal = ({
     e.preventDefault()
 
     if (!firstName.trim()) {
-      setError('First name is required')
+      setError(t('profile.firstNameRequired'))
       return
     }
 
@@ -74,6 +78,8 @@ const EditUsernameModal = ({
     }
   }
 
+
+
   return (
     <div
       className="fixed inset-0 z-[999] !ml-0 flex items-center justify-center bg-black bg-opacity-50 p-[1rem]"
@@ -85,7 +91,7 @@ const EditUsernameModal = ({
       >
         <div className="mb-6 flex items-center justify-between dark:bg-[#213343]">
           <h2 className="text-lg font-semibold dark:text-white">
-            Edit Username
+            {t('profile.editUsername')}
           </h2>
           <button
             onClick={onClose}
@@ -104,7 +110,7 @@ const EditUsernameModal = ({
                 htmlFor="firstName"
                 className="mb-1 block text-sm font-medium text-gray-700 dark:text-white"
               >
-                First Name
+                {t('profile.firstName')}
               </label>
               <input
                 id="firstName"
@@ -112,7 +118,7 @@ const EditUsernameModal = ({
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
                 className="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700"
-                placeholder="Enter your first name"
+                placeholder={t('profile.enterFirstName')}
                 disabled={isSubmitting}
               />
             </div>
@@ -122,7 +128,7 @@ const EditUsernameModal = ({
                 htmlFor="lastName"
                 className="mb-1 block text-sm font-medium text-gray-700 dark:text-white"
               >
-                Last Name
+                {t('profile.lastName')}
               </label>
               <input
                 id="lastName"
@@ -130,7 +136,7 @@ const EditUsernameModal = ({
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
                 className="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700"
-                placeholder="Enter your last name"
+                placeholder={t('profile.enterLastName')}
                 disabled={isSubmitting}
               />
             </div>
@@ -147,7 +153,7 @@ const EditUsernameModal = ({
                 isSubmitting ? 'cursor-not-allowed opacity-50' : ''
               }`}
             >
-              Cancel
+              {t('profile.cancel')}
             </button>
 
             <button
@@ -160,7 +166,7 @@ const EditUsernameModal = ({
               {isSubmitting ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Saving...
+                  {t('profile.saveChanges')}
                 </>
               ) : (
                 'Save Changes'

@@ -18,24 +18,28 @@ import {
 import { NavUser } from './NavUser'
 import Image from 'next/image'
 import Link from 'next/link'
+import { useTranslation } from 'react-i18next'
 
 export function AppSidebar() {
+  const { t } = useTranslation()
   const { data: session } = useSession()
 
   if (!session?.user) return null 
 
   const items = [
     {
-      title: 'Establishments',
+      title: t('establishments'),
       url: '/dashboard',
       icon: Home,
     },
     {
-      title: 'Add Establishment',
+      title:  t('add_establishment'),
       url: '/dashboard/add',
       icon: Inbox,
     },
   ]
+
+
 
   return (
     <Sidebar collapsible="icon">
@@ -63,7 +67,7 @@ export function AppSidebar() {
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Platform options</SidebarGroupLabel>
+          <SidebarGroupLabel>{t('platform_options')}</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {items.map((item) => (

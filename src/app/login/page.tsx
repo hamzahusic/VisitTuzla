@@ -12,12 +12,15 @@ import LoginLink from '@/components/textLinkRegister'
 import { signIn, useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import { useTranslation } from 'react-i18next'
 
 const Login = () => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
   const router = useRouter()
+
+  const { t } = useTranslation()
 
   const { data: session, status } = useSession()
 
@@ -37,7 +40,7 @@ const Login = () => {
     setError(null)
 
     if (!email.trim() || !password.trim()) {
-      setError('Please fill in both fields.')
+      setError(t('login.fillFields'))
       return
     }
 
@@ -48,7 +51,7 @@ const Login = () => {
     })
 
     if (!result?.ok) {
-      setError('Invalid credentials, please verify them and try again.')
+      setError(t('login.invalidCredentials'))
     } else {
       router.push('/map')
     }
@@ -57,6 +60,8 @@ const Login = () => {
   if (status === 'loading') {
     return <div>Loading...</div>
   }
+
+
 
   return !session ? (
     <div className="overflow-y: auto flex h-screen flex-col">
@@ -118,7 +123,7 @@ const Login = () => {
       </div>
     </div>
   ) : (
-    <div>You are already logged in</div>
+    <div>{t('login.alreadyLogged')}</div>
   )
 }
 

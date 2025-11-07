@@ -9,7 +9,7 @@ type PlaceProps = {
 const Place = ({ icon, description, active }: PlaceProps) => {
   return (
     <div
-      className={`max-w-[146px] rounded-[20px] ${active ? 'border-[3px] border-black' : 'border border-black/50'} cursor-pointer px-[30px] pb-[14px] pt-5 text-center dark:border-white/50 dark:bg-white/10`}
+      className={` flex flex-col items-center justify-center max-w-[146px] rounded-[20px] ${active ? 'border-[3px] border-black' : 'border border-black/50'} cursor-pointer px-[30px] pb-[14px] pt-5 text-center dark:border-white/50 dark:bg-white/10`}
     >
       <Image src={icon} width={85} height={85} alt="Place icon" />
       <p>{description}</p>

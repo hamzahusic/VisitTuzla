@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 
 interface ExchangeRatesResponse {
   rates: Record<string, number>
@@ -9,6 +10,8 @@ const CurrencyConverter: React.FC = () => {
   const [amount, setAmount] = useState('')
   const [convertedValue, setConvertedValue] = useState('')
   const [exchangeRates, setExchangeRates] = useState<Record<string, number>>({})
+
+  const { t } = useTranslation()
 
   useEffect(() => {
     const fetchExchangeRates = async () => {
@@ -51,7 +54,9 @@ const CurrencyConverter: React.FC = () => {
 
   return (
     <div className="text-black dark:bg-[#213343] dark:text-white">
-      <h3 className="mb-4 text-xl font-semibold">Currency Converter</h3>
+      <h3 className="mb-4 text-xl font-semibold">
+        {t('currencyConverter.title')}
+      </h3>
       <div className="flex items-center rounded border border-black bg-white dark:border-gray-600 dark:bg-white/10">
         <div
           contentEditable
@@ -107,7 +112,7 @@ const CurrencyConverter: React.FC = () => {
 
       <input
         type="text"
-        placeholder="To"
+        placeholder={t('currencyConverter.to')}
         value={`${convertedValue} BAM`}
         readOnly
         className="mt-2 w-full rounded border border-gray-300 bg-gray-100 p-3 text-right text-black dark:border-gray-600 dark:bg-white/10 dark:text-white"
@@ -116,7 +121,7 @@ const CurrencyConverter: React.FC = () => {
         onClick={handleConvert}
         className="mt-4 w-full rounded bg-black py-3 text-white hover:bg-gray-800"
       >
-        Convert
+        {t('currencyConverter.convertButton')}
       </button>
     </div>
   )

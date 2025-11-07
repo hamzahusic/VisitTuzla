@@ -1,5 +1,6 @@
 import React from 'react'
 import InformationCard from './InformationCard'
+import { useTranslation } from 'react-i18next'
 
 interface InformationCardsSectionProps {
   handleCardClick: (id: string) => void
@@ -8,23 +9,26 @@ interface InformationCardsSectionProps {
 const InformationCardsSection: React.FC<InformationCardsSectionProps> = ({
   handleCardClick,
 }) => {
+
+  const { t } = useTranslation()
+
   return (
     <div className="grid w-full grid-cols-1 gap-4">
       <InformationCard
-        title="Getting directions"
-        description="Learn how to navigate Tuzla with ease using public transport, walking routes, and local tips for finding your way around the city."
+        title={t('cards.gettingDirections.title')}
+        description={t('cards.gettingDirections.description')}
         iconSrc="/directions-icon.png"
         onClick={() => handleCardClick('Getting directions')}
       />
       <InformationCard
-        title="Basic interaction"
-        description="Master essential Bosnian phrases and cultural etiquette to communicate effectively with locals during your visit."
+        title={t('cards.basicInteraction.title')}
+        description={t('cards.basicInteraction.description')}
         iconSrc="/interaction-icon.png"
         onClick={() => handleCardClick('Basic interaction')}
       />
       <InformationCard
-        title="Food and drinks"
-        description="Discover traditional Bosnian cuisine, popular local dishes, and must-visit spots to enjoy authentic flavors in Tuzla."
+        title={t('cards.foodAndDrinks.title')}
+        description={t('cards.foodAndDrinks.description')}
         iconSrc="/food-icon.png"
         onClick={() => handleCardClick('Food and drinks')}
       />

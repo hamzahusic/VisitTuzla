@@ -2,21 +2,37 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { Globe, MapPin } from 'lucide-react'
-import { useState } from 'react'
+import { MapPin } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
+import { useLanguage } from '@/context/LanguageContext'
+
 import WelcomeImage from '@/assets/welcome_image.jpg'
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { useTranslation } from 'react-i18next'
 
 const Welcome = () => {
-  const [selectedLanguage, setSelectedLanguage] = useState('English')
-  const languages = ['English', 'Bosnian', 'German']
+  const { language, setLanguage } = useLanguage()
+  const languages = [
+    { name: 'english', label: 'English', icon: '/uk_flag_icon.png' },
+    { name: 'german', label: 'German', icon: '/german_flag_icon.png' },
+  ]
+
+
+  const [menuOpen, setMenuOpen] = useState(false)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+  const [coords, setCoords] = useState({ top: 0, left: 0 })
+
+  useEffect(() => {
+    if (menuOpen && buttonRef.current) {
+      const rect = buttonRef.current.getBoundingClientRect()
+      setCoords({ top: rect.bottom + window.scrollY + 4, left: rect.left })
+    }
+  }, [menuOpen])
+
+  const selectedLang = languages.find((l) => l.name === language)
+
+  const { t } = useTranslation();
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden">
@@ -59,30 +75,57 @@ const Welcome = () => {
 
           {/* Language Selector and Get Around Button */}
           <div className="flex items-center gap-2 sm:gap-4">
-            <div className="flex items-center gap-2 rounded-full bg-white/10 px-3 py-2 backdrop-blur-sm sm:gap-3 sm:px-4">
-              <Globe className="h-4 w-4 text-white sm:h-5 sm:w-5" />
-              <Select
-                value={selectedLanguage}
-                onValueChange={setSelectedLanguage}
+            <div className="flex items-center gap-2 rounded-full bg-white/10 px-4 py-4 backdrop-blur-sm sm:gap-3 sm:px-4">
+              <button
+                ref={buttonRef}
+                onClick={() => setMenuOpen(!menuOpen)}
+                className="flex items-center gap-2 text-white"
               >
-                <SelectTrigger className="border-none bg-transparent text-sm text-white shadow-none focus:ring-0 sm:text-base">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {languages.map((lang) => (
-                    <SelectItem key={lang} value={lang}>
-                      {lang}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+                {selectedLang && (
+                  <>
+                    <img
+                      src={selectedLang.icon}
+                      alt={selectedLang.label}
+                      className="w-5 h-5 object-contain"
+                    />
+                    <span>{selectedLang.label}</span>
+                  </>
+                )}
+              </button>
+
+              {menuOpen &&
+                createPortal(
+                  <div
+                    style={{ top: coords.top, left: coords.left }}
+                    className="fixed z-[3000] w-36 rounded-md border border-[rgba(0,0,0,0.1)] bg-white shadow-lg dark:bg-[#213343] "
+                  >
+                    {languages.map((lang) => (
+                      <button
+                        key={lang.name}
+                        onClick={() => {
+                          setLanguage(lang.name as 'english' | 'german')
+                          setMenuOpen(false)
+                        }}
+                        className="flex items-center gap-2 px-4 py-2 w-full hover:bg-gray-100 dark:hover:bg-gray-600"
+                      >
+                        <img
+                          src={lang.icon}
+                          alt={lang.label}
+                          className="w-5 h-5"
+                        />
+                        <span>{lang.label}</span>
+                      </button>
+                    ))}
+                  </div>,
+                  document.body
+                )}
             </div>
 
             <Link
               href={'/get-around'}
               className="rounded-full bg-white px-3 py-[15px] text-sm text-black hover:bg-white/90 sm:px-4 sm:py-[13px] sm:text-base"
             >
-              Get Around
+                {t("getAround")}
             </Link>
           </div>
         </header>
@@ -90,15 +133,11 @@ const Welcome = () => {
         <main className="flex flex-1 flex-col items-center justify-center px-4 py-8 sm:py-12">
           <div className="mx-auto max-w-4xl px-2 text-center">
             <h1 className="mb-8 text-balance text-5xl font-extrabold leading-tight text-white sm:mb-6 md:text-5xl lg:text-7xl">
-              The best place to learn and find out about{' '}
-              <span className="text-white/90">Tuzla</span>
+              {t("headline")} {' '}
             </h1>
 
             <p className="mx-auto max-w-2xl text-pretty text-base leading-relaxed text-white/80 sm:text-lg md:text-xl">
-              Explore the heart of Tuzla, a city rich in history, culture, and
-              natural beauty. Visit Tuzla is here to make your visit
-              unforgettable by guiding you to the best attractions and helping
-              you navigate with ease using interactive maps.
+              {t("description")}
             </p>
           </div>
 
@@ -110,7 +149,7 @@ const Welcome = () => {
                   size="lg"
                   className="w-full rounded-full bg-white px-6 py-3 text-base font-semibold text-black hover:bg-white/90 sm:px-8 sm:text-lg"
                 >
-                  Get Started
+                  {t("getStarted")}
                 </Button>
               </Link>
 
@@ -120,7 +159,7 @@ const Welcome = () => {
                   variant="outline"
                   className="w-full rounded-full border-white/30 bg-white/10 px-6 py-3 text-base font-semibold text-white backdrop-blur-sm hover:bg-white/20 sm:px-8 sm:text-lg"
                 >
-                  Sign In
+                  {t("signIn")}
                 </Button>
               </Link>
             </div>
@@ -133,7 +172,7 @@ const Welcome = () => {
               >
                 <MapPin className="h-4 w-4 transition-transform" />
                 <span className="text-sm sm:text-base">
-                  Explore Interactive Map
+                  {t("exploreMap")}
                 </span>
               </Button>
             </Link>
