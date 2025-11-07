@@ -3,7 +3,6 @@ import { useTranslation } from "react-i18next"
 
 const EmergencyNumbers = () => {
 
-
 const { t } = useTranslation()
 
 const emergencyNumbers = [

@@ -30,6 +30,7 @@ import {
 } from 'lucide-react'
 import { type Establishment } from '@/types/types'
 import { createClient } from '@/utils/supabase/client'
+import { useTranslation } from 'react-i18next'
 
 const ITEMS_PER_PAGE = 6
 
@@ -163,12 +164,14 @@ export function EstablishmentsAdminPage() {
     endIndex
   )
 
+  const { t } = useTranslation()
+  
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="mb-8">
-        <h1 className="mb-2 text-3xl font-bold">Establishments</h1>
+        <h1 className="mb-2 text-3xl font-bold">{t('admin.establishments')}</h1>
         <p className="text-muted-foreground">
-          Discover amazing places in your area
+          {t('admin.discover_places')}
         </p>
       </div>
 
@@ -176,7 +179,7 @@ export function EstablishmentsAdminPage() {
       <div className="relative mb-8">
         <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 transform text-muted-foreground" />
         <Input
-          placeholder="Search establishments by name..."
+          placeholder={t('admin.search_placeholder')}
           value={searchTerm}
           onChange={(e) => handleSearchChange(e.target.value)}
           className="pl-10"
@@ -186,9 +189,11 @@ export function EstablishmentsAdminPage() {
       {/* Results Info */}
       <div className="mb-6">
         <p className="text-sm text-muted-foreground">
-          Showing {currentEstablishments.length} of{' '}
-          {filteredEstablishments.length} establishments
-          {searchTerm && ` for "${searchTerm}"`}
+         {t('admin.showing_results', {
+            current: currentEstablishments.length,
+            total: filteredEstablishments.length,
+            term: searchTerm ? t('admin.for_term', { term: searchTerm }) : ''
+          })}
         </p>
       </div>
 
@@ -236,23 +241,21 @@ export function EstablishmentsAdminPage() {
                     <AlertDialogContent>
                       <AlertDialogHeader>
                         <AlertDialogTitle>
-                          Delete Establishment
+                          {t('admin.delete_establishment')}
                         </AlertDialogTitle>
                         <AlertDialogDescription>
-                          Are you sure you want to delete &quot;
-                          {establishment.name}&quot;? This action cannot be
-                          undone.
+                          {t('admin.delete_confirmation', { name: establishment.name })}
                         </AlertDialogDescription>
                       </AlertDialogHeader>
                       <AlertDialogFooter>
-                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                        <AlertDialogCancel>{t('admin.cancel')}</AlertDialogCancel>
                         <AlertDialogAction
                           onClick={() =>
                             handleDelete(establishment.id, establishment.name)
                           }
                           className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                         >
-                          Delete
+                           {t('admin.delete')}
                         </AlertDialogAction>
                       </AlertDialogFooter>
                     </AlertDialogContent>
@@ -290,7 +293,7 @@ export function EstablishmentsAdminPage() {
                 <div className="flex items-center gap-2 text-sm font-medium">
                   <DollarSign className="h-4 w-4 shrink-0" />
                   <span>
-                    Avg. ${establishment.average_price?.toFixed(2) ?? ''}
+                    {t('admin.average_price')}: ${establishment.average_price?.toFixed(2) ?? ''}
                   </span>
                 </div>
               </CardContent>
@@ -299,7 +302,7 @@ export function EstablishmentsAdminPage() {
         </div>
       ) : !isLoading && currentEstablishments.length === 0 ? (
         <div className="py-12 text-center">
-          <p className="text-muted-foreground">No establishments found.</p>
+          <p className="text-muted-foreground">{t('admin.no_results')}</p>
         </div>
       ) : null}
 
@@ -313,7 +316,7 @@ export function EstablishmentsAdminPage() {
             disabled={currentPage === 1}
           >
             <ChevronLeft className="h-4 w-4" />
-            Previous
+            {t('admin.previous')}
           </Button>
 
           <div className="flex items-center gap-1">
@@ -342,7 +345,7 @@ export function EstablishmentsAdminPage() {
             }
             disabled={currentPage === totalPages}
           >
-            Next
+             {t('admin.next')}
             <ChevronRight className="h-4 w-4" />
           </Button>
         </div>

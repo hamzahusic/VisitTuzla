@@ -3,6 +3,7 @@
 import { type FormEvent, useState } from 'react'
 import SendButton from './sendButton'
 import { createClient } from '@/utils/supabase/client'
+import { useTranslation } from 'react-i18next'
 
 const ForgotForm = () => {
   const [email, setEmail] = useState<string>('')
@@ -50,10 +51,13 @@ const ForgotForm = () => {
     }
   }
 
+  const { t } = useTranslation()
+
+
   return !isPasswordSent ? (
     <form className="w-full space-y-2" onSubmit={handlePasswordReset}>
       <div>
-        <label htmlFor="email">E-mail</label>
+        <label htmlFor="email">{t('email_label')}</label>
         <input
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -62,12 +66,12 @@ const ForgotForm = () => {
           id="email"
           className="w-full rounded-2xl border border-gray-300 p-2 dark:border-gray-600 dark:bg-white/10 dark:text-white dark:placeholder:text-gray-300"
         />
-        <SendButton content="Send to email" />
+        <SendButton content={t('send_to_email')} />
       </div>
     </form>
   ) : (
     <h1 className="font-gray-200 rounded-md bg-white px-4 py-2 text-2xl dark:bg-[#213343]">
-      Password reset link was sent to {email ?? ''}!
+      {t('password_reset_sent', { email })}    
     </h1>
   )
 }

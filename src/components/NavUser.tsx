@@ -25,6 +25,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar"
 import { signOut } from "next-auth/react"
+import { useTranslation } from "react-i18next"
 
 export function NavUser({
   user,
@@ -36,6 +37,9 @@ export function NavUser({
   }
 }) {
   const { isMobile } = useSidebar()
+    
+  const { t } = useTranslation()
+
 
   return (
     <SidebarMenu>
@@ -78,7 +82,7 @@ export function NavUser({
             <DropdownMenuSeparator />
             <DropdownMenuItem className=" cursor-pointer" onClick={() => signOut({ callbackUrl: '/' })}>
               <LogOut />
-              Log out
+               {t('log_out')}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
