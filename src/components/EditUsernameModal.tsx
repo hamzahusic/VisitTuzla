@@ -76,7 +76,7 @@ const EditUsernameModal = ({
 
   return (
     <div
-      className="fixed inset-0 z-[999] !ml-0 flex items-center justify-center bg-black bg-opacity-50"
+      className="fixed inset-0 z-[999] !ml-0 flex items-center justify-center bg-black bg-opacity-50 p-[1rem]"
       onClick={onClose}
     >
       <div
