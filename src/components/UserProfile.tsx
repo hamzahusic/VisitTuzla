@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { useState } from 'react'
 import EditProfilePictureModal from './EditProfilePictureModal'
 import EditUsernameModal from './EditUsernameModal'
+import { useSession } from 'next-auth/react'
+import { useLocationContext } from './LocationContext'
 import { useTranslation } from 'react-i18next'
 
 interface UserData {
@@ -25,8 +27,16 @@ const UserProfile = ({
 }: UserData) => {
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false)
   const [isUsernameModalOpen, setIsUsernameModalOpen] = useState(false)
-  const [profileImg, setProfileImg] = useState(img)
-  const [userName, setUserName] = useState(name)
+
+  const { data: session, update } = useSession()
+  const { location } = useLocationContext()
+
+  // Use session data as source of truth
+  const profileImg = session?.user?.img ?? img
+  const userName =
+    session?.user?.first_name && session?.user?.last_name
+      ? `${session.user.first_name} ${session.user.last_name}`.trim()
+      : name
 
   const default_img: string[] = userName.split(' ')
   const img_initials =
@@ -36,6 +46,33 @@ const UserProfile = ({
 
   const { t } = useTranslation()
   
+  const updateProfileImage = async (newImgUrl: string) => {
+    try {
+      await update({
+        user: {
+          ...session?.user,
+          img: newImgUrl,
+        },
+      })
+    } catch (error) {
+      console.error('Failed to update profile image:', error)
+    }
+  }
+
+  const updateUsername = async (newName: string) => {
+    try {
+      await update({
+        user: {
+          ...session?.user,
+          first_name: newName.split(' ')[0] ?? '',
+          last_name: newName.split(' ').slice(1).join(' ') ?? '',
+        },
+      })
+    } catch (error) {
+      console.error('Failed to update username:', error)
+    }
+  }
+
   return (
     <div className="hide-on-focus relative flex cursor-pointer items-center space-x-2 dark:bg-[#213343]">
       {profileImg ? (
@@ -87,7 +124,10 @@ const UserProfile = ({
           <ul className="space-y-1">
             <li>
               <button
-                onClick={() => setIsProfileModalOpen(true)}
+                onClick={() => {
+                  setIsProfileModalOpen(true)
+                  toggleDropdown()
+                }}
                 className="block w-full px-4 py-2 text-left hover:bg-gray-100 dark:hover:bg-slate-900"
               >
                 {t('profile.editProfilePicture')}
@@ -95,49 +135,40 @@ const UserProfile = ({
             </li>
             <li>
               <button
-                onClick={() => setIsUsernameModalOpen(true)}
+                onClick={() => {
+                  setIsUsernameModalOpen(true)
+                  toggleDropdown()
+                }}
                 className="block w-full px-4 py-2 text-left hover:bg-gray-100 dark:hover:bg-slate-900"
               >
                 {t('profile.editUsername')}
               </button>
             </li>
-            {/* <hr className="mx-4 my-2 border-gray-300" />
-            <li>
-              <Link
-                href="#"
-                className="block cursor-pointer px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-900"
-              >
-                Change account
-              </Link>
-            </li> */}
-            {/* 
-            <li>
-               <Link
-                href="#"
-                className="block cursor-pointer px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-900"
-              >
-                BIH/EN
-              </Link>
-            </li>
+
+            {!location ? (
+              <li>
+                <button
+                  onClick={() => {
+                    window.location.href = '/map'
+                  }}
+                  className="block w-full px-4 py-2 text-left hover:bg-gray-100 dark:hover:bg-slate-900"
+                >
+                  {t('profile.enableLocation')}
+                </button>
+              </li>
+            ) : null}
+
             <hr className="mx-4 my-2 border-gray-300" />
-            <li>
+
+            <li className="sm:hidden">
               <Link
-                href="#"
-                className="block cursor-pointer px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-900"
+                href="/get-around"
+                className="block cursor-pointer px-4 py-2 font-bold hover:bg-gray-100 dark:hover:bg-slate-900"
               >
-                Dark mode
+                Get Arround
               </Link>
             </li>
-            */}
-            <li>
-              <Link
-                href="#"
-                className="block cursor-pointer px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-900"
-              >
-                 {t('profile.enableLocation')}
-              </Link>
-            </li>
-            <hr className="mx-4 my-2 border-gray-300" />
+
             <li>
               <button
                 onClick={() => signOut()}
@@ -146,6 +177,8 @@ const UserProfile = ({
                 {t('profile.signOut')}
               </button>
             </li>
+            <hr className="mx-4 my-2 border-gray-300" />
+
             <li>
               <Link
                 href="#"
@@ -161,8 +194,11 @@ const UserProfile = ({
       {isProfileModalOpen && (
         <EditProfilePictureModal
           userEmail={email}
+          currentImage={profileImg}
           onClose={() => setIsProfileModalOpen(false)}
-          onUpdate={(newImgUrl) => setProfileImg(newImgUrl)}
+          onUpdate={(newImgUrl) => {
+            void updateProfileImage(newImgUrl)
+          }}
         />
       )}
 
@@ -171,7 +207,9 @@ const UserProfile = ({
           userEmail={email}
           currentName={userName}
           onClose={() => setIsUsernameModalOpen(false)}
-          onUpdate={(newName) => setUserName(newName)}
+          onUpdate={(newName) => {
+            void updateUsername(newName)
+          }}
         />
       )}
     </div>
