@@ -53,11 +53,11 @@ const CurrencyConverter: React.FC = () => {
   }
 
   return (
-    <div className="text-black dark:bg-[#213343] dark:text-white">
-      <h3 className="mb-4 text-xl font-semibold">
+    <div className="w-full text-black dark:bg-[#213343] dark:text-white">
+      <h3 className="mb-4 text-lg font-semibold sm:text-xl">
         {t('currencyConverter.title')}
       </h3>
-      <div className="flex items-center rounded border border-black bg-white dark:border-gray-600 dark:bg-white/10">
+      <div className="flex flex-col items-stretch rounded border border-black bg-white dark:border-gray-600 dark:bg-white/10 sm:flex-row sm:items-center">
         <div
           contentEditable
           suppressContentEditableWarning
@@ -68,13 +68,10 @@ const CurrencyConverter: React.FC = () => {
           }}
           onInput={(e) => {
             const value = (e.target as HTMLDivElement).textContent ?? ''
-            // Allow only numbers and decimal point during input
             if (/^\d*\.?\d*$/.test(value)) {
               setAmount(value)
             } else {
-              // Reset to previous valid value
               ;(e.target as HTMLDivElement).textContent = amount
-              // Move cursor to end
               const selection = window.getSelection()
               const range = document.createRange()
               range.selectNodeContents(e.target as HTMLDivElement)
@@ -86,21 +83,20 @@ const CurrencyConverter: React.FC = () => {
           onPaste={(e) => {
             e.preventDefault()
             const pastedText = e.clipboardData.getData('text/plain')
-            // Only allow paste if it's a valid number
             if (/^\d*\.?\d*$/.test(pastedText)) {
               document.execCommand('insertText', false, pastedText)
             }
           }}
-          className="flex-grow p-3 text-right text-black dark:text-white"
+          className="min-h-[48px] flex-grow p-3 text-right text-black dark:text-white"
           style={{
-            minWidth: '100px',
+            minWidth: '80px',
             outline: 'none',
           }}
         ></div>
         <select
           value={fromCurrency}
           onChange={(e) => setFromCurrency(e.target.value)}
-          className="w-1/3 rounded-r p-3 text-black dark:bg-[#213343] dark:text-white"
+          className="w-full rounded-r border-t border-black p-3 text-black dark:border-gray-600 dark:bg-[#213343] dark:text-white sm:w-auto sm:min-w-[80px] sm:border-l sm:border-t-0"
         >
           {Object.keys(exchangeRates).map((currency) => (
             <option key={currency} value={currency}>
