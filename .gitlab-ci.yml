@@ -63,7 +63,7 @@ deploy_dev:
 
 cypress_test_run:
   stage: cypress_test
-  image: cypress/included:15.2.0
+  image: cypress/included:15.5.0
   needs:
     - deploy_dev
   only:
