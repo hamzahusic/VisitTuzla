@@ -173,7 +173,7 @@ const MapFilterDesktop = () => {
                 <div onClick={() => handleTypeSelect('airport')}>
                   <Place
                     icon={airportIcon}
-                    description={t('airport')}
+                    description={t('airport.airport')}
                     active={selectedType === 'airport'}
                   />
                 </div>
