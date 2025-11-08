@@ -122,6 +122,22 @@ const UserProfile = ({
           </div>
           <hr className="mx-4 mb-2 border-gray-300" />
           <ul className="space-y-1">
+
+
+             {session?.user?.role === 'admin' && (
+              <li>
+                <Link
+                  href="/dashboard"
+                  className="block w-full px-4 py-2 text-left font-bold text-blue-600 hover:bg-gray-100 dark:hover:bg-slate-900"
+                >
+                  {t('profile.adminDashboard')}
+                </Link>
+              </li>
+            )}
+
+            <hr className="mx-4 my-2 border-gray-300" />
+
+
             <li>
               <button
                 onClick={() => {
@@ -158,8 +174,13 @@ const UserProfile = ({
               </li>
             ) : null}
 
+
+           
+
+
             <hr className="mx-4 my-2 border-gray-300" />
 
+        {/* 
             <li className="sm:hidden">
               <Link
                 href="/get-around"
@@ -168,6 +189,7 @@ const UserProfile = ({
                 Get Arround
               </Link>
             </li>
+         */}
 
             <li>
               <button

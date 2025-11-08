@@ -100,7 +100,9 @@ const resources = {
                 enterLastName: "Enter your last name",
                 saveChanges: "Save Changes",
                 cancel: "Cancel",
-                firstNameRequired: "First name is required"
+                firstNameRequired: "First name is required",
+                "adminDashboard": "Admin Dashboard"
+
             },
             login: {
                 alreadyLogged: "You are already logged in.",
@@ -420,7 +422,8 @@ const resources = {
                 enterLastName: "Geben Sie Ihren Nachnamen ein",
                 saveChanges: "Änderungen speichern",
                 cancel: "Abbrechen",
-                firstNameRequired: "Vorname ist erforderlich"
+                firstNameRequired: "Vorname ist erforderlich",
+                "adminDashboard": "Admin-Dashboard"
             },
             login: {
                 alreadyLogged: "Sie sind bereits angemeldet.",
