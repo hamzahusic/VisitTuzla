@@ -100,6 +100,19 @@ export const authOptions: NextAuthOptions = {
       return token
     },
   },
+  events: {
+    async signOut({ token }) {
+      if (token?.email) {
+        try {
+          const cookieHeader = getAllCookies()
+          const client = createClient(cookieHeader)
+          await client.auth.signOut()
+        } catch (error) {
+          console.error('Error signing out from Supabase:', error)
+        }
+      }
+    },
+  },
 }
 
 declare module 'next-auth' {
