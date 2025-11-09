@@ -125,6 +125,7 @@ const UserProfile = ({
 
 
              {session?.user?.role === 'admin' && (
+              <>
               <li>
                 <Link
                   href="/dashboard"
@@ -133,9 +134,11 @@ const UserProfile = ({
                   {t('profile.adminDashboard')}
                 </Link>
               </li>
+
+              <hr className="mx-4 my-2 border-gray-300" />
+              </>
             )}
 
-            <hr className="mx-4 my-2 border-gray-300" />
 
 
             <li>
