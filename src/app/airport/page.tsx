@@ -18,6 +18,8 @@ import {
 import Link from 'next/link'
 import Image from 'next/image'
 import { ThemeToggle } from '@/components/ThemeToggle'
+import { useTranslation } from 'react-i18next'
+import { Languages } from '@/components/LanguageOptions'
 
 interface Flight {
   id: string
@@ -65,7 +67,11 @@ function getStatusColor(status: Flight['status']) {
   }
 }
 
+
+
 function FlightCard({ flight }: { flight: Flight }) {
+  const { t } = useTranslation()
+
   return (
     <Card
       key={flight.id}
@@ -89,7 +95,7 @@ function FlightCard({ flight }: { flight: Flight }) {
           <Badge
             className={`${getStatusColor(flight.status)} px-3 py-1 font-medium`}
           >
-            {flight.status}
+            {t(`airport.status.${flight.status}`)}
           </Badge>
         </div>
 
@@ -105,7 +111,7 @@ function FlightCard({ flight }: { flight: Flight }) {
             <div className="flex items-center gap-2">
               <Clock className="h-4 w-4 text-gray-500 dark:text-gray-400" />
               <div>
-                <p className="text-gray-500 dark:text-gray-400">Scheduled</p>
+                <p className="text-gray-500 dark:text-gray-400">{t('airport.scheduled')}</p>
                 <p className="font-semibold text-gray-900 dark:text-white">
                   {flight.scheduledTime}
                 </p>
@@ -113,7 +119,7 @@ function FlightCard({ flight }: { flight: Flight }) {
             </div>
             {flight.estimatedTime !== flight.scheduledTime && (
               <div>
-                <p className="text-gray-500 dark:text-gray-400">Estimated</p>
+                <p className="text-gray-500 dark:text-gray-400">{t('airport.estimated')}</p>
                 <p className="font-semibold text-blue-600 dark:text-blue-400">
                   {flight.estimatedTime}
                 </p>
@@ -126,13 +132,13 @@ function FlightCard({ flight }: { flight: Flight }) {
               <div className="flex items-center gap-2 text-sm">
                 <div className="h-2 w-2 rounded-full bg-blue-500" />
                 <span className="text-gray-500 dark:text-gray-400">
-                  Terminal {flight.terminal}
+                  {t('airport.terminal')} {flight.terminal}
                 </span>
               </div>
               <div className="flex items-center gap-2 text-sm">
                 <div className="h-2 w-2 rounded-full bg-blue-500" />
                 <span className="text-gray-500 dark:text-gray-400">
-                  Gate {flight.gate}
+                  {t('airport.gate')} {flight.gate}
                 </span>
               </div>
             </div>
@@ -152,6 +158,46 @@ export default function AirportPage() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [hasApiKey, setHasApiKey] = useState(false)
+  const [currentDate, setCurrentDate] = useState('')
+
+  const { t } = useTranslation()
+
+    useEffect(() => {
+    const now = new Date()
+
+    const weekdays: Record<string, string> = {
+      Monday: t('date.monday'),
+      Tuesday: t('date.tuesday'),
+      Wednesday: t('date.wednesday'),
+      Thursday: t('date.thursday'),
+      Friday: t('date.friday'),
+      Saturday: t('date.saturday'),
+      Sunday: t('date.sunday'),
+    }
+
+    const months: Record<string, string> = {
+      January: t('date.january'),
+      February: t('date.february'),
+      March: t('date.march'),
+      April: t('date.april'),
+      May: t('date.may'),
+      June: t('date.june'),
+      July: t('date.july'),
+      August: t('date.august'),
+      September: t('date.september'),
+      October: t('date.october'),
+      November: t('date.november'),
+      December: t('date.december'),
+    }
+
+    const weekday = weekdays[now.toLocaleDateString('en-US', { weekday: 'long' })]
+    const month = months[now.toLocaleDateString('en-US', { month: 'long' })]
+    const day = now.getDate()
+    const year = now.getFullYear()
+
+    setCurrentDate(`${weekday}, ${day}. ${month} ${year}`)
+  }, [t])
+
 
   const fetchFlights = useCallback(async () => {
     setLoading(true)
@@ -210,12 +256,7 @@ export default function AirportPage() {
     }
   }, [searchQuery, flights])
 
-  const currentDate = new Date().toLocaleDateString('en-US', {
-    weekday: 'long',
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  })
+  
 
   return (
     <div className="min-h-screen bg-white dark:bg-[#213343] dark:text-white">
@@ -237,13 +278,15 @@ export default function AirportPage() {
 
           <div className="flex items-center gap-3">
             <ThemeToggle />
+            <Languages />
+            
             <Link href="/login">
               <Button
                 variant="ghost"
                 size="sm"
                 className="text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-[#384856] dark:hover:text-white"
               >
-                Login
+                {t('auth.login')}              
               </Button>
             </Link>
             <Link href="/register">
@@ -252,7 +295,7 @@ export default function AirportPage() {
                 size="sm"
                 className="text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-[#384856] dark:hover:text-white"
               >
-                Register
+                {t('auth.register')}
               </Button>
             </Link>
             <Link href="/map">
@@ -262,7 +305,7 @@ export default function AirportPage() {
                 className="gap-2 border-gray-200 bg-white text-gray-900 hover:bg-gray-50 dark:border-gray-600 dark:bg-[#384856] dark:text-white dark:hover:bg-[#1e293b]"
               >
                 <Map className="h-4 w-4" />
-                Map
+                 {t('airport.map')}
               </Button>
             </Link>
           </div>
@@ -280,10 +323,10 @@ export default function AirportPage() {
         <div className="absolute inset-0 z-20 flex items-center justify-center">
           <div className="text-center text-white">
             <h1 className="mb-4 text-balance text-5xl font-bold drop-shadow-lg">
-              Tuzla International Airport
+              {t('airport.title')}
             </h1>
             <p className="mb-2 text-xl opacity-90">
-              Flight Information Dashboard
+              {t('airport.subtitle')}
             </p>
             <div className="flex items-center justify-center gap-2 text-sm opacity-80">
               <Calendar className="h-4 w-4" />
@@ -301,7 +344,7 @@ export default function AirportPage() {
               <div className="flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2 text-amber-700 dark:border-amber-800 dark:bg-amber-900/20 dark:text-amber-300">
                 <AlertCircle className="h-4 w-4" />
                 <span className="text-sm font-medium">
-                  Configure API for live data
+                  {t('airport.configureApi')}
                 </span>
               </div>
             )}
@@ -310,7 +353,10 @@ export default function AirportPage() {
               <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-900/20 dark:text-emerald-300">
                 <div className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
                 <span className="text-sm font-medium">
-                  {flights.cached ? 'Cached data' : 'Live data'} • Updated{' '}
+                  {flights.cached
+                    ? t('airport.cachedData')
+                    : t('airport.liveData')}{' '}
+                  • {t('airport.updated')}{' '}   
                   {new Date(flights.lastUpdated).toLocaleTimeString()}
                 </span>
               </div>
@@ -320,7 +366,7 @@ export default function AirportPage() {
               <div className="flex items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-4 py-2 text-blue-700 dark:border-blue-800 dark:bg-blue-900/20 dark:text-blue-300">
                 <Clock className="h-4 w-4" />
                 <span className="text-sm font-medium">
-                  Next update:{' '}
+                  {t('airport.nextUpdate')}:{' '}
                   {new Date(flights.nextUpdate).toLocaleTimeString()}
                 </span>
               </div>
@@ -335,7 +381,7 @@ export default function AirportPage() {
             <RefreshCw
               className={`mr-2 h-4 w-4 ${loading ? 'animate-spin' : ''}`}
             />
-            {loading ? 'Updating...' : 'Refresh Data'}
+           {loading ? t('airport.updating') : t('airport.refresh')}
           </Button>
         </div>
 
@@ -344,7 +390,7 @@ export default function AirportPage() {
             <div className="flex items-center gap-2">
               <AlertCircle className="h-5 w-5 text-red-600 dark:text-red-400" />
               <p className="font-medium text-red-800 dark:text-red-300">
-                Connection Error
+                {t('airport.connectionError')}
               </p>
             </div>
             <p className="mt-1 text-sm text-red-600 dark:text-red-400">
@@ -359,7 +405,7 @@ export default function AirportPage() {
             <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 transform text-gray-400 transition-colors group-focus-within:text-blue-500 dark:text-gray-500" />
             <Input
               type="text"
-              placeholder="Search flights by number, city, or airline..."
+              placeholder={t('airport.searchPlaceholder')}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="h-14 rounded-xl border-2 border-gray-200 bg-white pl-12 text-base text-gray-900 shadow-sm transition-all duration-200 placeholder:text-gray-500 hover:shadow-md focus:border-blue-500 dark:border-gray-600 dark:bg-[#384856] dark:text-white dark:placeholder:text-gray-400 dark:focus:border-blue-400"
@@ -380,13 +426,13 @@ export default function AirportPage() {
                   <div className="flex-1">
                     <div className="flex items-center justify-between">
                       <span className="text-blue-900 dark:text-blue-100">
-                        Arrivals
+                        {t('airport.arrivals')}
                       </span>
                       <Badge
                         variant="secondary"
                         className="bg-blue-100 px-3 py-1 text-blue-800 dark:bg-blue-900/50 dark:text-blue-200"
                       >
-                        {filteredFlights.inbound.length} flights
+                        {filteredFlights.inbound.length} {t('airport.flights')}
                       </Badge>
                     </div>
                   </div>
@@ -403,12 +449,12 @@ export default function AirportPage() {
                       <Plane className="h-8 w-8 rotate-180 text-blue-500" />
                     </div>
                     <p className="mb-2 text-lg font-semibold">
-                      No arriving flights
+                       {t('airport.noArrivals')}
                     </p>
                     <p className="text-sm">
                       {!hasApiKey
-                        ? 'Configure API key to see live flight data'
-                        : 'No flights scheduled for today'}
+                          ? t('airport.configureForLive')
+                        : t('airport.noFlightsToday')}
                     </p>
                   </div>
                 )}
@@ -427,13 +473,13 @@ export default function AirportPage() {
                   <div className="flex-1">
                     <div className="flex items-center justify-between">
                       <span className="text-orange-900 dark:text-orange-100">
-                        Departures
+                        {t('airport.departures')}
                       </span>
                       <Badge
                         variant="secondary"
                         className="bg-orange-100 px-3 py-1 text-orange-800 dark:bg-orange-900/50 dark:text-orange-200"
                       >
-                        {filteredFlights.outbound.length} flights
+                        {filteredFlights.outbound.length} {t('airport.flights')}
                       </Badge>
                     </div>
                   </div>
@@ -450,12 +496,12 @@ export default function AirportPage() {
                       <Plane className="h-8 w-8 text-orange-500" />
                     </div>
                     <p className="mb-2 text-lg font-semibold">
-                      No departing flights
+                      {t('airport.noDepartures')}
                     </p>
                     <p className="text-sm">
                       {!hasApiKey
-                        ? 'Configure API key to see live flight data'
-                        : 'No flights scheduled for today'}
+                       ? t('airport.configureForLive')
+                      : t('airport.noFlightsToday')}
                     </p>
                   </div>
                 )}

@@ -19,7 +19,6 @@ const resources = {
             restaurant: "Restaurant",
             souvenirs: "Souvenirs",
             hotel: "Hotel",
-            airport: "Airport",
             mall: "Mall",
             hospital: "Hospital",
             close: "Close",
@@ -101,7 +100,9 @@ const resources = {
                 enterLastName: "Enter your last name",
                 saveChanges: "Save Changes",
                 cancel: "Cancel",
-                firstNameRequired: "First name is required"
+                firstNameRequired: "First name is required",
+                "adminDashboard": "Admin Dashboard"
+
             },
             login: {
                 alreadyLogged: "You are already logged in.",
@@ -259,8 +260,68 @@ const resources = {
             "password_invalid": "Please enter correct password, password needs to be eight characters long or more",
             "something_wrong": "Something went wrong, please try again!",
             "loading": "Loading...",
-            "update_password": "Update password"
+            "update_password": "Update password",
+            "hero": {
+                "title": "NAVIGATE TUZLA LIKE A LOCAL",
+                "subtitle": "Essential tips and phrases to help you navigate Tuzla with ease."
+            },
+            "airport": {
+                airport: "Airport",
+                "title": "Tuzla International Airport",
+                "subtitle": "Live Arrivals and Departures Information",
+                "map": "Map",
+                "configureApi": "Configure your API key to enable live flight data.",
+                "cachedData": "Cached Data",
+                "liveData": "Live Data",
+                "updated": "Updated",
+                "nextUpdate": "Next update",
+                "updating": "Updating flights...",
+                "refresh": "Refresh Flights",
+                "connectionError": "Connection Error",
+                "searchPlaceholder": "Search flights by destination, flight number, or airline...",
+                "arrivals": "Arrivals",
+                "departures": "Departures",
+                "flights": "Flights",
+                "noArrivals": "No arrivals available",
+                "noDepartures": "No departures available",
+                "configureForLive": "Configure your API key to see live flight data.",
+                "noFlightsToday": "No flights scheduled for today.",
+                "scheduled": "Scheduled",
+                "estimated": "Estimated",
+                "terminal": "Terminal",
+                "gate": "Gate",
+                "status": {
+                    "On Time": "On Time",
+                    "Delayed": "Delayed",
+                    "Boarding": "Boarding",
+                    "Departed": "Departed",
+                    "Arrived": "Arrived",
+                    "Cancelled": "Cancelled"
+                }
+            },
+            "date": {
+                "monday": "Monday",
+                "tuesday": "Tuesday",
+                "wednesday": "Wednesday",
+                "thursday": "Thursday",
+                "friday": "Friday",
+                "saturday": "Saturday",
+                "sunday": "Sunday",
+                "january": "January",
+                "february": "February",
+                "march": "March",
+                "april": "April",
+                "may": "May",
+                "june": "June",
+                "july": "July",
+                "august": "August",
+                "september": "September",
+                "october": "October",
+                "november": "November",
+                "december": "December"
+            }
         },
+      
     },
 
     german: {
@@ -280,7 +341,6 @@ const resources = {
             restaurant: "Restaurant",
             souvenirs: "Souvenirs",
             hotel: "Hotel",
-            airport: "Flughafen",
             mall: "Einkaufszentrum",
             hospital: "Krankenhaus",
             close: "Schließen",
@@ -362,7 +422,8 @@ const resources = {
                 enterLastName: "Geben Sie Ihren Nachnamen ein",
                 saveChanges: "Änderungen speichern",
                 cancel: "Abbrechen",
-                firstNameRequired: "Vorname ist erforderlich"
+                firstNameRequired: "Vorname ist erforderlich",
+                "adminDashboard": "Admin-Dashboard"
             },
             login: {
                 alreadyLogged: "Sie sind bereits angemeldet.",
@@ -520,9 +581,69 @@ const resources = {
             "password_invalid": "Bitte geben Sie ein korrektes Passwort ein. Das Passwort muss mindestens acht Zeichen lang sein.",
             "something_wrong": "Etwas ist schiefgelaufen, bitte versuchen Sie es erneut!",
             "loading": "Lädt...",
-            "update_password": "Passwort aktualisieren"
+            "update_password": "Passwort aktualisieren",
+            "hero": {
+                "title": "ERKUNDE TUZLA WIE EIN EINHEIMISCHER",
+                "subtitle": "Wichtige Tipps und Redewendungen, um dich mühelos in Tuzla zurechtzufinden."
+            },
+            "airport": {
+                airport: "Flughafen",
+                "title": "Flughafen Tuzla International",
+                "subtitle": "Live-Informationen zu Ankünften und Abflügen",
+                "map": "Karte",
+                "configureApi": "Konfiguriere deinen API-Schlüssel, um Live-Flugdaten zu aktivieren.",
+                "cachedData": "Zwischengespeicherte Daten",
+                "liveData": "Echtzeitdaten",
+                "updated": "Aktualisiert",
+                "nextUpdate": "Nächste Aktualisierung",
+                "updating": "Flugdaten werden aktualisiert...",
+                "refresh": "Flüge aktualisieren",
+                "connectionError": "Verbindungsfehler",
+                "searchPlaceholder": "Flüge nach Ziel, Flugnummer oder Fluggesellschaft suchen...",
+                "arrivals": "Ankünfte",
+                "departures": "Abflüge",
+                "flights": "Flüge",
+                "noArrivals": "Keine Ankünfte verfügbar",
+                "noDepartures": "Keine Abflüge verfügbar",
+                "configureForLive": "Konfiguriere deinen API-Schlüssel, um Live-Flugdaten zu sehen.",
+                "noFlightsToday": "Heute sind keine Flüge geplant.",
+                "scheduled": "Geplant",
+                "estimated": "Geschätzt",
+                "terminal": "Terminal",
+                "gate": "Gate",
+                "status": {
+                    "On Time": "Pünktlich",
+                    "Delayed": "Verspätet",
+                    "Boarding": "Boarding",
+                    "Departed": "Abgeflogen",
+                    "Arrived": "Angekommen",
+                    "Cancelled": "Storniert"
+                }
+            },
+            "date": {
+                "monday": "Montag",
+                "tuesday": "Dienstag",
+                "wednesday": "Mittwoch",
+                "thursday": "Donnerstag",
+                "friday": "Freitag",
+                "saturday": "Samstag",
+                "sunday": "Sonntag",
+                "january": "Januar",
+                "february": "Februar",
+                "march": "März",
+                "april": "April",
+                "may": "Mai",
+                "june": "Juni",
+                "july": "Juli",
+                "august": "August",
+                "september": "September",
+                "october": "Oktober",
+                "november": "November",
+                "december": "Dezember"
+            }
 
         },
+      
     },
 };
 
