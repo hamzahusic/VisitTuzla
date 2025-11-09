@@ -46,19 +46,52 @@ const LocationsMap: React.FC = () => {
     void loadRoutingMachine()
   }, [])
 
-  const getIcon = (type: string): L.Icon => {
-    const icons: Record<string, string> = {
-      bakery: '/mapPinBakery.png',
-      caffe: '/mapPinCaffe.png',
-      restaurant: '/mapPinRestaurant.png',
-    }
-    return L.icon({
-      iconUrl: icons[type.toLowerCase()] ?? '/defaultPin.png',
-      iconSize: [50, 50],
-      iconAnchor: [20, 50],
-      popupAnchor: [0, -50],
-    })
+const getIcon = (type: string, rating?: number): L.DivIcon => {
+  const icons: Record<string, string> = {
+    bakery: '/mapPinBakery.png',
+    caffe: '/mapPinCaffe.png',
+    restaurant: '/mapPinRestaurant.png',
   }
+
+  const iconUrl = icons[type.toLowerCase()] ?? '/defaultPin.png'
+  const displayRating = rating ? rating.toFixed(1) : ''
+
+    return L.divIcon({
+    html: `
+      <div style="position: relative; display: inline-block;">
+        <img 
+          src="${iconUrl}" 
+          style="width: 70px; height: 70px; display: block;"
+        />
+        ${
+          displayRating
+            ? `<div style="
+                position: absolute;
+                top: 18px;
+                left: 36px;
+                background: rgb(78, 100, 121);
+                color: #fff;
+                font-weight: bold;
+                font-size: 14px;
+                border-radius: 12px;
+                width: 26px;
+                height: 24px;
+                line-height: 24px;
+                text-align: center;
+              ">
+                ${displayRating}
+              </div>`
+            : ''
+        }
+      </div>
+    `,
+    iconSize: [70, 70],
+    iconAnchor: [35, 70],
+    popupAnchor: [0, -70],
+    className: 'custom-google-pin',
+  })
+}
+
 
   const addToggleButton = (map: L.Map) => {
     const ToggleControl = L.Control.extend({
@@ -159,8 +192,8 @@ const LocationsMap: React.FC = () => {
       if (layer instanceof L.Marker) map.removeLayer(layer)
     })
     filteredEstablishments.forEach((loc: Establishment) => {
-      L.marker([loc.latitude, loc.longitude], { icon: getIcon(loc.type) })
-        .bindPopup(`<strong>${loc.name}</strong><br />${loc.type}`)
+      L.marker([loc.latitude, loc.longitude], { icon: getIcon(loc.type, loc.rating) })
+        .bindPopup(`<strong>${loc.name}</strong><br />${loc.type}<br/>  ${loc.rating ? `⭐ ${loc.rating.toFixed(1)}/5` : 'No rating yet'} `)
         .on('click', () => {
           setEstablishmentsOverview(loc)
 
