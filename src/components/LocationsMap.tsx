@@ -10,9 +10,7 @@ import { useLocationContext } from './LocationContext'
 
 import { type Establishment } from '../types/types'
 
-const MapConsumer: React.FC<{ setMap: (map: L.Map) => void }> = ({
-  setMap,
-}) => {
+const MapConsumer: React.FC<{ setMap: (map: L.Map) => void }> = ({ setMap }) => {
   const map = useMap()
   useEffect(() => {
     setMap(map)
@@ -29,14 +27,17 @@ const initializeRoutingMachine = async () => {
 }
 
 const LocationsMap: React.FC = () => {
-  const { filteredEstablishments, currentEstablishment, selectedType, establishments, setEstablishmentsOverview  } = useEstablishmentContext()
+  const { filteredEstablishments, currentEstablishment, setEstablishmentsOverview } =
+    useEstablishmentContext()
   const { location } = useLocationContext()
 
   const [map, setMap] = useState<L.Map | null>(null)
   const routingMachineRef = useRef<L.Routing.Control | null>(null)
+  const toggleControlRef = useRef<L.Control | null>(null)
   const [routingMachineLoaded, setRoutingMachineLoaded] = useState(false)
+  const [refreshDirections, setRefreshDirections] = useState(0)
+  const [directionsVisible, setDirectionsVisible] = useState(true)
 
-  // Load routing machine on component mount
   useEffect(() => {
     const loadRoutingMachine = async () => {
       const loaded = await initializeRoutingMachine()
@@ -51,133 +52,141 @@ const LocationsMap: React.FC = () => {
       caffe: '/mapPinCaffe.png',
       restaurant: '/mapPinRestaurant.png',
     }
-
     return L.icon({
       iconUrl: icons[type.toLowerCase()] ?? '/defaultPin.png',
-      iconSize: [150, 150], // Reduced size to be more reasonable
-      iconAnchor: [20, 40], // Adjusted to center the icon appropriately
-      popupAnchor: [0, 0],
+      iconSize: [50, 50],
+      iconAnchor: [20, 50],
+      popupAnchor: [0, -50],
     })
   }
 
-  const calculateDirections = (isVisible: boolean): void => {
-    if (!map || !location || !currentEstablishment || !routingMachineLoaded)
-      return
+  const addToggleButton = (map: L.Map) => {
+    const ToggleControl = L.Control.extend({
+      onAdd: function () {
+        const button = L.DomUtil.create(
+          'button',
+          'leaflet-bar leaflet-control leaflet-control-custom'
+        )
+
+        button.innerHTML = '✖' 
+        button.title = directionsVisible ? 'Minimize directions' : 'Show directions'
+        button.style.background = 'white'
+        button.style.width = '30px'
+        button.style.height = '30px'
+        button.style.cursor = 'pointer'
+
+        L.DomEvent.on(button, 'click', () => {
+          if (routingMachineRef.current) {
+            const container = routingMachineRef.current.getContainer()
+            if (container) {
+              const isVisible = container.style.display !== 'none'
+              container.style.display = isVisible ? 'none' : 'block'
+              setDirectionsVisible(!isVisible)
+              button.innerHTML = !isVisible ? '✖' : '↓'
+              button.title = !isVisible ? 'Minimize directions' : 'Show directions'
+            }
+          }
+        })
+
+        return button
+      },
+    })
+
+    const control = new ToggleControl({ position: 'topright' })
+    map.addControl(control)
+    toggleControlRef.current = control
+  }
+
+  const calculateDirections = () => {
+    if (!map || !location || !currentEstablishment || !routingMachineLoaded) return
 
     if (routingMachineRef.current) {
       map.removeControl(routingMachineRef.current)
       routingMachineRef.current = null
     }
 
+    if (toggleControlRef.current) {
+      map.removeControl(toggleControlRef.current)
+      toggleControlRef.current = null
+    }
+
     map.eachLayer((layer) => {
-      if (layer instanceof L.Marker) {
-        map.removeLayer(layer)
-      }
+      if (layer instanceof L.Marker) map.removeLayer(layer)
     })
 
-    const createMarker = (
-      i: number,
-      waypoint: L.Routing.Waypoint,
-      n: number
-    ) => {
-      // i is the waypoint index (0 = start, 1 = end for a simple route)
-      const icon =
-        i === 0 ? getIcon('default') : getIcon(currentEstablishment.type)
+    const createMarker = (i: number, waypoint: L.Routing.Waypoint, _n: number) => {
+      const icon = i === 0 ? getIcon('default') : getIcon(currentEstablishment.type)
       const title = i === 0 ? 'Your Location' : currentEstablishment.name
-
       const marker = L.marker(waypoint.latLng, { icon })
       marker.bindPopup(`<strong>${title}</strong>`)
-
       return marker
     }
 
     const plan = new L.Routing.Plan(
       [
-        L.latLng(location?.latitude ?? 0, location?.longitude ?? 0),
-        L.latLng(
-          currentEstablishment?.latitude ?? 0,
-          currentEstablishment?.longitude ?? 0
-        ),
+        L.latLng(location.latitude ?? 0, location.longitude ?? 0),
+        L.latLng(currentEstablishment.latitude, currentEstablishment.longitude),
       ],
-      {
-        createMarker,
-        draggableWaypoints: false,
-        addWaypoints: isVisible,
-      }
+      { createMarker, draggableWaypoints: false }
     )
 
     const routingControl = L.Routing.control({
       plan,
       waypoints: [
-        L.latLng(location?.latitude ?? 0, location?.longitude ?? 0),
-        L.latLng(
-          currentEstablishment?.latitude ?? 0,
-          currentEstablishment?.longitude ?? 0
-        ),
+        L.latLng(location.latitude ?? 0, location.longitude ?? 0),
+        L.latLng(currentEstablishment.latitude, currentEstablishment.longitude),
       ],
       lineOptions: {
         styles: [{ color: '#0000FF', weight: 5 }],
         extendToWaypoints: true,
         missingRouteTolerance: 10,
       },
-      addWaypoints: isVisible,
-      show: isVisible,
+      addWaypoints: false,
+      show: true,
     })
 
     routingControl.addTo(map)
     routingMachineRef.current = routingControl
+
+    setDirectionsVisible(true)
+    addToggleButton(map)
   }
 
   useEffect(() => {
     if (!map) return
 
-    console.log('FILTERED:', filteredEstablishments)
-
-    if (routingMachineRef.current) {
-      // Ako postoji ruta, ukloni je sa mape
-      map?.removeControl(routingMachineRef.current)
-      routingMachineRef.current = null
-    }
-
-    // Očisti sve markere na mapi
-    map?.eachLayer((layer) => {
-      if (layer instanceof L.Marker) {
-        map?.removeLayer(layer)
-      }
-   })
-    
-    //map.eachLayer((layer) => {
-    //  if (layer instanceof L.Marker) {
-    //    map.removeLayer(layer)
-    //  }
-    //})
-
-    //if (filteredEstablishments.length === 0) {
-    //  return
-    //}
-    
-
-    //Uncommnet if you don't want to show locations pins when it is not selected type
-    //if (!selectedType) return
-
-
+    map.eachLayer((layer) => {
+      if (layer instanceof L.Marker) map.removeLayer(layer)
+    })
     filteredEstablishments.forEach((loc: Establishment) => {
-      L.marker([loc.latitude, loc.longitude], {
-        icon: getIcon(loc.type),
-      })
+      L.marker([loc.latitude, loc.longitude], { icon: getIcon(loc.type) })
         .bindPopup(`<strong>${loc.name}</strong><br />${loc.type}`)
         .on('click', () => {
           setEstablishmentsOverview(loc)
+
+          if (routingMachineRef.current) {
+            map.removeControl(routingMachineRef.current)
+            routingMachineRef.current = null
+          }
+          if (toggleControlRef.current) {
+            map.removeControl(toggleControlRef.current)
+            toggleControlRef.current = null
+          }
+
+          setDirectionsVisible(true)
+          setRefreshDirections((prev) => prev + 1)
         })
         .addTo(map)
     })
-  }, [map, filteredEstablishments, currentEstablishment])
+  
+  }, [map, filteredEstablishments])
 
   useEffect(() => {
     if (currentEstablishment && routingMachineLoaded) {
-      calculateDirections(true)
+      calculateDirections()
     }
-  }, [currentEstablishment, routingMachineLoaded, location])
+  }, [currentEstablishment, routingMachineLoaded, location, refreshDirections])
+
 
   return (
     <MapContainer

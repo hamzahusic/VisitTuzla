@@ -1,5 +1,5 @@
 import { createClient, getAllCookies } from '@/utils/supabase/server'
-import { type NextAuthOptions } from 'next-auth'
+import type { NextAuthOptions, Session } from 'next-auth'
 import CredentialsProvider from 'next-auth/providers/credentials'
 
 export const authOptions: NextAuthOptions = {
@@ -47,32 +47,56 @@ export const authOptions: NextAuthOptions = {
     signIn: '/login',
   },
   callbacks: {
-    async session({ session, token }) {
-      const cookieHeader = getAllCookies()
-      const client = createClient(cookieHeader)
-
-      const { data: userData } = await client
-        .from('users')
-        .select('id, first_name, last_name, email, img')
-        .eq('email', token.email)
-
-      if (userData) {
+    session({ session, token }) {
+      if (token) {
         session.user = {
           ...session.user,
-          id: userData[0]?.id as string,
-          first_name: userData[0]?.first_name as string,
-          last_name: userData[0]?.last_name as string,
-          img: userData[0]?.img as string,
+          id: token.id as string,
+          first_name: token.first_name as string,
+          last_name: token.last_name as string,
+          img: token.img as string,
+          role: token.role as string,
         }
       }
 
       return session
     },
-    async jwt({ token, user }) {
+    async jwt({ token, user, trigger, session }) {
       if (user) {
         token.id = user.id
         token.email = user.email
+
+        // Fetch additional user data from database and cache in token
+        const cookieHeader = getAllCookies()
+        const client = createClient(cookieHeader)
+
+        const { data: userData, error } = await client
+          .from('users')
+          .select('id, first_name, last_name, email, img, role')
+          .eq('email', user.email)
+          .single()
+
+        if (!error && userData) {
+          token.first_name = userData.first_name
+          token.last_name = userData.last_name
+          token.img = userData.img
+          token.role = userData.role
+        }
       }
+
+      if (trigger === 'update' && (session as Session)?.user) {
+        const typedSession = session as Session
+        if (typedSession.user.img !== undefined) {
+          token.img = typedSession.user.img
+        }
+        if (typedSession.user.first_name !== undefined) {
+          token.first_name = typedSession.user.first_name
+        }
+        if (typedSession.user.last_name !== undefined) {
+          token.last_name = typedSession.user.last_name
+        }
+      }
+
       return token
     },
   },
@@ -88,6 +112,7 @@ declare module 'next-auth' {
       first_name?: string
       last_name?: string
       img?: string
+      role?: string
     }
   }
 }

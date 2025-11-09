@@ -10,6 +10,13 @@ export async function POST(req: NextRequest) {
       password: string
     }
 
+    if (!username || !email || !password) {
+      return NextResponse.json(
+        { error: 'All fields are required.' },
+        { status: 400 }
+      )
+    }
+
     const client = createClient(req.headers.get('cookie') ?? '')
 
     const { data, error } = await client.auth.signUp({

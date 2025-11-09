@@ -3,7 +3,11 @@
 import { useSession } from 'next-auth/react'
 import Comment from './Comment'
 import CommentBlur from './CommentBlur'
-import { Comments, CommentUser, Establishment } from '@/types/types'
+import {
+  type Comments,
+  type CommentUser,
+  type Establishment,
+} from '@/types/types'
 import { useEffect, useState } from 'react'
 import { createClient } from '@/utils/supabase/client'
 
@@ -31,6 +35,7 @@ const PostComments = ({ post }: { post: Establishment | undefined }) => {
             id,
             content,
             users (
+              id,
               first_name,
               last_name,
               img
@@ -140,7 +145,7 @@ const PostComments = ({ post }: { post: Establishment | undefined }) => {
             value={newComment}
             onChange={(e) => setNewComment(e.target.value)}
             placeholder="Share your thoughts"
-            className="flex-1 rounded-[10px] border border-black/20 bg-[#F9F9F9] px-[10px] py-[8px] text-sm font-light outline-none"
+            className="flex-1 rounded-[10px] border border-black/20 bg-[#F9F9F9] px-[10px] py-[8px] text-sm font-light outline-none dark:bg-[#4f5c6e]"
           />
           <button
             onClick={handleSubmitComment}
@@ -157,7 +162,11 @@ const PostComments = ({ post }: { post: Establishment | undefined }) => {
       <div className="custom-scrollbar mt-[24px] flex h-auto max-h-[170px] flex-col gap-4 overflow-y-scroll pr-[5px]">
         {comments.length > 0 ? (
           comments.map((comment) => (
-            <Comment key={comment.id} comment={comment} />
+            <Comment
+              key={comment.id}
+              comment={comment}
+              setComments={setComments}
+            />
           ))
         ) : (
           <p className="w-full text-center text-gray-500">

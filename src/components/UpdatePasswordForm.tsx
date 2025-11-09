@@ -12,7 +12,7 @@ const UpdatePasswordForm = () => {
 
   const handlePasswordUpdate = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    if (!password || password.length < 8 || password !== passwordCheck) {
+    if (!password.trim() || password.length < 8 || password !== passwordCheck) {
       alert(
         'Please enter correct password, password needs to be eight characters long or more'
       )
@@ -27,6 +27,7 @@ const UpdatePasswordForm = () => {
     if (error ?? !data) {
       alert('Something went wrong, please try again!')
       setPasswordUpdated(false)
+      return
     }
 
     setPasswordUpdated(true)
@@ -43,7 +44,7 @@ const UpdatePasswordForm = () => {
           type="password"
           placeholder="Please enter new password"
           id="password"
-          className="w-full rounded-2xl border border-gray-300 p-2"
+          className="w-full rounded-2xl border border-gray-300 p-2 dark:border-gray-600 dark:bg-white/10 dark:text-white dark:placeholder:text-gray-300"
         />
       </div>
       <div>
@@ -54,7 +55,7 @@ const UpdatePasswordForm = () => {
           type="password"
           placeholder="Please enter new password"
           id="passwordcheck"
-          className="w-full rounded-2xl border border-gray-300 p-2"
+          className="w-full rounded-2xl border border-gray-300 p-2 dark:border-gray-600 dark:bg-white/10 dark:text-white dark:placeholder:text-gray-300"
         />
         <SendButton content="Update password" />
       </div>

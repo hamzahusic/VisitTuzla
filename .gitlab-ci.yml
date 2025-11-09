@@ -10,6 +10,8 @@ stages:
   - test
   - build
   - deploy
+  - cypress_test
+  - deploy_qa_manual
 
 before_script:
   - npm install -g corepack@latest
@@ -23,59 +25,66 @@ cache:
     - .pnpm-store
   policy: pull-push
 
-#codespell:
-#  stage: test
-#  image:
-#    name: ghcr.io/streetsidesoftware/cspell:latest
-#    entrypoint: [""]
-#  script:
-#    - cspell-cli .
-
 build:
   rules:
     - if: $CI_PIPELINE_SOURCE != "trigger"
   image: node:20
   stage: build
   tags:
-    - test
+    - debacode
   script:
     - pnpm install --frozen-lockfile
     - pnpm run build
     - echo "App built successfully."
 
-deploy:
-  image: node:20
-  stage: deploy
-  environment:
-    name: production
-    url: https://visit-tuzla.netlify.app
-  only:
-    - main
-  script:
-    - npm install netlify-cli -g
-    - pnpm install --frozen-lockfile
-    - netlify deploy --site $NETLIFY_SITE_ID --auth $NETLIFY_AUTH_TOKEN --prod --build
-
 deploy_dev:
   image: node:20
   stage: deploy
   environment:
-    name: dev-preview
+    name: dev-preview/$CI_COMMIT_REF_SLUG
+    url: $PREVIEW_URL
   only:
     - develop
   script:
     - npm install netlify-cli -g
     - pnpm install --frozen-lockfile
-    - netlify deploy --site $NETLIFY_SITE_ID --auth $NETLIFY_AUTH_TOKEN --build
+    - netlify deploy --site $NETLIFY_SITE_ID --auth $NETLIFY_AUTH_TOKEN --build > deploy_output.txt
+    - grep -o 'https://[a-f0-9-]*--visit-tuzla.netlify.app' deploy_output.txt | awk '{print "PREVIEW_URL=" $1}' > deploy.env
+    
+    - |
+      if [ ! -s deploy.env ]; then
+        echo "ERROR: Netlify preview URL not found."
+        exit 1
+      fi
+      
+  artifacts:
+    reports:
+      dotenv: deploy.env
 
-deploy_qa:
+cypress_test_run:
+  stage: cypress_test
+  image: cypress/included:15.2.0
+  needs:
+    - deploy_dev
+  only:
+    - develop
+  script:
+    - echo "Starting cypress tests for this specific environment"
+    - pnpm install --frozen-lockfile
+    - pnpm cypress run --config baseUrl=$PREVIEW_URL
+
+deploy_to_qa_manual:
   image: node:20
-  stage: deploy
+  stage: deploy_qa_manual
+  needs:
+    - cypress_test_run
+  only:
+    - develop
+  when: manual
   environment:
     name: QA-preview
-  only:
-    - QA
   script:
     - npm install netlify-cli -g
     - pnpm install --frozen-lockfile
     - netlify deploy --site $NETLIFY_SITE_ID --auth $NETLIFY_AUTH_TOKEN --build
+

@@ -13,21 +13,21 @@ const config = {
   rules: {
     '@typescript-eslint/array-type': 'off',
     '@typescript-eslint/consistent-type-definitions': 'off',
-    '@typescript-eslint/no-explicit-any': 'off',
+    '@typescript-eslint/no-explicit-any': 'warn',
     '@typescript-eslint/consistent-type-imports': [
-      'warn',
+      'error',
       {
         prefer: 'type-imports',
         fixStyle: 'inline-type-imports',
       },
     ],
     '@typescript-eslint/no-unused-vars': [
-      'warn',
+      'error',
       {
         argsIgnorePattern: '^_',
       },
     ],
-    '@typescript-eslint/require-await': 'off',
+    '@typescript-eslint/require-await': 'error',
     '@typescript-eslint/no-misused-promises': [
       'error',
       {
@@ -37,5 +37,18 @@ const config = {
       },
     ],
   },
+  ignorePatterns: [
+    '.next/',
+    'node_modules/',
+    'build/',
+    'pnpm-lock.yaml',
+    'package-lock.json',
+    '.env.local',
+    '.env.*.local',
+    'yarn.lock',
+    '*.config.js',
+    '*.config.cjs',
+    '!*.config.ts',
+  ],
 }
 module.exports = config
