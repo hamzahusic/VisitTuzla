@@ -88,3 +88,15 @@ deploy_to_qa_manual:
     - pnpm install --frozen-lockfile
     - netlify deploy --site $NETLIFY_SITE_ID --auth $NETLIFY_AUTH_TOKEN --build
 
+deploy: 
+  image: node:20 
+  stage: deploy 
+  environment: 
+    name: production 
+    url: https://visit-tuzla.netlify.app 
+  only: 
+    - main 
+  script: 
+    - npm install netlify-cli -g 
+    - pnpm install --frozen-lockfile 
+    - netlify deploy --site $NETLIFY_SITE_ID --auth $NETLIFY_AUTH_TOKEN --prod --build
