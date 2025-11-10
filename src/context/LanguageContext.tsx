@@ -3,7 +3,7 @@ import i18n from '../i18n';
 import type { ReactNode } from "react";
 
 
-type Language = "english" | "german";
+type Language = "english" | "german" | "bosnian";
 
 interface LanguageContextType {
   language: Language;

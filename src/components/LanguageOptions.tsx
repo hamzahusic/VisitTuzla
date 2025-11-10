@@ -5,7 +5,7 @@ import { useLanguage } from '@/context/LanguageContext'
 import { createPortal } from 'react-dom'
 
 interface LanguageOption {
-  name: "english" | "german";
+  name: "english" | "german" | "bosnian";
   label: string;
   icon: string;
 }
@@ -19,6 +19,8 @@ export function Languages() {
   const languages: LanguageOption[] = [
     { name: "english", label: "English", icon: "/uk_flag_icon.png" },
     { name: "german", label: "German", icon: "/german_flag_icon.png" },
+    { name: "bosnian", label: "Bosnian", icon: "/bh_flag_icon.png" },
+
   ]
   const selectedLang = languages.find((l) => l.name === language)
 

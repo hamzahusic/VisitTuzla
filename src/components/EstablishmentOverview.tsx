@@ -14,6 +14,7 @@ import { useGeoLocation } from '@/utils/useGeolocations'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { useTranslatedDescription } from '@/hooks/useTranslatedDescription'
 
 const EstablishmentOverview = () => {
   const [emblaRef, emblaApi] = useEmblaCarousel({ skipSnaps: true })
@@ -43,6 +44,8 @@ const EstablishmentOverview = () => {
   }
 
   const { t } = useTranslation()
+  const translatedDescription = useTranslatedDescription(establishmentOverview)
+
 
   return (
     <div className="scrollbar-hide max-h-[600px] overflow-scroll pt-[20px]">
@@ -112,9 +115,9 @@ const EstablishmentOverview = () => {
             <div>
               <p className="mb-[14px] font-semibold">{t('location.descriptionTitle')}</p>
               <p>
-                {establishmentOverview
-                  ? establishmentOverview.description
-                : t('location.noDescription')}
+                {translatedDescription
+                  ? translatedDescription
+                  : t('location.noDescription')}
               </p>
             </div>
             <div className="mt-[12px]">
