@@ -27,12 +27,27 @@ export const authOptions: NextAuthOptions = {
           })
 
         if (loginError) {
-          console.error('Supabase sign in error:', loginError)
-          return null
+          throw new Error('invalid credentials')
         }
 
-        if (!user) {
-          return null
+        if (!user?.user) {
+          throw new Error('invalid credentials')
+        }
+
+        const { data: userData, error: userError } = await client
+          .from('users')
+          .select('timedout_until')
+          .eq('id', user.user.id)
+          .single()
+
+        if (!userError && userData?.timedout_until) {
+          const currentTime = new Date()
+          const timeoutTime = new Date(userData.timedout_until as string)
+
+          if (currentTime < timeoutTime) {
+            await client.auth.signOut()
+            throw new Error(`TIMEDOUT:${userData.timedout_until}`)
+          }
         }
 
         return user.user
@@ -56,6 +71,7 @@ export const authOptions: NextAuthOptions = {
           last_name: token.last_name as string,
           img: token.img as string,
           role: token.role as string,
+          timedout_until: token.timedout_until as string | null,
         }
       }
 
@@ -72,7 +88,7 @@ export const authOptions: NextAuthOptions = {
 
         const { data: userData, error } = await client
           .from('users')
-          .select('id, first_name, last_name, email, img, role')
+          .select('id, first_name, last_name, email, img, role, timedout_until')
           .eq('email', user.email)
           .single()
 
@@ -81,6 +97,7 @@ export const authOptions: NextAuthOptions = {
           token.last_name = userData.last_name
           token.img = userData.img
           token.role = userData.role
+          token.timedout_until = userData.timedout_until
         }
       }
 
@@ -126,6 +143,7 @@ declare module 'next-auth' {
       last_name?: string
       img?: string
       role?: string
+      timedout_until: string | null
     }
   }
 }
