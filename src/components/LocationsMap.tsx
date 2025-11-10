@@ -103,10 +103,28 @@ const getIcon = (type: string, rating?: number): L.DivIcon => {
 
         button.innerHTML = '✖' 
         button.title = directionsVisible ? 'Minimize directions' : 'Show directions'
-        button.style.background = 'white'
         button.style.width = '30px'
         button.style.height = '30px'
         button.style.cursor = 'pointer'
+
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+        const applyTheme = (dark: boolean) => {
+          if (dark) {
+            button.style.background = '#000'
+            button.style.color = '#fff'
+            button.style.border = '1px solid #444'
+          } else {
+            button.style.background = '#fff'
+            button.style.color = '#000'
+            button.style.border = '1px solid #ccc'
+          }
+        }
+
+      applyTheme(prefersDark)
+
+      const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
+      const themeChangeHandler = (e: MediaQueryListEvent) => applyTheme(e.matches)
+      mediaQuery.addEventListener('change', themeChangeHandler)
 
         L.DomEvent.on(button, 'click', () => {
           if (routingMachineRef.current) {
