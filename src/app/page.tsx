@@ -16,6 +16,8 @@ const Welcome = () => {
   const languages = [
     { name: 'english', label: 'English', icon: '/uk_flag_icon.png' },
     { name: 'german', label: 'German', icon: '/german_flag_icon.png' },
+    { name: "bosnian", label: "Bosnian", icon: "/bh_flag_icon.png" },
+
   ]
 
 

@@ -9,6 +9,8 @@ export type Establishment = {
   close_time: string
   average_price: number
   description: string
+  description_de?: string
+  description_bs?: string
   latitude: number
   longitude: number
   images: string[]

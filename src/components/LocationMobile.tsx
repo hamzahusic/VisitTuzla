@@ -3,18 +3,12 @@
 import Image from 'next/image'
 import starIcon from '../assets/icons/star.png'
 import arrowIcon from '../assets/icons/arrow.png'
-import { useEffect, useState, type Dispatch, type SetStateAction } from 'react'
+import { type Dispatch, type SetStateAction } from 'react'
 import { useEstablishmentContext } from './EstablishmentsContext'
 import type { Establishment } from '@/types/types'
 import { isOpen } from '@/utils/calculateIsOpen'
 import { useTranslation } from 'react-i18next'
-
-
-interface TranslationResponse {
-  responseData: {
-    translatedText: string
-  }
-}
+import { useTranslatedDescription } from '@/hooks/useTranslatedDescription'
 
 
 const LocationMobile = ({
@@ -29,6 +23,9 @@ const LocationMobile = ({
   const { setCurrentEstablishment, setEstablishmentsOverview } =
     useEstablishmentContext()
 
+  const translatedDescription = useTranslatedDescription(locationData)
+
+
   const setMobileView = () => {
     setLocationView(!isLocationView)
   }
@@ -40,39 +37,9 @@ const LocationMobile = ({
     }
   }
 
-
-
-  const [translatedDescription, setTranslatedDescription] = useState<string>('')
-  const { t, i18n } = useTranslation()
-
+  const { t } = useTranslation()
+  if (!locationData) return null
   
-
-
-  useEffect(() => {
-    if (!locationData?.description) return
-
-    const translate = async () => {
-      if (i18n.language === 'german') {
-        try {
-          const res = await fetch(
-            `https://api.mymemory.translated.net/get?q=${encodeURIComponent(
-              locationData.description
-            )}&langpair=en|de`
-          )
-          const data = (await res.json()) as TranslationResponse
-          setTranslatedDescription(data.responseData.translatedText)
-        } catch {
-          setTranslatedDescription(locationData.description) // fallback
-        }
-      } else {
-        setTranslatedDescription(locationData.description)
-      }
-    }
-
-    void translate()
-  }, [i18n.language, locationData?.description])
-
-    if (!locationData) return null
 
 
   return (
