@@ -43,9 +43,8 @@ const UserProfile = ({
     (default_img[0]?.substring(0, 1) ?? '') +
     (default_img[1]?.substring(0, 1) ?? '')
 
-
   const { t } = useTranslation()
-  
+
   const updateProfileImage = async (newImgUrl: string) => {
     try {
       await update({
@@ -88,7 +87,7 @@ const UserProfile = ({
         </div>
       )}
       <span
-        className="hidden cursor-pointer text-[17px] sm:block px-2"
+        className="hidden cursor-pointer px-2 text-[17px] sm:block"
         onClick={toggleDropdown}
       >
         {userName}
@@ -122,24 +121,20 @@ const UserProfile = ({
           </div>
           <hr className="mx-4 mb-2 border-gray-300" />
           <ul className="space-y-1">
-
-
-             {session?.user?.role === 'admin' && (
+            {session?.user?.role === 'admin' && (
               <>
-              <li>
-                <Link
-                  href="/dashboard"
-                  className="block w-full px-4 py-2 text-left font-bold text-blue-600 hover:bg-gray-100 dark:hover:bg-slate-900"
-                >
-                  {t('profile.adminDashboard')}
-                </Link>
-              </li>
+                <li>
+                  <Link
+                    href="/dashboard"
+                    className="block w-full px-4 py-2 text-left font-bold text-blue-600 hover:bg-gray-100 dark:hover:bg-slate-900"
+                  >
+                    {t('profile.adminDashboard')}
+                  </Link>
+                </li>
 
-              <hr className="mx-4 my-2 border-gray-300" />
+                <hr className="mx-4 my-2 border-gray-300" />
               </>
             )}
-
-
 
             <li>
               <button
@@ -177,32 +172,26 @@ const UserProfile = ({
               </li>
             ) : null}
 
-
-           
-
-
             <hr className="mx-4 my-2 border-gray-300" />
 
-        {/* 
-            <li className="sm:hidden">
+            {/* <li className="sm:hidden">
               <Link
                 href="/get-around"
                 className="block cursor-pointer px-4 py-2 font-bold hover:bg-gray-100 dark:hover:bg-slate-900"
               >
-                Get Arround
+                Get Around
               </Link>
-            </li>
-         */}
+            </li> */}
 
             <li>
               <button
                 onClick={() => signOut()}
-                className="block w-full px-4 py-2 text-left font-bold hover:bg-gray-100 dark:hover:bg-slate-900"
+                className="block w-full px-4 py-2 text-left font-bold text-red-600 hover:bg-gray-100 dark:hover:bg-slate-900"
               >
                 {t('profile.signOut')}
               </button>
             </li>
-            <hr className="mx-4 my-2 border-gray-300" />
+            {/* <hr className="mx-4 my-2 border-gray-300" />
 
             <li>
               <Link
@@ -211,7 +200,7 @@ const UserProfile = ({
               >
                 {t('profile.deleteAccount')}
               </Link>
-            </li>
+            </li> */}
           </ul>
         </div>
       )}
