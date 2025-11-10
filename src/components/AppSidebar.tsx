@@ -1,6 +1,6 @@
 'use client'
 
-import { Home, Inbox } from 'lucide-react'
+import { Home, Inbox, User } from 'lucide-react'
 import { useSession } from 'next-auth/react'
 
 import {
@@ -24,7 +24,7 @@ export function AppSidebar() {
   const { t } = useTranslation()
   const { data: session } = useSession()
 
-  if (!session?.user) return null 
+  if (!session?.user) return null
 
   const items = [
     {
@@ -33,13 +33,16 @@ export function AppSidebar() {
       icon: Home,
     },
     {
-      title:  t('add_establishment'),
+      title: t('add_establishment'),
       url: '/dashboard/add',
       icon: Inbox,
     },
+    {
+      title: 'Users',
+      url: '/dashboard/users',
+      icon: User,
+    },
   ]
-
-
 
   return (
     <Sidebar collapsible="icon">
