@@ -33,11 +33,10 @@ const GetAroundPage: React.FC = () => {
     setSelectedCard(null)
   }
 
-
   const cardKeys: Record<string, string> = {
-    "Getting directions": "gettingDirections",
-    "Basic interaction": "basicInteraction",
-    "Food and drinks": "foodAndDrinks",
+    'Getting directions': 'gettingDirections',
+    'Basic interaction': 'basicInteraction',
+    'Food and drinks': 'foodAndDrinks',
   }
 
   const { t } = useTranslation()
@@ -62,7 +61,7 @@ const GetAroundPage: React.FC = () => {
             audio: '/dobar_restoran.mp3',
           },
           {
-            phrase:  t('phrases.Cross the bridge'),
+            phrase: t('phrases.Cross the bridge'),
             translation: 'Pređite most',
             audio: '/predjite_most.mp3',
           },
@@ -72,25 +71,25 @@ const GetAroundPage: React.FC = () => {
             audio: '/stanice.mp3',
           },
           {
-            phrase:  t('phrases.Where is the museum?'),
+            phrase: t('phrases.Where is the museum?'),
             translation: 'Gdje je muzej?',
             audio: '/muzej.mp3',
           },
           {
-            phrase:  t('phrases.Where is the old city?'),
+            phrase: t('phrases.Where is the old city?'),
             translation: 'Gdje je stari grad?',
             audio: '/stari_grad.mp3',
           },
         ]
       case 'Basic interaction':
         return [
-          { 
-            phrase:  t('phrases.Hello'),
-            translation: 'Zdravo', 
-            audio: '/zdravo.mp3' 
+          {
+            phrase: t('phrases.Hello'),
+            translation: 'Zdravo',
+            audio: '/zdravo.mp3',
           },
           {
-            phrase:  t('phrases.Can one reserve room here?'),
+            phrase: t('phrases.Can one reserve room here?'),
             translation: 'Može li se ovdje rezervisati hotelska soba?',
             audio: '/hotelska_soba.mp3',
           },
@@ -100,7 +99,7 @@ const GetAroundPage: React.FC = () => {
             audio: '/izvinite.mp3',
           },
           {
-            phrase:  t('phrases.Good afternoon'),
+            phrase: t('phrases.Good afternoon'),
             translation: 'Dobro dan',
             audio: '/dan.mp3',
           },
@@ -114,10 +113,10 @@ const GetAroundPage: React.FC = () => {
             translation: 'Mnogo hvala',
             audio: '/mnogo_hvala.mp3',
           },
-          { 
-            phrase:  t('phrases.Please'), 
-            translation: 'Molim', 
-            audio: '/molim.mp3' 
+          {
+            phrase: t('phrases.Please'),
+            translation: 'Molim',
+            audio: '/molim.mp3',
           },
           {
             phrase: t('phrases.Goodbye'),
@@ -128,12 +127,12 @@ const GetAroundPage: React.FC = () => {
       case 'Food and drinks':
         return [
           {
-            phrase:  t('phrases.Is there a good restaurant around here? (food)'),
+            phrase: t('phrases.Is there a good restaurant around here? (food)'),
             translation: 'Gdje ovdje ima dobar restoran?',
             audio: '/dobar_restoran.mp3',
           },
           {
-            phrase:  t('phrases.Where is supermarket? (food)'),
+            phrase: t('phrases.Where is supermarket? (food)'),
             translation: 'Gdje je supermarket?',
             audio: '/supermarket.mp3',
           },
@@ -148,12 +147,12 @@ const GetAroundPage: React.FC = () => {
       <Header toggleDropdown={toggleDropdown} isDropdownOpen={isDropdownOpen} />
       <HeroSection />
 
-      <div className="mt-4 flex justify-center gap-2 md:hidden">
+      <div className="mt-4 flex justify-center gap-2 lg:hidden">
         <button
           className="rounded-lg bg-gray-200 px-4 py-2 dark:bg-[#384856]"
           onClick={() => setMobileOverlay('converter')}
         >
-         {t('currencyConverter.title')}
+          {t('currencyConverter.title')}
         </button>
         <button
           className="rounded-lg bg-gray-200 px-4 py-2 dark:bg-[#384856]"
@@ -162,46 +161,24 @@ const GetAroundPage: React.FC = () => {
           {t('emergencyNumbers.title')}
         </button>
       </div>
-
-{/* 
-    
-    This coused currency converter and emergency numbers to double show up 
-    on mobile, by commenting this div just modal show up is left.
-    
-
-      {/* Fixed: Use mobileOverlay instead of activeMobileSection 
-      <div className="mt-4 dark:bg-[#1e293b] md:hidden">
-        {mobileOverlay === 'converter' && (
-          <div className="rounded-lg bg-white p-4">
-            <CurrencyConverter />
-          </div>
-        )}
-        {mobileOverlay === 'emergency' && (
-          <div className="rounded-lg bg-white p-4 dark:bg-[#1e293b]">
-            <EmergencyNumbers />
-          </div>
-        )}
-      </div>
-*/}
-
       <main className="mt-8 flex flex-col items-center dark:bg-[#213343] md:flex-row md:justify-between md:gap-4">
-        <section className="hidden rounded-lg bg-white p-4 dark:bg-[#213343] dark:text-white md:block md:w-1/6">
+        <section className="hidden rounded-lg bg-white p-4 dark:bg-[#213343] dark:text-white md:w-1/5 lg:block">
           <CurrencyConverter />
         </section>
-        <section className="flex w-full justify-center md:w-3/5">
+        <section className="flex w-full justify-center lg:w-3/5">
           <div className="w-full">
             <InformationCardsSection handleCardClick={handleCardClick} />
           </div>
         </section>
 
-        <section className="hidden rounded-lg bg-white p-4 dark:border-gray-600 dark:bg-[#213343] dark:text-white md:block md:w-1/6">
+        <section className="hidden rounded-lg bg-white p-4 dark:border-gray-600 dark:bg-[#213343] dark:text-white md:w-1/5 lg:block">
           <EmergencyNumbers />
         </section>
       </main>
 
       {mobileOverlay && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 md:hidden"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 lg:hidden"
           onClick={() => setMobileOverlay(null)}
         >
           <motion.div
@@ -223,7 +200,6 @@ const GetAroundPage: React.FC = () => {
           </motion.div>
         </div>
       )}
-
 
       {isModalOpen && selectedCard && (
         <ModalContent

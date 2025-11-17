@@ -11,7 +11,7 @@ const EmergencyNumbers = () => {
   ]
   return (
     <div className="w-full rounded-lg bg-white p-4 dark:bg-[#213343] dark:text-white">
-      <h2 className="mb-4 text-xl font-bold sm:mb-6 sm:text-2xl">
+      <h2 className="mb-4 text-lg font-bold sm:mb-6 sm:text-2xl">
         {t('emergencyNumbers.title')}
       </h2>
       {emergencyNumbers.map((item, index) => (
@@ -19,7 +19,7 @@ const EmergencyNumbers = () => {
           {index > 0 && (
             <hr className="mb-2 border-t border-gray-300 dark:border-gray-600" />
           )}
-          <div className="flex items-center space-x-3 py-2 sm:space-x-5">
+          <div className="flex items-center py-2 sm:space-x-5">
             <img
               src="/phone.png"
               alt="Phone Icon"
@@ -30,10 +30,10 @@ const EmergencyNumbers = () => {
               alt="Phone Icon White"
               className="hidden h-5 w-5 flex-shrink-0 dark:block sm:h-6 sm:w-6"
             />
-            <span className="flex-shrink-0 text-xl font-bold sm:text-2xl">
+            <span className="!ml-2 flex-shrink-0 text-xl font-bold sm:text-2xl">
               {item.number}
             </span>
-            <span className="truncate text-base text-gray-700 dark:text-gray-300 sm:text-xl">
+            <span className="!ml-2 truncate text-base text-gray-700 dark:text-gray-300 sm:text-lg xl:!ml-5">
               {item.label}
             </span>
           </div>
