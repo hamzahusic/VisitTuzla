@@ -57,7 +57,7 @@ const CurrencyConverter: React.FC = () => {
       <h3 className="mb-4 text-lg font-semibold sm:text-xl">
         {t('currencyConverter.title')}
       </h3>
-      <div className="flex flex-col items-stretch rounded border border-black bg-white dark:border-gray-600 dark:bg-white/10 sm:flex-row sm:items-center">
+      <div className="flex flex-col items-stretch overflow-hidden rounded border border-black bg-white dark:border-gray-600 dark:bg-white/10 sm:flex-row sm:items-center">
         <div
           contentEditable
           suppressContentEditableWarning
