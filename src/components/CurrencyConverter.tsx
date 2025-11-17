@@ -27,11 +27,18 @@ const CurrencyConverter: React.FC = () => {
   }, [])
 
   const handleConvert = () => {
-    // Strict validation: only allow valid numbers (no letters, symbols, or leading zeros except "0" or "0.x")
     const trimmedAmount = amount.trim()
 
     // Check if input is empty
     if (!trimmedAmount) {
+      return
+    }
+
+    // Check for invalid leading zeros (e.g., "0123", "00.5")
+    // Valid: "0", "0.5", "123"
+    // Invalid: "0123", "00.5", "01"
+    if (/^0\d/.test(trimmedAmount)) {
+      alert('Invalid number format. Please remove leading zeros.')
       return
     }
 
