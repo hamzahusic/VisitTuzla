@@ -15,6 +15,8 @@ import { useLocationContext } from './LocationContext'
 import ModalContainer from './ModalContainer'
 import EstablishmentOverview from './EstablishmentOverview'
 import { useTranslation } from 'react-i18next'
+import RateUsModal from './RateUsModal'
+import { useSession } from 'next-auth/react'
 
 type LocationContextType = {
   establishments: Establishment[]
@@ -31,6 +33,10 @@ type LocationContextType = {
   setMaxDistance: Dispatch<SetStateAction<number | string>>
   establishmentOverview: Establishment | undefined
   setEstablishmentsOverview: Dispatch<SetStateAction<Establishment | undefined>>
+  rateModalOpen: boolean
+  setRateModalOpen: Dispatch<SetStateAction<boolean>>
+  hasRated: boolean | null
+  setHasRated: Dispatch<SetStateAction<boolean | null>>
 }
 
 // Create the context
@@ -78,6 +84,66 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
   const [establishmentOverview, setEstablishmentsOverview] = useState<
     Establishment | undefined
   >(undefined)
+
+  const [rateModalOpen, setRateModalOpen] = useState(false)
+  const [hasRated, setHasRated] = useState<boolean | null>(null)
+
+  const { data: session } = useSession()
+  const { t } = useTranslation()
+
+
+   // Fetch rating status kad se učita sesija
+  useEffect(() => {
+    if (!session?.user?.id) {
+      setHasRated(null)
+      return
+    }
+
+    void (async () => {
+      const userHasRated = await checkUserRating()
+      setHasRated(userHasRated)
+    })()
+  }, [session])
+
+  const checkUserRating = async (): Promise<boolean> => {
+    if (!session?.user?.id) return false
+    try {
+      const supabase = createClient()
+      const { data, error } = await supabase
+        .from('ratings')
+        .select('id')
+        .eq('user_id', session.user.id)
+        .maybeSingle()
+      if (error) throw error
+      return !!data
+    } catch (err) {
+      console.error('Error checking rating:', err)
+      return false
+    }
+  }
+
+ 
+
+  const triggerRateUsCheck = async () => {
+    // Ako nema prijavljenog usera, samo postavi hasRated na null i izlazi
+    if (!session?.user?.id) {
+      setHasRated(null)
+      return
+    }
+
+    try {
+      const userHasRated = await checkUserRating()
+      setHasRated(userHasRated)
+
+      // Prikaži modal samo ako korisnik nije ocijenio
+      if (!userHasRated) {
+        setRateModalOpen(true)
+      }
+    } catch (err) {
+      console.error('Error triggering RateUs check:', err)
+    }
+  }
+
 
   useEffect(() => {
     const controller = new AbortController()
@@ -197,7 +263,6 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
     setFilteredEstablishments(filtered)
   }, [selectedType, averagePrice, maxDistance, establishments, location])
 
-  const { t } = useTranslation()
 
   return (
     <EstablishmentContext.Provider
@@ -216,16 +281,26 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
         setMaxDistance,
         establishmentOverview,
         setEstablishmentsOverview,
+        rateModalOpen,
+        setRateModalOpen,
+        hasRated,
+        setHasRated,
       }}
     >
       <ModalContainer
-        modalState={establishmentOverview ? true : false}
-        closeModal={() => setEstablishmentsOverview(undefined)}
-        modalTitle={t('location.details')} 
+        modalState={!!establishmentOverview}
+        closeModal={() => {
+          setEstablishmentsOverview(undefined)
+          void triggerRateUsCheck()  
+        }}
+        modalTitle={t('location.details')}
         modalIcon="/map-marker.png"
       >
         <EstablishmentOverview />
       </ModalContainer>
+
+      <RateUsModal />
+
       {children}
     </EstablishmentContext.Provider>
   )

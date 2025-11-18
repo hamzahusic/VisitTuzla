@@ -1,6 +1,6 @@
 'use client'
 
-import { Home, Inbox, User } from 'lucide-react'
+import { Home, Inbox, Star, User } from 'lucide-react'
 import { useSession } from 'next-auth/react'
 
 import {
@@ -19,6 +19,7 @@ import { NavUser } from './NavUser'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useTranslation } from 'react-i18next'
+//import { title } from 'process'
 
 export function AppSidebar() {
   const { t } = useTranslation()
@@ -41,6 +42,11 @@ export function AppSidebar() {
       title: 'Users',
       url: '/dashboard/users',
       icon: User,
+    },
+    {
+      title: 'Review',
+      url: '/dashboard/rating',
+      icon: Star,
     },
   ]
 
