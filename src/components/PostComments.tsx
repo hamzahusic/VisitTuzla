@@ -45,6 +45,7 @@ const PostComments = ({ post }: { post: Establishment | undefined }) => {
         )
         .eq('location_id', post?.id)
         .eq('type', 'comment')
+        .order('created_at', { ascending: false })
 
       if (error) {
         console.error('Error fetching comments:', error)
