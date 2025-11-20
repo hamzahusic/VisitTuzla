@@ -53,7 +53,6 @@ const ForgotForm = () => {
 
   const { t } = useTranslation()
 
-
   return !isPasswordSent ? (
     <form className="w-full space-y-2" onSubmit={handlePasswordReset}>
       <div>
@@ -66,12 +65,15 @@ const ForgotForm = () => {
           id="email"
           className="w-full rounded-2xl border border-gray-300 p-2 dark:border-gray-600 dark:bg-white/10 dark:text-white dark:placeholder:text-gray-300"
         />
-        <SendButton content={t('send_to_email')} />
+        <SendButton
+          content={t('send_to_email')}
+          disabled={!email.trim() || email.length < 5}
+        />
       </div>
     </form>
   ) : (
     <h1 className="font-gray-200 rounded-md bg-white px-4 py-2 text-2xl dark:bg-[#213343]">
-      {t('password_reset_sent', { email })}    
+      {t('password_reset_sent', { email })}
     </h1>
   )
 }
