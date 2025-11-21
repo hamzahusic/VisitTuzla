@@ -29,3 +29,9 @@ export interface Comments {
   content: string
   users: CommentUser
 }
+
+
+export type RateModalData = {
+  rating: number
+  comment: string
+}

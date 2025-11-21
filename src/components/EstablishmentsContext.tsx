@@ -35,8 +35,8 @@ type LocationContextType = {
   setEstablishmentsOverview: Dispatch<SetStateAction<Establishment | undefined>>
   rateModalOpen: boolean
   setRateModalOpen: Dispatch<SetStateAction<boolean>>
-  hasRated: boolean | null
-  setHasRated: Dispatch<SetStateAction<boolean | null>>
+  triggerRateUsCheck: () => Promise<void>
+
 }
 
 // Create the context
@@ -86,35 +86,22 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
   >(undefined)
 
   const [rateModalOpen, setRateModalOpen] = useState(false)
-  const [hasRated, setHasRated] = useState<boolean | null>(null)
 
   const { data: session } = useSession()
   const { t } = useTranslation()
 
 
-   // Fetch rating status kad se učita sesija
-  useEffect(() => {
-    if (!session?.user?.id) {
-      setHasRated(null)
-      return
-    }
-
-    void (async () => {
-      const userHasRated = await checkUserRating()
-      setHasRated(userHasRated)
-    })()
-  }, [session])
-
   const checkUserRating = async (): Promise<boolean> => {
     if (!session?.user?.id) return false
+
     try {
       const supabase = createClient()
-      const { data, error } = await supabase
+      const { data } = await supabase
         .from('ratings')
         .select('id')
         .eq('user_id', session.user.id)
         .maybeSingle()
-      if (error) throw error
+
       return !!data
     } catch (err) {
       console.error('Error checking rating:', err)
@@ -122,28 +109,21 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
     }
   }
 
- 
-
   const triggerRateUsCheck = async () => {
-    // Ako nema prijavljenog usera, samo postavi hasRated na null i izlazi
     if (!session?.user?.id) {
-      setHasRated(null)
-      return
-    }
+      const guestRated = localStorage.getItem("guestRated")
 
-    try {
-      const userHasRated = await checkUserRating()
-      setHasRated(userHasRated)
-
-      // Prikaži modal samo ako korisnik nije ocijenio
-      if (!userHasRated) {
-        setRateModalOpen(true)
+      if (guestRated === "true") {
+        return
       }
-    } catch (err) {
-      console.error('Error triggering RateUs check:', err)
-    }
+
+    setRateModalOpen(true)
+    return
   }
 
+    const alreadyRated = await checkUserRating()
+    if (!alreadyRated) setRateModalOpen(true)
+  }
 
   useEffect(() => {
     const controller = new AbortController()
@@ -283,8 +263,7 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
         setEstablishmentsOverview,
         rateModalOpen,
         setRateModalOpen,
-        hasRated,
-        setHasRated,
+        triggerRateUsCheck
       }}
     >
       <ModalContainer
@@ -299,7 +278,7 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
         <EstablishmentOverview />
       </ModalContainer>
 
-      <RateUsModal />
+      {rateModalOpen && <RateUsModal closeModal={() => setRateModalOpen(false)} />}
 
       {children}
     </EstablishmentContext.Provider>
