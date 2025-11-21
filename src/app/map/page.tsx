@@ -40,7 +40,7 @@ const Map = () => {
           <AllLocationsMobile />
           <AllLocationsDesktop />
         </div>
-         <div className="fixed mt-4 left-1/2 -translate-x-1/2 z-50">
+         <div className="flex justify-center py-4 z-50">
           <RateUsButton />
         </div>
       </EstablishmentProvider>
