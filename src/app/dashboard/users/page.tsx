@@ -289,7 +289,8 @@ function TimeoutUsersPage() {
                         Remove Timeout
                       </Button>
                     )}
-                    <Button
+                    <Button 
+                      className='dark:bg-black/100'
                       variant={
                         isTimedOut(user.timedout_until) ? 'outline' : 'default'
                       }
