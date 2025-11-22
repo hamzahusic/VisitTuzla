@@ -15,6 +15,8 @@ import { useLocationContext } from './LocationContext'
 import ModalContainer from './ModalContainer'
 import EstablishmentOverview from './EstablishmentOverview'
 import { useTranslation } from 'react-i18next'
+import RateUsModal from './RateUsModal'
+import { useSession } from 'next-auth/react'
 
 type LocationContextType = {
   establishments: Establishment[]
@@ -31,6 +33,10 @@ type LocationContextType = {
   setMaxDistance: Dispatch<SetStateAction<number | string>>
   establishmentOverview: Establishment | undefined
   setEstablishmentsOverview: Dispatch<SetStateAction<Establishment | undefined>>
+  rateModalOpen: boolean
+  setRateModalOpen: Dispatch<SetStateAction<boolean>>
+  triggerRateUsCheck: () => Promise<void>
+
 }
 
 // Create the context
@@ -78,6 +84,37 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
   const [establishmentOverview, setEstablishmentsOverview] = useState<
     Establishment | undefined
   >(undefined)
+
+  const [rateModalOpen, setRateModalOpen] = useState(false)
+
+  const { data: session } = useSession()
+  const { t } = useTranslation()
+
+
+  const checkUserRating = async (): Promise<boolean> => {
+    if (!session?.user?.id) return false
+
+    try {
+      const supabase = createClient()
+      const { data } = await supabase
+        .from('ratings')
+        .select('id')
+        .eq('user_id', session.user.id)
+        .maybeSingle()
+
+      return !!data
+    } catch (err) {
+      console.error('Error checking rating:', err)
+      return false
+    }
+  }
+
+  const triggerRateUsCheck = async () => {
+    if (!session?.user?.id) return 
+
+    const alreadyRated = await checkUserRating()
+    if (!alreadyRated) setRateModalOpen(true)
+  }
 
   useEffect(() => {
     const controller = new AbortController()
@@ -197,7 +234,6 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
     setFilteredEstablishments(filtered)
   }, [selectedType, averagePrice, maxDistance, establishments, location])
 
-  const { t } = useTranslation()
 
   return (
     <EstablishmentContext.Provider
@@ -216,16 +252,28 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
         setMaxDistance,
         establishmentOverview,
         setEstablishmentsOverview,
+        rateModalOpen,
+        setRateModalOpen,
+        triggerRateUsCheck
       }}
     >
       <ModalContainer
-        modalState={establishmentOverview ? true : false}
-        closeModal={() => setEstablishmentsOverview(undefined)}
-        modalTitle={t('location.details')} 
+        modalState={!!establishmentOverview}
+        closeModal={() => {
+          setEstablishmentsOverview(undefined)
+          void triggerRateUsCheck()  
+        }}
+        modalTitle={t('location.details')}
         modalIcon="/map-marker.png"
       >
         <EstablishmentOverview />
       </ModalContainer>
+
+      <RateUsModal
+        modalState={rateModalOpen}
+        closeModal={() => setRateModalOpen(false)}
+      />
+
       {children}
     </EstablishmentContext.Provider>
   )

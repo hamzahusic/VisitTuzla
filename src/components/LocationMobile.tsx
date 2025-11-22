@@ -20,11 +20,18 @@ const LocationMobile = ({
   isLocationView: boolean
   setLocationView: Dispatch<SetStateAction<boolean>>
 }) => {
-  const { setCurrentEstablishment, setEstablishmentsOverview } =
+  const { setCurrentEstablishment, setEstablishmentsOverview, triggerRateUsCheck } =
     useEstablishmentContext()
 
   const translatedDescription = useTranslatedDescription(locationData)
 
+
+  const toggleLocationView = () => {
+    if (isLocationView) {
+      void triggerRateUsCheck()
+    }
+    setLocationView(!isLocationView)
+  }
 
   const setMobileView = () => {
     setLocationView(!isLocationView)
@@ -33,6 +40,7 @@ const LocationMobile = ({
   const handleCalculateDirections = (loc: Establishment) => {
     if (loc) {
       setMobileView()
+      toggleLocationView()
       setCurrentEstablishment(loc)
     }
   }
@@ -52,7 +60,7 @@ const LocationMobile = ({
         </div>
       )}
       <div className="p-5">
-        <button className="flex items-center gap-2" onClick={setMobileView}>
+        <button className="flex items-center gap-2" onClick={toggleLocationView}>
           <Image
             src={arrowIcon}
             width={20}

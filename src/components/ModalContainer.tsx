@@ -22,7 +22,7 @@ const ModalContainer = ({
       onClick={closeModal}
     >
       <div
-        className="w-fit rounded-2xl bg-white p-5 dark:bg-slate-700"
+        className="w-fit rounded-2xl bg-white p-5 dark:bg-slate-800"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex w-full items-center justify-between">

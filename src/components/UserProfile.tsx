@@ -7,6 +7,7 @@ import EditUsernameModal from './EditUsernameModal'
 import { useSession } from 'next-auth/react'
 import { useLocationContext } from './LocationContext'
 import { useTranslation } from 'react-i18next'
+import RateUsModal from './RateUsModal'
 
 interface UserData {
   toggleDropdown: () => void
@@ -27,7 +28,8 @@ const UserProfile = ({
 }: UserData) => {
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false)
   const [isUsernameModalOpen, setIsUsernameModalOpen] = useState(false)
-
+  const [isRateUsOpen, setIsRateUsOpen] = useState(false) 
+ 
   const { data: session, update } = useSession()
   const { location } = useLocationContext()
 
@@ -159,6 +161,18 @@ const UserProfile = ({
               </button>
             </li>
 
+            <li>
+              <button
+                onClick={() => {
+                  setIsRateUsOpen(true)
+                  toggleDropdown()
+                }}
+                className="block w-full px-4 py-2 text-left hover:bg-gray-100 dark:hover:bg-slate-900"
+              >
+                Rate Us
+              </button>
+            </li>
+
             {!location ? (
               <li>
                 <button
@@ -224,6 +238,13 @@ const UserProfile = ({
           onUpdate={(newName) => {
             void updateUsername(newName)
           }}
+        />
+      )}
+
+      {isRateUsOpen && (
+        <RateUsModal
+          modalState={isRateUsOpen}
+          closeModal={() => setIsRateUsOpen(false)}
         />
       )}
     </div>
