@@ -5,7 +5,6 @@ import { useEstablishmentContext } from './EstablishmentsContext'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useTranslation } from 'react-i18next'
-import RateUsButton from './RateUsButton'
 
 
 const MapFilterMobile = () => {
@@ -200,16 +199,9 @@ const MapFilterMobile = () => {
                 onClick={clearFilters}
               >
                 {t('clearFilters')}
-              </button>
-             
-          
-            </div>
-           
-            <div className="flex justify-center mt-3 z-50">
-              <RateUsButton />
+              </button>         
             </div>
           </div>
-          
         </div>
       )}
 

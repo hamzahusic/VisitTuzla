@@ -110,16 +110,7 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
   }
 
   const triggerRateUsCheck = async () => {
-    if (!session?.user?.id) {
-      const guestRated = localStorage.getItem("guestRated")
-
-      if (guestRated === "true") {
-        return
-      }
-
-    setRateModalOpen(true)
-    return
-  }
+    if (!session?.user?.id) return 
 
     const alreadyRated = await checkUserRating()
     if (!alreadyRated) setRateModalOpen(true)
@@ -278,7 +269,10 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
         <EstablishmentOverview />
       </ModalContainer>
 
-      {rateModalOpen && <RateUsModal closeModal={() => setRateModalOpen(false)} />}
+      <RateUsModal
+        modalState={rateModalOpen}
+        closeModal={() => setRateModalOpen(false)}
+      />
 
       {children}
     </EstablishmentContext.Provider>

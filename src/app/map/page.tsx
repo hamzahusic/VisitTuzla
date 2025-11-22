@@ -7,7 +7,6 @@ import LocationPermission from '@/components/LocationPermision'
 import MapFilterDesktop from '@/components/MapFilterDesktop'
 import MapFilterMobile from '@/components/MapFilterMobile'
 import Navbar from '@/components/Navbar'
-import RateUsButton from '@/components/RateUsButton'
 import { useSession } from 'next-auth/react'
 import dynamic from 'next/dynamic'
 
@@ -39,9 +38,6 @@ const Map = () => {
           </div>
           <AllLocationsMobile />
           <AllLocationsDesktop />
-        </div>
-         <div className="flex justify-center py-4 z-50">
-          <RateUsButton />
         </div>
       </EstablishmentProvider>
     </>
