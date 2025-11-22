@@ -20,7 +20,10 @@ export default function RateUsButton() {
           Rate Us
         </button>
 
-      {modalOpen && <RateUsModal closeModal={() => setModalOpen(false)} />}
+      {modalOpen && <RateUsModal 
+        closeModal={() => setModalOpen(false)}
+        modalState={modalOpen} 
+      />}
     </>
   )
 }
