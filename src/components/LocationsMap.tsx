@@ -51,6 +51,11 @@ const getIcon = (type: string, rating?: number): L.DivIcon => {
     bakery: '/mapPinBakery.png',
     caffe: '/mapPinCaffe.png',
     restaurant: '/mapPinRestaurant.png',
+    souvenirs: '/mapPinSouvenir.png',
+    airport: '/mapPinAirport.png',
+    hotel: '/mapPinHotel.png',
+    mall: '/mapPinMall.png',
+    hospital: '/mapPinHospital.png'
   }
 
   const iconUrl = icons[type.toLowerCase()] ?? '/defaultPin.png'
