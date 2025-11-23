@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 import { createClient } from '@/utils/supabase/client'
 import ModalContainer from '@/components/ModalContainer'
+import { useTranslation } from 'react-i18next'
 
 interface UserData {
   id: string
@@ -39,6 +40,8 @@ function TimeoutUsersPage() {
   const [timeoutDate, setTimeoutDate] = useState('')
   const [timeoutTime, setTimeoutTime] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const { t } = useTranslation()
+
 
   const supabase = createClient()
 
@@ -194,7 +197,7 @@ function TimeoutUsersPage() {
   }, [])
 
   const formatDateTime = useCallback((dateString: string | null) => {
-    if (!dateString) return 'No timeout set'
+    if (!dateString) return t('timeoutUsers.noTimeoutSet')
     return new Date(dateString).toLocaleString(undefined, {
       dateStyle: 'medium',
       timeStyle: 'short',
@@ -204,15 +207,15 @@ function TimeoutUsersPage() {
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="mb-8">
-        <h1 className="mb-2 text-3xl font-bold">User Timeout Management</h1>
-        <p className="text-muted-foreground">Manage user access timeouts</p>
+        <h1 className="mb-2 text-3xl font-bold">{t('timeoutUsers.title')}</h1>
+        <p className="text-muted-foreground">{t('timeoutUsers.subtitle')}</p>
       </div>
 
       {/* Search Bar */}
       <div className="relative mb-8">
         <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 transform text-muted-foreground" />
         <Input
-          placeholder="Search users by name or email..."
+          placeholder="search"
           value={searchTerm}
           onChange={(e) => handleSearchChange(e.target.value)}
           className="pl-10"
@@ -222,7 +225,9 @@ function TimeoutUsersPage() {
       {/* Results Info */}
       <div className="mb-6">
         <p className="text-sm text-muted-foreground">
-          Showing {currentUsers.length} of {filteredUsers.length} users
+          {t('timeoutUsers.resultsShowing')} {currentUsers.length}{' '}
+          {t('timeoutUsers.resultsOf')} {filteredUsers.length}{' '}
+          {t('timeoutUsers.resultsUsers')}
           {searchTerm && ` for "${searchTerm}"`}
         </p>
       </div>
@@ -256,7 +261,7 @@ function TimeoutUsersPage() {
                         {user.first_name} {user.last_name}
                       </span>
                       {isTimedOut(user.timedout_until) && (
-                        <Badge variant="destructive">Timed Out</Badge>
+                        <Badge variant="destructive">{t('timeoutUsers.timedOutBadge')}</Badge>
                       )}
                     </div>
 
@@ -274,7 +279,7 @@ function TimeoutUsersPage() {
                             : 'text-muted-foreground'
                         }
                       >
-                        Timeout: {formatDateTime(user.timedout_until)}
+                        {t('timeoutUsers.timeoutLabel')}: {formatDateTime(user.timedout_until)}
                       </span>
                     </div>
                   </div>
@@ -286,7 +291,7 @@ function TimeoutUsersPage() {
                         size="sm"
                         onClick={() => handleRemoveTimeout(user.id)}
                       >
-                        Remove Timeout
+                        {t('timeoutUsers.removeTimeout')}
                       </Button>
                     )}
                     <Button 
@@ -298,9 +303,9 @@ function TimeoutUsersPage() {
                       onClick={() => handleTimeoutClick(user)}
                     >
                       <Clock className="mr-2 h-4 w-4" />
-                      {isTimedOut(user.timedout_until)
-                        ? 'Update Timeout'
-                        : 'Set Timeout'}
+                        {isTimedOut(user.timedout_until)
+                        ? t('timeoutUsers.updateTimeout')
+                        : t('timeoutUsers.setTimeout')}
                     </Button>
                   </div>
                 </div>
@@ -310,7 +315,7 @@ function TimeoutUsersPage() {
         </div>
       ) : !isLoading && currentUsers.length === 0 ? (
         <div className="py-12 text-center">
-          <p className="text-muted-foreground">No users found</p>
+          <p className="text-muted-foreground">{t('timeoutUsers.noUsersFound')}</p>
         </div>
       ) : null}
 
@@ -324,7 +329,7 @@ function TimeoutUsersPage() {
             disabled={currentPage === 1}
           >
             <ChevronLeft className="h-4 w-4" />
-            Previous
+            {t('timeoutUsers.paginationPrevious')}
           </Button>
 
           <div className="flex items-center gap-1">
@@ -353,7 +358,7 @@ function TimeoutUsersPage() {
             }
             disabled={currentPage === totalPages}
           >
-            Next
+             {t('timeoutUsers.paginationNext')}
             <ChevronRight className="h-4 w-4" />
           </Button>
         </div>
@@ -367,14 +372,14 @@ function TimeoutUsersPage() {
       >
         <div className="min-w-[300px] space-y-4 py-4">
           <p className="text-sm text-muted-foreground">
-            Set timeout for{' '}
+           {t('timeoutUsers.modalSetFor')}{' '}
             <span className="font-semibold">
               {selectedUser?.first_name} {selectedUser?.last_name}
             </span>
           </p>
 
           <div className="space-y-2">
-            <Label htmlFor="timeout-date">Date</Label>
+            <Label htmlFor="timeout-date">{t('timeoutUsers.modalDate')}</Label>
             <Input
               id="timeout-date"
               type="date"
@@ -386,7 +391,7 @@ function TimeoutUsersPage() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="timeout-time">Time</Label>
+            <Label htmlFor="timeout-time">{t('timeoutUsers.modalTime')}</Label>
             <Input
               id="timeout-time"
               type="time"
@@ -398,11 +403,11 @@ function TimeoutUsersPage() {
 
           <div className="rounded-md bg-muted p-3">
             <p className="text-sm">
-              User will be timed out until:{' '}
+              {t('timeoutUsers.modalUntil')}{' '}
               <span className="font-semibold">
                 {timeoutDate && timeoutTime
                   ? new Date(`${timeoutDate}T${timeoutTime}`).toLocaleString()
-                  : 'Select date and time'}
+                  : t('timeoutUsers.modalSelectDateTime')}
               </span>
             </p>
           </div>
@@ -413,14 +418,15 @@ function TimeoutUsersPage() {
               onClick={closeModal}
               disabled={isSubmitting}
             >
-              Cancel
+              {t('timeoutUsers.btnCancel')}
             </Button>
             <Button
               onClick={handleSubmitTimeout}
               disabled={!timeoutDate || !timeoutTime || isSubmitting}
             >
-              {isSubmitting ? 'Setting...' : 'Set Timeout'}
-            </Button>
+              {isSubmitting
+                ? t('timeoutUsers.btnSetting')
+                : t('timeoutUsers.btnSetTimeout')}            </Button>
           </div>
         </div>
       </ModalContainer>

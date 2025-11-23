@@ -5,6 +5,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Star } from "lucide-react"
 import { createClient } from "@/utils/supabase/client"
+import { useTranslation } from "react-i18next"
 
 interface RatingRow {
   id: number
@@ -34,6 +35,8 @@ interface UserData {
 export default function RatingsDashboard() {
   const [ratings, setRatings] = useState<RatingData[]>([])
   const [isLoading, setIsLoading] = useState(true)
+  const { t } = useTranslation()
+
 
   const [count1, setCount1] = useState(0)
   const [count2, setCount2] = useState(0)
@@ -96,7 +99,7 @@ export default function RatingsDashboard() {
       setRatings(mappedRatings)
     } catch (err) {
       console.error(err)
-      alert("Failed to fetch ratings")
+      alert(t("ratings.errorFetch"))
     } finally {
       setIsLoading(false)
     }
@@ -138,7 +141,7 @@ export default function RatingsDashboard() {
 
   return (
     <div className="container mx-auto px-4 py-5 space-y-4">
-      <h1 className="text-3xl font-bold">Ratings Dashboard</h1>
+      <h1 className="text-3xl font-bold">{t("ratings.title")}</h1>
 
       {isLoading ? (
         <div className="flex h-48 items-center justify-center">
@@ -147,7 +150,7 @@ export default function RatingsDashboard() {
       ) : (
         <>
           {/* Average rating */}
-          <h2 className="text-l">Average Rating</h2>
+          <h2 className="text-l">{t("ratings.average")}</h2>
           <Card>
             <CardContent className="flex items-center gap-4 mt-5">
               <div className="text-5xl font-bold">
@@ -165,12 +168,12 @@ export default function RatingsDashboard() {
                   />
                 ))}
               </div>
-              <Badge variant="secondary">{ratings.length} reviews</Badge>
+              <Badge variant="secondary">{ratings.length} {t("ratings.reviews")}</Badge>
             </CardContent>
           </Card>
 
           {/* Count per rating */}
-          <h2 className="text-l">Count per rating</h2>
+          <h2 className="text-l">{t("ratings.countPerRating")}</h2>
           <Card>
             <CardContent className="space-y-1 mt-5">
               {[count1, count2, count3, count4, count5].map((count, i) => {
@@ -202,7 +205,7 @@ export default function RatingsDashboard() {
           </Card>
 
           {/* Comments */}
-          <h2 className="text-l">Comments</h2>
+          <h2 className="text-l">{t("ratings.comments")}</h2>
           <div className="grid gap-2">
             {ratings.filter(r => r.comment).map(r => (
               <Card key={r.id}>
@@ -235,7 +238,7 @@ export default function RatingsDashboard() {
             ))}
 
             {ratings.filter(r => r.comment).length === 0 && (
-              <p className="text-gray-500">No comments yet.</p>
+              <p className="text-gray-500">{t("ratings.noComments")}</p>
             )}
           </div>
         </>

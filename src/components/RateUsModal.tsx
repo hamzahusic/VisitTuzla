@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { createClient } from '@/utils/supabase/client'
 import { useSession } from 'next-auth/react'
 import ModalContainer from './ModalContainer'
+import { useTranslation } from 'react-i18next'
 
 interface RateUsModalProps {
   closeModal: () => void
@@ -25,6 +26,7 @@ export default function RateUsModal({ closeModal, modalState }: RateUsModalProps
   const [rating, setRating] = useState(0)
   const [comment, setComment] = useState('')
   const [fetchedRating, setFetchedRating] = useState(false)
+  const { t } = useTranslation()
 
   // Fetch user rating
   useEffect(() => {
@@ -91,17 +93,19 @@ export default function RateUsModal({ closeModal, modalState }: RateUsModalProps
       closeModal()
     } catch (err) {
       console.error(err)
-      alert('Failed to submit rating.')
+      alert(t('rateUs.submitError'))
     } finally {
       setLoading(false)
     }
   }
+  
+
 
   return (
     <ModalContainer
       modalState={modalState}
       closeModal={closeModal}
-      modalTitle="Rate Us"
+      modalTitle={t('rateUs.title')}
       modalIcon="star.png"
     >
       {/* Stars */}
@@ -123,7 +127,7 @@ export default function RateUsModal({ closeModal, modalState }: RateUsModalProps
       {/* Comment */}
       <textarea
         className="w-full mb-4 mt-2 p-2 rounded-md border border-gray-300 dark:bg-slate-700 dark:text-white"
-        placeholder="Leave a comment (optional)"
+        placeholder={t('rateUs.commentPlaceholder')}
         value={comment}
         onChange={(e) => setComment(e.target.value)}
         disabled={loading}
@@ -135,7 +139,7 @@ export default function RateUsModal({ closeModal, modalState }: RateUsModalProps
         onClick={handleSave}
         disabled={!fetchedRating || loading || rating === 0}
       >
-        {loading ? 'Saving...' : 'Save'}
+        {loading ? t('rateUs.saving') : t('rateUs.save')}
       </button>
     </ModalContainer>
   )

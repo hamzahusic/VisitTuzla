@@ -4,6 +4,8 @@ import { initReactI18next } from "react-i18next";
 const resources = {
     english: {
         translation: {
+            users:"Users",
+            Review: "Reviews",
             welcome: "Welcome",
             headline: "The best place to learn and find out about Tuzla",
             description:
@@ -83,7 +85,8 @@ const resources = {
             },
             review: {
                 loginPrompt: "Want to leave a review?",
-                logIn: "Log in"
+                logIn: "Log in",
+                saved: "Review is saved"
             },
             profile: {
                 editProfilePicture: "Edit profile picture",
@@ -101,7 +104,8 @@ const resources = {
                 saveChanges: "Save Changes",
                 cancel: "Cancel",
                 firstNameRequired: "First name is required",
-                "adminDashboard": "Admin Dashboard"
+                "adminDashboard": "Admin Dashboard",
+                rateUs: "Rate Us"
 
             },
             login: {
@@ -319,13 +323,77 @@ const resources = {
                 "october": "October",
                 "november": "November",
                 "december": "December"
+            },
+            "rateUs": {
+                "title": "Rate Us",
+                "commentPlaceholder": "Leave a comment (optional)",
+                "save": "Save",
+                "saving": "Saving...",
+                "submitError": "Failed to submit rating."
+            },
+            "timeoutUsers": {
+                "title": "User Timeout Management",
+                "subtitle": "Manage user access timeouts",
+
+                "searchPlaceholder": "Search users by name or email...",
+                "resultsShowing": "Showing",
+                "resultsOf": "of",
+                "resultsUsers": "users",
+                "resultsFor": "for",
+
+                "loading": "Loading...",
+                "noUsersFound": "No users found",
+
+                "timedOutBadge": "Timed Out",
+                "timeoutLabel": "Timeout",
+                "noTimeoutSet": "No timeout set",
+
+                "removeTimeout": "Remove Timeout",
+                "setTimeout": "Set Timeout",
+                "updateTimeout": "Update Timeout",
+
+                "modalTitle": "Set User Timeout",
+                "modalSetFor": "Set timeout for",
+                "modalDate": "Date",
+                "modalTime": "Time",
+                "modalUntil": "User will be timed out until:",
+                "modalSelectDateTime": "Select date and time",
+
+                "btnCancel": "Cancel",
+                "btnSetting": "Setting...",
+                "btnSetTimeout": "Set Timeout",
+
+                "paginationPrevious": "Previous",
+                "paginationNext": "Next",
+
+                "errorFetch": "Failed to fetch users. Please try again.",
+                "errorTimeoutPast": "Please select a future date and time",
+                "errorSetTimeout": "Failed to set timeout. Please try again.",
+                "errorRemove": "Failed to remove timeout. Please try again.",
+                "confirmRemove": "Remove timeout for this user?"
+            },
+            "ratings": {
+                "title": "Ratings Dashboard",
+                "average": "Average Rating",
+                "reviews": "reviews",
+                "countPerRating": "Count per rating",
+                "comments": "Comments",
+                "noComments": "No comments yet.",
+                "errorFetch": "Failed to fetch ratings"
             }
+
+
         },
       
     },
 
+
+
+
     german: {
         translation: {
+            users: "Benutzer",
+            Review: "Bewertungen",
             welcome: "Willkommen",
             headline: "Der beste Ort, um zu lernen über Tuzla und mehr",
             description:
@@ -405,7 +473,8 @@ const resources = {
             },
             review: {
                 loginPrompt: "Möchten Sie eine Bewertung hinterlassen?",
-                logIn: "Anmelden"
+                logIn: "Anmelden",
+                saved: "Bewertung wird gespeichert"
             },
             profile: {
                 editProfilePicture: "Profilbild bearbeiten",
@@ -423,7 +492,8 @@ const resources = {
                 saveChanges: "Änderungen speichern",
                 cancel: "Abbrechen",
                 firstNameRequired: "Vorname ist erforderlich",
-                "adminDashboard": "Admin-Dashboard"
+                "adminDashboard": "Admin-Dashboard",
+                rateUs: "Bewerten Sie uns"
             },
             login: {
                 alreadyLogged: "Sie sind bereits angemeldet.",
@@ -640,7 +710,65 @@ const resources = {
                 "october": "Oktober",
                 "november": "November",
                 "december": "Dezember"
+            },
+            "rateUs": {
+                "title": "Bewerte uns",
+                "commentPlaceholder": "Hinterlassen Sie einen Kommentar (optional)",
+                "save": "Speichern",
+                "saving": "Speichere...",
+                "submitError": "Bewertung konnte nicht gesendet werden."
+            },
+            "timeoutUsers": {
+                "title": "Benutzer-Timeout Verwaltung",
+                "subtitle": "Verwalten Sie Zugriffsbeschränkungen für Benutzer",
+
+                "searchPlaceholder": "Benutzer nach Name oder E-Mail suchen...",
+                "resultsShowing": "Zeige",
+                "resultsOf": "von",
+                "resultsUsers": "Benutzern",
+                "resultsFor": "für",
+
+                "loading": "Laden...",
+                "noUsersFound": "Keine Benutzer gefunden",
+
+                "timedOutBadge": "Timeout aktiv",
+                "timeoutLabel": "Timeout",
+                "noTimeoutSet": "Kein Timeout gesetzt",
+
+                "removeTimeout": "Timeout entfernen",
+                "setTimeout": "Timeout setzen",
+                "updateTimeout": "Timeout aktualisieren",
+
+                "modalTitle": "Benutzer-Timeout setzen",
+                "modalSetFor": "Timeout setzen für",
+                "modalDate": "Datum",
+                "modalTime": "Zeit",
+                "modalUntil": "Benutzer ist gesperrt bis:",
+                "modalSelectDateTime": "Datum und Uhrzeit auswählen",
+
+                "btnCancel": "Abbrechen",
+                "btnSetting": "Speichere...",
+                "btnSetTimeout": "Timeout setzen",
+
+                "paginationPrevious": "Zurück",
+                "paginationNext": "Weiter",
+
+                "errorFetch": "Fehler beim Laden der Benutzer. Bitte erneut versuchen.",
+                "errorTimeoutPast": "Bitte wählen Sie ein zukünftiges Datum und Uhrzeit.",
+                "errorSetTimeout": "Timeout konnte nicht gesetzt werden. Bitte erneut versuchen.",
+                "errorRemove": "Timeout konnte nicht entfernt werden. Bitte erneut versuchen.",
+                "confirmRemove": "Timeout für diesen Benutzer entfernen?"
+            },
+            "ratings": {
+                "title": "Bewertungsübersicht",
+                "average": "Durchschnittliche Bewertung",
+                "reviews": "Bewertungen",
+                "countPerRating": "Anzahl pro Bewertung",
+                "comments": "Kommentare",
+                "noComments": "Noch keine Kommentare.",
+                "errorFetch": "Fehler beim Laden der Bewertungen"
             }
+
 
         },
       
@@ -649,6 +777,8 @@ const resources = {
 
     bosnian: {
         "translation": {
+            users: "Korisnici",
+            Review: "Ocjene",
             "welcome": "Dobrodošli",
             "headline": "Najbolje mjesto za upoznavanje i istraživanje Tuzle",
             "description": "Istražite srce Tuzle, grada bogatog historijom, kulturom i prirodnim ljepotama. Visit Tuzla je tu da vaš posjet učini nezaboravnim, vodeći vas do najboljih atrakcija i pomažući da se lako snalazite pomoću interaktivnih mapa.",
@@ -727,7 +857,8 @@ const resources = {
             },
             "review": {
             "loginPrompt": "Želite ostaviti recenziju?",
-            "logIn": "Prijavite se"
+            "logIn": "Prijavite se",
+            saved: "Ocjena je spremljena"
             },
             "profile": {
             "editProfilePicture": "Uredi profilnu sliku",
@@ -745,7 +876,8 @@ const resources = {
             "saveChanges": "Sačuvaj promjene",
             "cancel": "Otkaži",
             "firstNameRequired": "Ime je obavezno",
-            "adminDashboard": "Admin panel"
+            "adminDashboard": "Admin panel",
+            rateUs: "Ocijenite nas"
             },
             "login": {
             "alreadyLogged": "Već ste prijavljeni.",
@@ -951,7 +1083,65 @@ const resources = {
             "october": "Oktobar",
             "november": "Novembar",
             "december": "Decembar"
+            },
+            "rateUs": {
+                "title": "Ocijeni nas",
+                "commentPlaceholder": "Ostavite komentar (opcionalno)",
+                "save": "Sačuvaj",
+                "saving": "Spremam...",
+                "submitError": "Neuspješno slanje ocjene."
+            },
+            "timeoutUsers": {
+                "title": "Upravljanje korisničkim timeout-om",
+                "subtitle": "Upravljajte vremenskim ograničenjima pristupa korisnika",
+
+                "searchPlaceholder": "Pretraži korisnike po imenu ili emailu...",
+                "resultsShowing": "Prikazano",
+                "resultsOf": "od",
+                "resultsUsers": "korisnika",
+                "resultsFor": "za",
+
+                "loading": "Učitavanje...",
+                "noUsersFound": "Nema pronađenih korisnika",
+
+                "timedOutBadge": "Timeout aktivan",
+                "timeoutLabel": "Timeout",
+                "noTimeoutSet": "Timeout nije postavljen",
+
+                "removeTimeout": "Ukloni timeout",
+                "setTimeout": "Postavi timeout",
+                "updateTimeout": "Ažuriraj timeout",
+
+                "modalTitle": "Postavljanje timeout-a",
+                "modalSetFor": "Postavi timeout za",
+                "modalDate": "Datum",
+                "modalTime": "Vrijeme",
+                "modalUntil": "Korisnik će biti zaključan do:",
+                "modalSelectDateTime": "Odaberite datum i vrijeme",
+
+                "btnCancel": "Otkaži",
+                "btnSetting": "Postavljam...",
+                "btnSetTimeout": "Postavi timeout",
+
+                "paginationPrevious": "Prethodno",
+                "paginationNext": "Sljedeće",
+
+                "errorFetch": "Neuspjelo dohvatanje korisnika. Pokušajte ponovo.",
+                "errorTimeoutPast": "Odaberite datum i vrijeme u budućnosti",
+                "errorSetTimeout": "Neuspješno postavljanje timeout-a. Pokušajte ponovo.",
+                "errorRemove": "Neuspješno uklanjanje timeout-a. Pokušajte ponovo.",
+                "confirmRemove": "Ukloniti timeout za ovog korisnika?"
+            },
+            "ratings": {
+                "title": "Pregled ocjena",
+                "average": "Prosječna ocjena",
+                "reviews": "ocjena",
+                "countPerRating": "Broj po ocjeni",
+                "comments": "Komentari",
+                "noComments": "Još nema komentara.",
+                "errorFetch": "Neuspjelo dohvaćanje ocjena"
             }
+
         }
 
     }
