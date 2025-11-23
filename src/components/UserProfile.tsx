@@ -169,7 +169,7 @@ const UserProfile = ({
                 }}
                 className="block w-full px-4 py-2 text-left hover:bg-gray-100 dark:hover:bg-slate-900"
               >
-                Rate Us
+                {t('profile.rateUs')}
               </button>
             </li>
 

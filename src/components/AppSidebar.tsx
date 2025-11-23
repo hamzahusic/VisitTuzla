@@ -39,12 +39,12 @@ export function AppSidebar() {
       icon: Inbox,
     },
     {
-      title: 'Users',
+      title: t('users'),
       url: '/dashboard/users',
       icon: User,
     },
     {
-      title: 'Review',
+      title: t('Review'),
       url: '/dashboard/rating',
       icon: Star,
     },
