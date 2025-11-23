@@ -49,7 +49,7 @@ deploy_dev:
     - npm install netlify-cli -g
     - pnpm install --frozen-lockfile
     - netlify deploy --site $NETLIFY_SITE_ID --auth $NETLIFY_AUTH_TOKEN --build > deploy_output.txt
-    - grep -o 'https://[a-f0-9-]*--visit-tuzla.netlify.app' deploy_output.txt | awk '{print "PREVIEW_URL=" $1}' > deploy.env
+    - grep -o 'https://[a-f0-9-]*--visit-tuzla-app.netlify.app' deploy_output.txt | awk '{print "PREVIEW_URL=" $1}' > deploy.env
     
     - |
       if [ ! -s deploy.env ]; then
@@ -127,7 +127,7 @@ deploy:
   stage: deploy 
   environment: 
     name: production 
-    url: https://visit-tuzla.netlify.app 
+    url: https://visit-tuzla-app.netlify.app 
   only: 
     - main 
   script: 
