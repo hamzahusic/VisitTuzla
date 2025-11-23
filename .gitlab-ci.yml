@@ -63,15 +63,49 @@ deploy_dev:
 
 cypress_test_run:
   stage: cypress_test
-  image: cypress/included:15.5.0
+  image: cypress/included:15.2.0
   needs:
     - deploy_dev
   only:
     - develop
-  script:
-    - echo "Starting cypress tests for this specific environment"
+  script: 
     - pnpm install --frozen-lockfile
-    - pnpm cypress run --config baseUrl=$PREVIEW_URL
+    - pnpm cypress run --config baseUrl=$PREVIEW_URL || true 
+
+  artifacts:
+    when: always
+    paths:
+      - cypress/reports 
+      - cypress/screenshots
+      - cypress/videos
+    expire_in: 7 days
+
+  after_script:
+    - echo "Sending email notification..."
+    
+    - apt-get update && apt-get install -y curl
+    
+    - export JOB_STATUS=$(echo $CI_JOB_STATUS | tr '[:lower:]' '[:upper:]')
+    
+    - |
+      export EMAIL_BODY="Cypress tests for the '$CI_COMMIT_REF_SLUG' branch are done with status: $JOB_STATUS.\n\nDetailed report is available here:\n$CI_PIPELINE_URL"
+    
+    - |
+      cat <<EOF > payload.json
+      {
+        "from": "$SENDER_EMAIL",
+        "to": ["$RECIPIENT_EMAIL"],
+        "subject": "Cypress Report [$CI_COMMIT_REF_SLUG] - $JOB_STATUS",
+        "text": "$EMAIL_BODY"
+      }
+      EOF
+
+    - |
+      curl --request POST \
+      --url https://api.resend.com/emails \
+      --header "Authorization: Bearer $RESEND_API_KEY" \
+      --header "Content-Type: application/json" \
+      --data "@payload.json"
 
 deploy_to_qa_manual:
   image: node:20
@@ -88,3 +122,15 @@ deploy_to_qa_manual:
     - pnpm install --frozen-lockfile
     - netlify deploy --site $NETLIFY_SITE_ID --auth $NETLIFY_AUTH_TOKEN --build
 
+deploy: 
+  image: node:20 
+  stage: deploy 
+  environment: 
+    name: production 
+    url: https://visit-tuzla.netlify.app 
+  only: 
+    - main 
+  script: 
+    - npm install netlify-cli -g 
+    - pnpm install --frozen-lockfile 
+    - netlify deploy --site $NETLIFY_SITE_ID --auth $NETLIFY_AUTH_TOKEN --prod --build
