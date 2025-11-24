@@ -174,3 +174,7 @@ html.dark .leaflet-routing-container {
     margin-top: 1.5px;
   }
 }
+
+.leaflet-routing-collapse-btn {
+  display: none !important;
+}

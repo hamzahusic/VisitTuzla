@@ -1,6 +1,7 @@
 'use client'
 
-import React, { useEffect, useRef, useState } from 'react'
+import type React from 'react'
+import { useEffect, useRef, useState } from 'react'
 import L from 'leaflet'
 import { MapContainer, TileLayer, LayersControl, useMap } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
@@ -8,9 +9,11 @@ import 'leaflet-routing-machine/dist/leaflet-routing-machine.css'
 import { useEstablishmentContext } from './EstablishmentsContext'
 import { useLocationContext } from './LocationContext'
 
-import { type Establishment } from '../types/types'
+import type { Establishment } from '../types/types'
 
-const MapConsumer: React.FC<{ setMap: (map: L.Map) => void }> = ({ setMap }) => {
+const MapConsumer: React.FC<{ setMap: (map: L.Map) => void }> = ({
+  setMap,
+}) => {
   const map = useMap()
   useEffect(() => {
     setMap(map)
@@ -27,8 +30,11 @@ const initializeRoutingMachine = async () => {
 }
 
 const LocationsMap: React.FC = () => {
-  const { filteredEstablishments, currentEstablishment, setEstablishmentsOverview } =
-    useEstablishmentContext()
+  const {
+    filteredEstablishments,
+    currentEstablishment,
+    setEstablishmentsOverview,
+  } = useEstablishmentContext()
   const { location } = useLocationContext()
 
   const [map, setMap] = useState<L.Map | null>(null)
@@ -46,23 +52,23 @@ const LocationsMap: React.FC = () => {
     void loadRoutingMachine()
   }, [])
 
-const getIcon = (type: string, rating?: number): L.DivIcon => {
-  const icons: Record<string, string> = {
-    bakery: '/mapPinBakery.png',
-    caffe: '/mapPinCaffe.png',
-    restaurant: '/mapPinRestaurant.png',
-    souvenirs: '/mapPinSouvenir.png',
-    airport: '/mapPinAirport.png',
-    hotel: '/mapPinHotel.png',
-    mall: '/mapPinMall.png',
-    hospital: '/mapPinHospital.png'
-  }
+  const getIcon = (type: string, rating?: number): L.DivIcon => {
+    const icons: Record<string, string> = {
+      bakery: '/mapPinBakery.png',
+      caffe: '/mapPinCaffe.png',
+      restaurant: '/mapPinRestaurant.png',
+      souvenirs: '/mapPinSouvenir.png',
+      airport: '/mapPinAirport.png',
+      hotel: '/mapPinHotel.png',
+      mall: '/mapPinMall.png',
+      hospital: '/mapPinHospital.png',
+    }
 
-  const iconUrl = icons[type.toLowerCase()] ?? '/defaultPin.png'
-  const displayRating = rating ? rating.toFixed(1) : ''
+    const iconUrl = icons[type.toLowerCase()] ?? '/defaultPin.png'
+    const displayRating = rating ? rating.toFixed(1) : ''
 
     return L.divIcon({
-    html: `
+      html: `
       <div style="position: relative; display: inline-block;">
         <img 
           src="${iconUrl}" 
@@ -90,29 +96,32 @@ const getIcon = (type: string, rating?: number): L.DivIcon => {
         }
       </div>
     `,
-    iconSize: [70, 70],
-    iconAnchor: [35, 70],
-    popupAnchor: [0, -70],
-    className: 'custom-google-pin',
-  })
-}
-
+      iconSize: [70, 70],
+      iconAnchor: [35, 70],
+      popupAnchor: [0, -70],
+      className: 'custom-google-pin',
+    })
+  }
 
   const addToggleButton = (map: L.Map) => {
     const ToggleControl = L.Control.extend({
-      onAdd: function () {
+      onAdd: () => {
         const button = L.DomUtil.create(
           'button',
           'leaflet-bar leaflet-control leaflet-control-custom'
         )
 
-        button.innerHTML = '✖' 
-        button.title = directionsVisible ? 'Minimize directions' : 'Show directions'
+        button.innerHTML = '✖'
+        button.title = directionsVisible
+          ? 'Minimize directions'
+          : 'Show directions'
         button.style.width = '30px'
         button.style.height = '30px'
         button.style.cursor = 'pointer'
 
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+        const prefersDark = window.matchMedia(
+          '(prefers-color-scheme: dark)'
+        ).matches
         const applyTheme = (dark: boolean) => {
           if (dark) {
             button.style.background = '#000'
@@ -125,11 +134,12 @@ const getIcon = (type: string, rating?: number): L.DivIcon => {
           }
         }
 
-      applyTheme(prefersDark)
+        applyTheme(prefersDark)
 
-      const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
-      const themeChangeHandler = (e: MediaQueryListEvent) => applyTheme(e.matches)
-      mediaQuery.addEventListener('change', themeChangeHandler)
+        const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
+        const themeChangeHandler = (e: MediaQueryListEvent) =>
+          applyTheme(e.matches)
+        mediaQuery.addEventListener('change', themeChangeHandler)
 
         L.DomEvent.on(button, 'click', () => {
           if (routingMachineRef.current) {
@@ -139,7 +149,9 @@ const getIcon = (type: string, rating?: number): L.DivIcon => {
               container.style.display = isVisible ? 'none' : 'block'
               setDirectionsVisible(!isVisible)
               button.innerHTML = !isVisible ? '✖' : '↓'
-              button.title = !isVisible ? 'Minimize directions' : 'Show directions'
+              button.title = !isVisible
+                ? 'Minimize directions'
+                : 'Show directions'
             }
           }
         })
@@ -154,7 +166,8 @@ const getIcon = (type: string, rating?: number): L.DivIcon => {
   }
 
   const calculateDirections = () => {
-    if (!map || !location || !currentEstablishment || !routingMachineLoaded) return
+    if (!map || !location || !currentEstablishment || !routingMachineLoaded)
+      return
 
     if (routingMachineRef.current) {
       map.removeControl(routingMachineRef.current)
@@ -170,8 +183,13 @@ const getIcon = (type: string, rating?: number): L.DivIcon => {
       if (layer instanceof L.Marker) map.removeLayer(layer)
     })
 
-    const createMarker = (i: number, waypoint: L.Routing.Waypoint, _n: number) => {
-      const icon = i === 0 ? getIcon('default') : getIcon(currentEstablishment.type)
+    const createMarker = (
+      i: number,
+      waypoint: L.Routing.Waypoint,
+      _n: number
+    ) => {
+      const icon =
+        i === 0 ? getIcon('default') : getIcon(currentEstablishment.type)
       const title = i === 0 ? 'Your Location' : currentEstablishment.name
       const marker = L.marker(waypoint.latLng, { icon })
       marker.bindPopup(`<strong>${title}</strong>`)
@@ -215,8 +233,12 @@ const getIcon = (type: string, rating?: number): L.DivIcon => {
       if (layer instanceof L.Marker) map.removeLayer(layer)
     })
     filteredEstablishments.forEach((loc: Establishment) => {
-      L.marker([loc.latitude, loc.longitude], { icon: getIcon(loc.type, loc.rating) })
-        .bindPopup(`<strong>${loc.name}</strong><br />${loc.type}<br/>  ${loc.rating ? `⭐ ${loc.rating.toFixed(1)}/5` : 'No rating yet'} `)
+      L.marker([loc.latitude, loc.longitude], {
+        icon: getIcon(loc.type, loc.rating),
+      })
+        .bindPopup(
+          `<strong>${loc.name}</strong><br />${loc.type}<br/>  ${loc.rating ? `⭐ ${loc.rating.toFixed(1)}/5` : 'No rating yet'} `
+        )
         .on('click', () => {
           setEstablishmentsOverview(loc)
 
@@ -234,15 +256,58 @@ const getIcon = (type: string, rating?: number): L.DivIcon => {
         })
         .addTo(map)
     })
-  
   }, [map, filteredEstablishments])
 
   useEffect(() => {
     if (currentEstablishment && routingMachineLoaded) {
       calculateDirections()
+    } else if (!currentEstablishment && map) {
+      // Remove routing control if it exists
+      if (routingMachineRef.current) {
+        map.removeControl(routingMachineRef.current)
+        routingMachineRef.current = null
+      }
+
+      // Remove toggle button if it exists
+      if (toggleControlRef.current) {
+        map.removeControl(toggleControlRef.current)
+        toggleControlRef.current = null
+      }
+
+      // Clear all markers from the map (route markers)
+      map.eachLayer((layer) => {
+        if (layer instanceof L.Marker) {
+          map.removeLayer(layer)
+        }
+      })
+
+      // Re-add establishment markers
+      filteredEstablishments.forEach((loc: Establishment) => {
+        L.marker([loc.latitude, loc.longitude], {
+          icon: getIcon(loc.type, loc.rating),
+        })
+          .bindPopup(
+            `<strong>${loc.name}</strong><br />${loc.type}<br/>  ${loc.rating ? `⭐ ${loc.rating.toFixed(1)}/5` : 'No rating yet'} `
+          )
+          .on('click', () => {
+            setEstablishmentsOverview(loc)
+
+            if (routingMachineRef.current) {
+              map.removeControl(routingMachineRef.current)
+              routingMachineRef.current = null
+            }
+            if (toggleControlRef.current) {
+              map.removeControl(toggleControlRef.current)
+              toggleControlRef.current = null
+            }
+
+            setDirectionsVisible(true)
+            setRefreshDirections((prev) => prev + 1)
+          })
+          .addTo(map)
+      })
     }
   }, [currentEstablishment, routingMachineLoaded, location, refreshDirections])
-
 
   return (
     <MapContainer
