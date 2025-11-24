@@ -59,7 +59,6 @@ export function EstablishmentForm({
 
   const { t } = useTranslation()
 
-
   useEffect(() => {
     if (mode === 'update' && establishmentId) {
       setIsLoading(true)
@@ -205,17 +204,19 @@ export function EstablishmentForm({
     )
   }
 
-  
-
   return (
     <Card className="mx-auto max-w-2xl">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <MapPin className="h-5 w-5" />
-            {mode === 'create' ? t('admin.create_title') : t('admin.update_title')}
+          {mode === 'create'
+            ? t('admin.create_title')
+            : t('admin.update_title')}
         </CardTitle>
         <CardDescription>
-          {mode === 'create' ? t('admin.create_description') : t('admin.update_description')}
+          {mode === 'create'
+            ? t('admin.create_description')
+            : t('admin.update_description')}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -352,7 +353,7 @@ export function EstablishmentForm({
           {/* Image Upload */}
           <div className="space-y-4">
             <Label className="flex items-center gap-2">
-              <ImageIcon className="h-4 w-4" /> {t('admin.image')}
+              <ImageIcon className="h-4 w-4" /> {t('admin.image')} *
             </Label>
 
             {!imagePreview ? (
@@ -364,7 +365,10 @@ export function EstablishmentForm({
                   <div className="flex flex-col items-center justify-center pb-6 pt-5">
                     <Upload className="mb-2 h-8 w-8 text-muted-foreground" />
                     <p className="mb-2 text-sm text-muted-foreground">
-                      <span className="font-semibold">{t('admin.click_to_upload')}</span> {t('admin.or_drag')}
+                      <span className="font-semibold">
+                        {t('admin.click_to_upload')}
+                      </span>{' '}
+                      {t('admin.or_drag')}
                     </p>
                     <p className="text-xs text-muted-foreground">
                       {t('admin.file_types')}
@@ -407,7 +411,7 @@ export function EstablishmentForm({
                 className="flex-1 bg-transparent"
                 onClick={handleReset}
               >
-                 {t('admin.reset_form')}
+                {t('admin.reset_form')}
               </Button>
             ) : (
               <Button
@@ -438,13 +442,13 @@ export function EstablishmentForm({
                 !imagePreview
               }
             >
-             {isSubmitting
-              ? mode === 'create'
-                ? t('admin.creating_establishment')
-                : t('admin.updating_establishment')
-              : mode === 'create'
-                ? t('admin.create_establishment')
-                : t('admin.update_establishment')}
+              {isSubmitting
+                ? mode === 'create'
+                  ? t('admin.creating_establishment')
+                  : t('admin.updating_establishment')
+                : mode === 'create'
+                  ? t('admin.create_establishment')
+                  : t('admin.update_establishment')}
             </Button>
           </div>
         </form>
