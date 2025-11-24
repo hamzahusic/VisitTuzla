@@ -6,7 +6,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useTranslation } from 'react-i18next'
 
-
 const MapFilterMobile = () => {
   const {
     selectedType,
@@ -15,9 +14,9 @@ const MapFilterMobile = () => {
     setAveragePrice,
     maxDistance,
     setMaxDistance,
+    setCurrentEstablishment,
   } = useEstablishmentContext()
   const [isModalOpen, setIsModalOpen] = useState(false)
-
 
   const handleTypeSelect = (type: string) => {
     if (selectedType === type.toLowerCase()) {
@@ -43,11 +42,11 @@ const MapFilterMobile = () => {
     setSelectedType(null)
     setAveragePrice('')
     setMaxDistance('')
+    setCurrentEstablishment(undefined)
     toggleModal()
   }
 
   const { t } = useTranslation()
-
 
   return (
     <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-[10px] md:hidden">
@@ -136,10 +135,9 @@ const MapFilterMobile = () => {
 
               <Link href="/get-around">
                 <button className="rounded-[15px] bg-black px-[20px] py-[8px] text-[15px] text-white dark:bg-white/20">
-                 {t('getAround')}
+                  {t('getAround')}
                 </button>
               </Link>
-          
             </div>
 
             <div className="mb-4 mt-2 border-t border-gray-500 dark:border-white/30 md:mt-6" />
@@ -148,7 +146,7 @@ const MapFilterMobile = () => {
 
             <div className="mb-4">
               <label className="mb-2 block" htmlFor="price">
-                 {t('averagePrice')}  (BAM)
+                {t('averagePrice')} (BAM)
               </label>
               <input
                 type="number"
@@ -162,7 +160,7 @@ const MapFilterMobile = () => {
 
             <div className="mb-4">
               <label className="mb-2 block" htmlFor="distance">
-                  {t('maxDistance')} (km)
+                {t('maxDistance')} (km)
               </label>
               <input
                 type="range"
@@ -199,13 +197,11 @@ const MapFilterMobile = () => {
                 onClick={clearFilters}
               >
                 {t('clearFilters')}
-              </button>         
+              </button>
             </div>
           </div>
         </div>
       )}
-
-      
     </div>
   )
 }
