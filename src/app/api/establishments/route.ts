@@ -60,7 +60,22 @@ export async function POST(req: NextRequest) {
       .insert([insertData])
       .select()
     if (error)
-      return NextResponse.json({ error: error.message }, { status: 400 })
+      if (
+        error.message ==
+        'duplicate key value violates unique constraint "unique_name_address"'
+      )
+        return NextResponse.json(
+          {
+            error:
+              'An establishment with the same name and address already exists.',
+          },
+          { status: 400 }
+        )
+      else
+        return NextResponse.json(
+          { error: 'Establishment creation failed' },
+          { status: 400 }
+        )
     if (!data?.[0])
       return NextResponse.json({ error: 'No data returned' }, { status: 500 })
 
