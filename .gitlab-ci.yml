@@ -81,7 +81,7 @@ cypress_test_run:
     expire_in: 7 days
 
   after_script:
-    - echo "Sending email notification..."
+    - echo "Sending email notification.."
     
     - apt-get update && apt-get install -y curl
     
