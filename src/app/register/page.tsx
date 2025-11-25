@@ -48,13 +48,16 @@ const Register = () => {
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault()
-    setError({
+
+    // Clear all errors first
+    const emptyErrors = {
       username: '',
       email: '',
       password: '',
       confirmPassword: '',
       allFieldsMissing: '',
-    })
+    }
+    setError(emptyErrors)
 
     if (
       !username.trim() ||
@@ -62,13 +65,16 @@ const Register = () => {
       !password.trim() ||
       !confirmPassword.trim()
     ) {
-      setError({ ...error, allFieldsMissing: 'Please fill in all fields.' })
+      setError({
+        ...emptyErrors,
+        allFieldsMissing: 'Please fill in all fields.',
+      })
       return
     }
 
     if (username.trim().length < 3) {
       setError({
-        ...error,
+        ...emptyErrors,
         username: '*Username must be at least 3 characters',
       })
       return
@@ -77,13 +83,13 @@ const Register = () => {
     if (
       !/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email.trim())
     ) {
-      setError({ ...error, email: '*Invalid email format' })
+      setError({ ...emptyErrors, email: '*Invalid email format' })
       return
     }
 
     if (password.trim().length < 8) {
       setError({
-        ...error,
+        ...emptyErrors,
         password: '*Password must be at least 8 characters long',
       })
       return
@@ -93,7 +99,7 @@ const Register = () => {
       password.trim().length >= 8 &&
       password.trim() !== confirmPassword.trim()
     ) {
-      setError({ ...error, confirmPassword: '*Passwords do not match' })
+      setError({ ...emptyErrors, confirmPassword: '*Passwords do not match' })
       return
     }
 
@@ -111,7 +117,10 @@ const Register = () => {
 
     if (!response.ok) {
       setError({
-        ...error,
+        username: '',
+        email: '',
+        password: '',
+        confirmPassword: '',
         allFieldsMissing:
           'Registration failed. Please try again. (Check if email already exists)',
       })
