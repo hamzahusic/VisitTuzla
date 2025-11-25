@@ -57,7 +57,7 @@ const GetAroundPage: React.FC = () => {
           },
           {
             phrase: t('phrases.Is there a good restaurant around here?'),
-            translation: 'Gdje ovdje ima dobar restoran?',
+            translation: 'Ima li ovdje ima dobar restoran?',
             audio: '/dobar_restoran.mp3',
           },
           {
@@ -67,7 +67,7 @@ const GetAroundPage: React.FC = () => {
           },
           {
             phrase: t('phrases.Simply get out at the last stop'),
-            translation: 'Vozite se jednostavno do zadnje stanice',
+            translation: 'Vozite se do zadnje stanice',
             audio: '/stanice.mp3',
           },
           {
@@ -90,7 +90,7 @@ const GetAroundPage: React.FC = () => {
           },
           {
             phrase: t('phrases.Can one reserve room here?'),
-            translation: 'Može li se ovdje rezervisati hotelska soba?',
+            translation: 'Može li se ovdje rezervisati soba?',
             audio: '/hotelska_soba.mp3',
           },
           {
@@ -100,7 +100,7 @@ const GetAroundPage: React.FC = () => {
           },
           {
             phrase: t('phrases.Good afternoon'),
-            translation: 'Dobro dan',
+            translation: 'Dobar dan',
             audio: '/dan.mp3',
           },
           {
@@ -110,7 +110,7 @@ const GetAroundPage: React.FC = () => {
           },
           {
             phrase: t('phrases.Thank you very much'),
-            translation: 'Mnogo hvala',
+            translation: 'Hvala puno',
             audio: '/mnogo_hvala.mp3',
           },
           {
@@ -128,7 +128,7 @@ const GetAroundPage: React.FC = () => {
         return [
           {
             phrase: t('phrases.Is there a good restaurant around here? (food)'),
-            translation: 'Gdje ovdje ima dobar restoran?',
+            translation: 'Ima li ovdje dobar restoran?',
             audio: '/dobar_restoran.mp3',
           },
           {

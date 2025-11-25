@@ -150,7 +150,7 @@ const resources = {
         'Is there a good restaurant around here?':
           'Is there a good restaurant around here?',
         'Cross the bridge': 'Cross the bridge',
-        'Simply get out at the last stop': 'Simply get out at the last stop',
+        'Simply get out at the last stop': 'Go to the last stop',
         'Where is the museum?': 'Where is the museum?',
         'Where is the old city?': 'Where is the old city?',
 
@@ -543,8 +543,7 @@ const resources = {
         'Is there a good restaurant around here?':
           'Gibt es hier in der Nähe ein gutes Restaurant?',
         'Cross the bridge': 'Überqueren Sie die Brücke',
-        'Simply get out at the last stop':
-          'Steigen Sie einfach an der letzten Haltestelle aus',
+        'Simply get out at the last stop':'Fahren Sie bis zur Endstation',
         'Where is the museum?': 'Wo ist das Museum?',
         'Where is the old city?': 'Wo ist die Altstadt?',
 
@@ -945,7 +944,7 @@ const resources = {
         'Is there a good restaurant around here?':
           'Ima li ovdje dobar restoran?',
         'Cross the bridge': 'Pređite most',
-        'Simply get out at the last stop': 'Samo izađite na zadnjoj stanici',
+        'Simply get out at the last stop': 'Vozite se do zadnje stanice',
         'Where is the museum?': 'Gdje je muzej?',
         'Where is the old city?': 'Gdje je stari grad?',
         Hello: 'Zdravo',
