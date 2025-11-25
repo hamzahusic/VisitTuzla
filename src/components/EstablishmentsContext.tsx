@@ -36,7 +36,6 @@ type LocationContextType = {
   rateModalOpen: boolean
   setRateModalOpen: Dispatch<SetStateAction<boolean>>
   triggerRateUsCheck: () => Promise<void>
-
 }
 
 // Create the context
@@ -60,8 +59,8 @@ function calculateDistance(
       Math.sin(dLon / 2) *
       Math.sin(dLon / 2)
   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
-  const distance = R * c  // Distance in kilometers
-  return distance
+  const distance = R * c // Distance in kilometers
+  return distance * 1.4
 }
 
 function deg2rad(deg: number): number {
@@ -90,7 +89,6 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
   const { data: session } = useSession()
   const { t } = useTranslation()
 
-
   const checkUserRating = async (): Promise<boolean> => {
     if (!session?.user?.id) return false
 
@@ -110,7 +108,7 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
   }
 
   const triggerRateUsCheck = async () => {
-    if (!session?.user?.id) return 
+    if (!session?.user?.id) return
 
     const alreadyRated = await checkUserRating()
     if (!alreadyRated) setRateModalOpen(true)
@@ -214,16 +212,24 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
       )
     }
 
-        if (location && maxDistance && location.latitude !== undefined && location.longitude !== undefined) {
+    if (
+      location &&
+      maxDistance &&
+      location.latitude !== undefined &&
+      location.longitude !== undefined
+    ) {
       const distanceInKilometers = Number.parseFloat(maxDistance as string)
       filtered = filtered.filter((establishment) => {
         // Make sure establishment coordinates are also defined
-        if (establishment.latitude !== undefined && establishment.longitude !== undefined) {
+        if (
+          establishment.latitude !== undefined &&
+          establishment.longitude !== undefined
+        ) {
           const distance = calculateDistance(
             location.latitude!,
             location.longitude!,
             establishment.latitude,
-            establishment.longitude,
+            establishment.longitude
           )
           return distance <= distanceInKilometers
         }
@@ -233,7 +239,6 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
 
     setFilteredEstablishments(filtered)
   }, [selectedType, averagePrice, maxDistance, establishments, location])
-
 
   return (
     <EstablishmentContext.Provider
@@ -254,14 +259,14 @@ export function EstablishmentProvider({ children }: { children: ReactNode }) {
         setEstablishmentsOverview,
         rateModalOpen,
         setRateModalOpen,
-        triggerRateUsCheck
+        triggerRateUsCheck,
       }}
     >
       <ModalContainer
         modalState={!!establishmentOverview}
         closeModal={() => {
           setEstablishmentsOverview(undefined)
-          void triggerRateUsCheck()  
+          void triggerRateUsCheck()
         }}
         modalTitle={t('location.details')}
         modalIcon="/map-marker.png"

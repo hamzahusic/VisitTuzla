@@ -88,7 +88,7 @@ const MapFilterMobile = () => {
           {t('airport.airport')}
         </button>
         <button
-          className={`rounded-[10px] p-2 ${selectedType === 'mall' ? 'bg-black text-white' : 'bg-[#f2f2f2] text-black dark:bg-[#384856] dark:text-white'}`}
+          className={`text-nowrap rounded-[10px] p-2 ${selectedType === 'mall' ? 'bg-black text-white' : 'bg-[#f2f2f2] text-black dark:bg-[#384856] dark:text-white'}`}
           onClick={() => handleTypeSelect('mall')}
         >
           {t('mall')}
