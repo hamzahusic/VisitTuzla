@@ -10,6 +10,7 @@ import { useEstablishmentContext } from './EstablishmentsContext'
 import { useLocationContext } from './LocationContext'
 
 import type { Establishment } from '../types/types'
+import ModalContainer from './ModalContainer'
 
 const MapConsumer: React.FC<{ setMap: (map: L.Map) => void }> = ({
   setMap,
@@ -34,6 +35,7 @@ const LocationsMap: React.FC = () => {
     filteredEstablishments,
     currentEstablishment,
     setEstablishmentsOverview,
+    setCurrentEstablishment,
   } = useEstablishmentContext()
   const { location } = useLocationContext()
 
@@ -43,6 +45,7 @@ const LocationsMap: React.FC = () => {
   const [routingMachineLoaded, setRoutingMachineLoaded] = useState(false)
   const [refreshDirections, setRefreshDirections] = useState(0)
   const [directionsVisible, setDirectionsVisible] = useState(true)
+  const [showModal, setShowModal] = useState(false)
 
   useEffect(() => {
     const loadRoutingMachine = async () => {
@@ -192,7 +195,7 @@ const LocationsMap: React.FC = () => {
 
     // If within 50 meters, show message instead of routing
     if (distance < 50) {
-      alert(`You are already at ${currentEstablishment.name}!`)
+      setShowModal(true)
       return
     }
 
@@ -337,21 +340,64 @@ const LocationsMap: React.FC = () => {
   }, [currentEstablishment, routingMachineLoaded, location, refreshDirections])
 
   return (
-    <MapContainer
-      center={[44.5387, 18.6753]}
-      zoom={15}
-      style={{ height: '100%', width: '100%', padding: 0 }}
-    >
-      <MapConsumer setMap={setMap} />
-      <LayersControl>
-        <LayersControl.BaseLayer checked name="Map">
-          <TileLayer
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          />
-        </LayersControl.BaseLayer>
-      </LayersControl>
-    </MapContainer>
+    <>
+      <ModalContainer
+        modalState={showModal}
+        closeModal={() => {
+          setCurrentEstablishment(undefined)
+          setShowModal(false)
+        }}
+        modalTitle="Map Alert"
+      >
+        <div className="flex flex-col items-center gap-4 p-6 text-center">
+          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-blue-50 dark:bg-blue-900">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-8 w-8 text-blue-600 dark:text-blue-300"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" />
+            </svg>
+          </div>
+
+          <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
+            You are already here
+          </h2>
+
+          <p className="max-w-xs text-sm text-gray-600 dark:text-gray-300">
+            You are within 50 meters of this establishment, so driving
+            directions are not necessary. You can explore the area on the map or
+            close this message.
+          </p>
+
+          <div className="mt-2 flex gap-2">
+            <span className="inline-flex items-center rounded-full bg-green-100 px-3 py-1.5 text-xs font-medium text-green-800 dark:bg-green-900/40 dark:text-green-200">
+              Nearby
+            </span>
+            <span className="inline-flex items-center rounded-full bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-800 dark:bg-gray-800 dark:text-gray-200">
+              No directions needed
+            </span>
+          </div>
+        </div>
+      </ModalContainer>
+      <MapContainer
+        center={[44.5387, 18.6753]}
+        zoom={15}
+        style={{ height: '100%', width: '100%', padding: 0 }}
+      >
+        <MapConsumer setMap={setMap} />
+        <LayersControl>
+          <LayersControl.BaseLayer checked name="Map">
+            <TileLayer
+              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+            />
+          </LayersControl.BaseLayer>
+        </LayersControl>
+      </MapContainer>
+    </>
   )
 }
 
