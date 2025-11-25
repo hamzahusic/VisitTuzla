@@ -106,8 +106,7 @@ const MapFilterDesktop = () => {
     }
   }
 
-    const { t } = useTranslation()
-
+  const { t } = useTranslation()
 
   return (
     <section className="hidden max-w-[362px] pl-[20px] pr-[25px] md:block">
@@ -223,7 +222,7 @@ const MapFilterDesktop = () => {
         />
       </div>
       <div>
-        <p className="text-lg">{t('maxDistance')}  (km) </p>
+        <p className="text-lg">{t('maxDistance')} (km) </p>
         <div className="mb-[40px] flex items-center justify-between gap-5">
           <input
             type="range"
@@ -231,7 +230,7 @@ const MapFilterDesktop = () => {
             min="0"
             max="250"
             step="0.1"
-            defaultValue="20"
+            defaultValue="40"
             className="z-50 flex-1 accent-black"
             disabled={!location}
             onChange={handleDistanceChange}
