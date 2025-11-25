@@ -169,6 +169,33 @@ const LocationsMap: React.FC = () => {
     if (!map || !location || !currentEstablishment || !routingMachineLoaded)
       return
 
+    const userLat = location.latitude ?? 0
+    const userLng = location.longitude ?? 0
+    const destLat = currentEstablishment.latitude
+    const destLng = currentEstablishment.longitude
+
+    // Calculate distance using Haversine formula
+    const earthRadiusMeters = 6371e3 // Earth's radius in meters
+    const lat1Rad = (userLat * Math.PI) / 180
+    const lat2Rad = (destLat * Math.PI) / 180
+    const latDiff = ((destLat - userLat) * Math.PI) / 180
+    const lonDiff = ((destLng - userLng) * Math.PI) / 180
+
+    const a =
+      Math.sin(latDiff / 2) * Math.sin(latDiff / 2) +
+      Math.cos(lat1Rad) *
+        Math.cos(lat2Rad) *
+        Math.sin(lonDiff / 2) *
+        Math.sin(lonDiff / 2)
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
+    const distance = earthRadiusMeters * c // Distance in meters
+
+    // If within 50 meters, show message instead of routing
+    if (distance < 50) {
+      alert(`You are already at ${currentEstablishment.name}!`)
+      return
+    }
+
     if (routingMachineRef.current) {
       map.removeControl(routingMachineRef.current)
       routingMachineRef.current = null
