@@ -215,7 +215,7 @@ function TimeoutUsersPage() {
       <div className="relative mb-8">
         <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 transform text-muted-foreground" />
         <Input
-          placeholder="search"
+          placeholder={t('timeoutUsers.search')}
           value={searchTerm}
           onChange={(e) => handleSearchChange(e.target.value)}
           className="pl-10"

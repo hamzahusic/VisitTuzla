@@ -69,7 +69,7 @@ const Welcome = () => {
                   Visit Tuzla
                 </span>
                 <span className="hidden text-xs text-white/80 sm:block lg:text-sm">
-                  Tourism Guide
+                  {t('toursimGuide')}
                 </span>
               </div>
             </div>
