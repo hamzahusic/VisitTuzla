@@ -4,6 +4,7 @@ import { initReactI18next } from 'react-i18next'
 const resources = {
   english: {
     translation: {
+      toursimGuide: "Tourism Guide",
       users: 'Users',
       Review: 'Reviews',
       welcome: 'Welcome',
@@ -345,7 +346,7 @@ const resources = {
         title: 'User Timeout Management',
         subtitle: 'Manage user access timeouts',
 
-        searchPlaceholder: 'Search users by name or email...',
+        search: 'Search users by name or email...',
         resultsShowing: 'Showing',
         resultsOf: 'of',
         resultsUsers: 'users',
@@ -396,6 +397,7 @@ const resources = {
 
   german: {
     translation: {
+      toursimGuide: "Tourismusführer",
       users: 'Benutzer',
       Review: 'Bewertungen',
       welcome: 'Willkommen',
@@ -441,8 +443,8 @@ const resources = {
         title: 'Standorte',
         sortBy: 'Sortieren nach',
         sort: {
-          lowToHigh: 'Preis (aufsteigend)',
-          highToLow: 'Preis (absteigend)',
+          lowToHigh: 'Preis (niedrig zu hoch)',
+          highToLow: 'Preis (hoch zu niedrig)',
           rating: 'Bewertung (hoch zu niedrig)',
         },
         noLocations: 'Keine Standorte verfügbar.',
@@ -744,7 +746,7 @@ const resources = {
         title: 'Benutzer-Timeout Verwaltung',
         subtitle: 'Verwalten Sie Zugriffsbeschränkungen für Benutzer',
 
-        searchPlaceholder: 'Benutzer nach Name oder E-Mail suchen...',
+        search: 'Benutzer nach Name oder E-Mail suchen...',
         resultsShowing: 'Zeige',
         resultsOf: 'von',
         resultsUsers: 'Benutzern',
@@ -797,6 +799,7 @@ const resources = {
 
   bosnian: {
     translation: {
+      toursimGuide: "Turistički vodič",
       users: 'Korisnici',
       Review: 'Ocjene',
       welcome: 'Dobrodošli',
@@ -842,9 +845,9 @@ const resources = {
         title: 'Lokacije',
         sortBy: 'Sortiraj po',
         sort: {
-          lowToHigh: 'cijena (od niske do visoke)',
-          highToLow: 'cijena (od visoke do niske)',
-          rating: 'ocjena (od visoke do niske)',
+          lowToHigh: 'cijeni (od niske do visoke)',
+          highToLow: 'cijeni (od visoke do niske)',
+          rating: 'ocjeni (od visoke do niske)',
         },
         noLocations: 'Nema dostupnih lokacija.',
         openComments: 'Otvori komentare',
@@ -1129,7 +1132,7 @@ const resources = {
         title: 'Upravljanje korisničkim timeout-om',
         subtitle: 'Upravljajte vremenskim ograničenjima pristupa korisnika',
 
-        searchPlaceholder: 'Pretraži korisnike po imenu ili emailu...',
+        search: 'Pretraži korisnike po imenu ili emailu...',
         resultsShowing: 'Prikazano',
         resultsOf: 'od',
         resultsUsers: 'korisnika',
