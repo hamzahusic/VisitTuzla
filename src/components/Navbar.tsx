@@ -116,7 +116,7 @@ const Navbar = () => {
 
   return (
     <nav className="navbar-container z-[300] mx-auto flex max-w-[1440px] items-center gap-[5px] px-2 pb-[18px] pt-[13px] lg:gap-[19px] lg:px-5 lg:pb-[25px] lg:pt-[15px]">
-      <div className="flex flex-1 items-center gap-2">
+      <div className="flex flex-auto items-center gap-2 sm:flex-1">
         <Link href="/" className="shrink-0">
           <Image
             src={logo}

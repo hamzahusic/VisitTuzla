@@ -119,7 +119,7 @@ export function EstablishmentForm({
     try {
       const body = new FormData()
       Object.entries(formData).forEach(([key, value]) => {
-        if (key !== 'image') body.append(key, value as string)
+        if (key !== 'image') body.append(key, String(value).trim())
       })
       if (formData.image) body.append('image', formData.image)
 
