@@ -87,7 +87,7 @@ const CurrencyConverter: React.FC = () => {
       <h3 className="mb-4 text-lg font-semibold sm:text-xl">
         {t('currencyConverter.title')}
       </h3>
-      <div className="flex flex-col items-stretch overflow-hidden rounded border border-black bg-white dark:border-gray-600 dark:bg-white/10 sm:flex-row sm:items-center">
+      <div className="flex flex-row items-stretch overflow-hidden rounded border border-black bg-white dark:border-gray-600 dark:bg-white/10  sm:items-center">
         <div
           ref={amountRef}
           contentEditable
@@ -133,7 +133,7 @@ const CurrencyConverter: React.FC = () => {
           <select
             value={fromCurrency}
             onChange={(e) => setFromCurrency(e.target.value)}
-            className="w-full rounded-r border-t border-black p-3 text-black dark:border-gray-600 dark:bg-[#213343] dark:text-white sm:w-auto sm:min-w-[80px] sm:border-l sm:border-t-0"
+            className="w-auto min-w-[74px] rounded-r border-t border-black p-3 text-black dark:border-gray-600 dark:bg-[#213343] dark:text-white sm:w-auto sm:min-w-[80px] sm:border-l sm:border-t-0"
           >
             {currencies.map((c) => (
               <option key={c} value={c}>
@@ -152,7 +152,7 @@ const CurrencyConverter: React.FC = () => {
         ⇄
       </button>
 
-      <div className="flex flex-col items-stretch overflow-hidden rounded border border-black bg-white dark:border-gray-600 dark:bg-[#213343] sm:flex-row sm:items-center mt-2">
+      <div className="flex flex-row items-stretch overflow-hidden rounded border border-black bg-white dark:border-gray-600 dark:bg-[#213343] sm:flex-row sm:items-center mt-2">
         <input
           type="text"
           readOnly
@@ -164,7 +164,7 @@ const CurrencyConverter: React.FC = () => {
           <select
             value={toCurrency}
             onChange={(e) => setToCurrency(e.target.value)}
-            className="w-full rounded-r border-t border-black p-3 text-black dark:border-gray-600 dark:bg-[#213343]  dark:text-white sm:w-auto sm:min-w-[80px] sm:border-l sm:border-t-0"
+            className="w-auto min-w-[74px] rounded-r border-t border-black p-3 text-black dark:border-gray-600 dark:bg-[#213343]  dark:text-white sm:w-auto sm:min-w-[80px] sm:border-l sm:border-t-0"
           >
             {currencies.map((c) => (
               <option key={c} value={c}>
