@@ -23,7 +23,7 @@ describe('Registration tests', () => {
 
   it('REG-002: Empty fields not accepted', () => {
     registerPage.clickRegister()
-    cy.contains('All fields are required').should('be.visible')
+    cy.contains('Please fill in all fields').should('be.visible')
   })
 
   it('REG-003: Invalid email format', () => {

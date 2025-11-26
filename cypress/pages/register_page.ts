@@ -4,7 +4,7 @@ export class RegisterPage {
   }
 
   getNameInput(): Cypress.Chainable {
-    return cy.get('#name')
+    return cy.get('#username')
   }
 
   getEmailInput(): Cypress.Chainable {
