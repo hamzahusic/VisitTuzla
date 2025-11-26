@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 
 interface ExchangeRatesResponse {
@@ -6,12 +6,16 @@ interface ExchangeRatesResponse {
 }
 
 const CurrencyConverter: React.FC = () => {
-  const [fromCurrency, setFromCurrency] = useState('USD')
   const [amount, setAmount] = useState('')
   const [convertedValue, setConvertedValue] = useState('')
   const [exchangeRates, setExchangeRates] = useState<Record<string, number>>({})
 
+  const [fromCurrency, setFromCurrency] = useState('USD') 
+  const [toCurrency, setToCurrency] = useState('BAM') 
+
+  const [isBAMTop, setIsBAMTop] = useState(false) 
   const { t } = useTranslation()
+  const amountRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const fetchExchangeRates = async () => {
@@ -27,7 +31,7 @@ const CurrencyConverter: React.FC = () => {
   }, [])
 
   const handleConvert = () => {
-    const trimmedAmount = amount.trim()
+    const trimmedAmount = amountRef.current?.textContent?.trim() ?? ''
 
     // Check if input is empty
     if (!trimmedAmount) {
@@ -55,9 +59,28 @@ const CurrencyConverter: React.FC = () => {
       return
     }
 
-    const converted = (numericAmount / exchangeRates[fromCurrency]).toFixed(2)
-    setConvertedValue(converted)
+  let result = 0
+  if (isBAMTop) {
+    const rate = exchangeRates[toCurrency]
+    if (!rate) return
+    result = numericAmount * rate
+  } else {
+    const rate = exchangeRates[fromCurrency]
+    if (!rate) return
+    result = numericAmount / rate
   }
+
+       setConvertedValue(result.toFixed(2))
+  }
+
+   const handleSwap = () => {
+    setIsBAMTop(!isBAMTop)
+    setAmount('')
+    setConvertedValue('')
+
+  }
+
+  const currencies = Object.keys(exchangeRates).filter((c) => c !== 'BAM')
 
   return (
     <div className="w-full text-black dark:bg-[#213343] dark:text-white">
@@ -66,6 +89,7 @@ const CurrencyConverter: React.FC = () => {
       </h3>
       <div className="flex flex-col items-stretch overflow-hidden rounded border border-black bg-white dark:border-gray-600 dark:bg-white/10 sm:flex-row sm:items-center">
         <div
+          ref={amountRef}
           contentEditable
           suppressContentEditableWarning
           onKeyDown={(e) => {
@@ -75,6 +99,7 @@ const CurrencyConverter: React.FC = () => {
           }}
           onInput={(e) => {
             const value = (e.target as HTMLDivElement).textContent ?? ''
+            setAmount(value) 
             if (/^\d*\.?\d*$/.test(value)) {
               setAmount(value)
             } else {
@@ -94,32 +119,67 @@ const CurrencyConverter: React.FC = () => {
               document.execCommand('insertText', false, pastedText)
             }
           }}
-          className="min-h-[48px] flex-grow p-3 text-right text-black dark:text-white"
+          className="min-h-[48px] flex-grow p-3 text-right text-black dark:text-white dark:bg-[#384856]"
           style={{
             minWidth: '80px',
             outline: 'none',
           }}
         ></div>
-        <select
-          value={fromCurrency}
-          onChange={(e) => setFromCurrency(e.target.value)}
-          className="w-full rounded-r border-t border-black p-3 text-black dark:border-gray-600 dark:bg-[#213343] dark:text-white sm:w-auto sm:min-w-[80px] sm:border-l sm:border-t-0"
-        >
-          {Object.keys(exchangeRates).map((currency) => (
-            <option key={currency} value={currency}>
-              {currency}
-            </option>
-          ))}
-        </select>
+        {isBAMTop ? (
+          <div className="min-w-[80px] p-3 text-right border-l border-t border-black dark:border-gray-600 dark:text-white dark:bg-[#213343] ">
+            BAM
+          </div>
+        ) : (
+          <select
+            value={fromCurrency}
+            onChange={(e) => setFromCurrency(e.target.value)}
+            className="w-full rounded-r border-t border-black p-3 text-black dark:border-gray-600 dark:bg-[#213343] dark:text-white sm:w-auto sm:min-w-[80px] sm:border-l sm:border-t-0"
+          >
+            {currencies.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
+        )}
       </div>
 
-      <input
-        type="text"
-        placeholder={t('currencyConverter.to')}
-        value={`${convertedValue} BAM`}
-        readOnly
-        className="mt-2 w-full rounded border border-gray-300 bg-gray-100 p-3 text-right text-black dark:border-gray-600 dark:bg-white/10 dark:text-white"
-      />
+      {/* SWAP BUTTON */}
+      <button
+        onClick={handleSwap}
+        className="mt-3 w-full text-black dark:text-white text-xl"
+      >
+        ⇄
+      </button>
+
+      <div className="flex flex-col items-stretch overflow-hidden rounded border border-black bg-white dark:border-gray-600 dark:bg-[#213343] sm:flex-row sm:items-center mt-2">
+        <input
+          type="text"
+          readOnly
+          value={convertedValue ? `${convertedValue} ${isBAMTop ? toCurrency : 'BAM'}` : ''}
+          className="min-h-[48px] flex-grow p-3 text-right text-black bg-gray-100 dark:text-white dark:bg-[#384856]"
+          style={{ minWidth: '80px' }}
+        />
+        {isBAMTop ? (
+          <select
+            value={toCurrency}
+            onChange={(e) => setToCurrency(e.target.value)}
+            className="w-full rounded-r border-t border-black p-3 text-black dark:border-gray-600 dark:bg-[#213343]  dark:text-white sm:w-auto sm:min-w-[80px] sm:border-l sm:border-t-0"
+          >
+            {currencies.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
+        ) : (
+          <div className="min-w-[80px] p-3 text-right border-l border-t border-black dark:border-gray-600 dark:text-white dark:bg-[#213343]">
+            BAM
+          </div>
+        )}
+      </div>
+
+      {/* KONVERT BUTTON */}
       <button
         onClick={handleConvert}
         className="mt-4 w-full rounded bg-black py-3 text-white hover:bg-gray-800"
