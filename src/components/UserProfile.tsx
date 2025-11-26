@@ -109,7 +109,7 @@ const UserProfile = ({
           />
         ) : (
           <div
-            className="flex h-12 w-12 items-center justify-center rounded-full bg-[#6B9AC4]"
+            className="flex h-11 w-11 min-w-11 items-center justify-center rounded-full bg-[#6B9AC4]"
             onClick={toggleDropdown}
           >
             <p className="text-xl font-semibold text-white">{img_initials}</p>
