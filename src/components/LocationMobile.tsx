@@ -7,6 +7,9 @@ import { type Dispatch, type SetStateAction } from 'react'
 import { useEstablishmentContext } from './EstablishmentsContext'
 import type { Establishment } from '@/types/types'
 import { isOpen } from '@/utils/calculateIsOpen'
+import { useTranslation } from 'react-i18next'
+import { useTranslatedDescription } from '@/hooks/useTranslatedDescription'
+
 
 const LocationMobile = ({
   locationData,
@@ -17,8 +20,18 @@ const LocationMobile = ({
   isLocationView: boolean
   setLocationView: Dispatch<SetStateAction<boolean>>
 }) => {
-  const { setCurrentEstablishment, setEstablishmentsOverview } =
+  const { setCurrentEstablishment, setEstablishmentsOverview, triggerRateUsCheck } =
     useEstablishmentContext()
+
+  const translatedDescription = useTranslatedDescription(locationData)
+
+
+  const toggleLocationView = () => {
+    if (isLocationView) {
+      void triggerRateUsCheck()
+    }
+    setLocationView(!isLocationView)
+  }
 
   const setMobileView = () => {
     setLocationView(!isLocationView)
@@ -27,11 +40,15 @@ const LocationMobile = ({
   const handleCalculateDirections = (loc: Establishment) => {
     if (loc) {
       setMobileView()
+      toggleLocationView()
       setCurrentEstablishment(loc)
     }
   }
 
+  const { t } = useTranslation()
   if (!locationData) return null
+  
+
 
   return (
     <div
@@ -39,11 +56,11 @@ const LocationMobile = ({
     >
       {isLocationView && (
         <div className="w-full bg-[#118FF0] py-2 text-center text-white">
-          Swipe left or right to browse
+          {t('location.swipe')}
         </div>
       )}
       <div className="p-5">
-        <button className="flex items-center gap-2" onClick={setMobileView}>
+        <button className="flex items-center gap-2" onClick={toggleLocationView}>
           <Image
             src={arrowIcon}
             width={20}
@@ -51,7 +68,7 @@ const LocationMobile = ({
             alt="Open location"
             className={`${isLocationView ? '-rotate-90' : 'rotate-90'} dark:invert`}
           />
-          {isLocationView ? 'Close' : 'Open'}
+          {isLocationView ? t('location.close') : t('location.open')}
         </button>
         <div className="mt-[5px] flex items-center justify-between">
           <div>
@@ -69,9 +86,9 @@ const LocationMobile = ({
                     : 'text-[#F01115]'
                 }
               >
-                {isOpen(locationData.close_time) ? 'Open ' : 'Closed '}
+                {isOpen(locationData.close_time) ? t('location.openNow'): t('location.closedNow')}
               </span>
-              {'until ' +
+              { ' ' + t('location.until') + ' ' +
                 (isOpen(locationData.close_time)
                   ? String(locationData.close_time).slice(0, 5) + 'PM'
                   : String(locationData.open_time).slice(0, 5) + 'AM')}
@@ -84,12 +101,12 @@ const LocationMobile = ({
                 />
                 {Number.isFinite(Number(locationData.rating))
                   ? Number(locationData.rating).toFixed(2)
-                  : 'No ratings'}
+                  : t('location.noRatings')}
               </span>
             </p>
           </div>
           <p className="rounded-[20px] bg-[#D9D9D9]/30 p-5">
-            <span className="font-bold">Avg.</span> {locationData.average_price}
+            <span className="font-bold">{t('location.avg')}</span> {locationData.average_price}
             KM
           </p>
         </div>
@@ -97,13 +114,13 @@ const LocationMobile = ({
           <>
             <div>
               <p className="my-3 text-sm">
-                {locationData.description?.substring(0, 200)}...
+                {translatedDescription?.substring(0, 200)}...
               </p>
               <div className="relative mx-auto h-[200px] max-w-[450px] rounded-[20px]">
                 <img
                   className="h-full w-full rounded-[20px] object-cover"
                   src={locationData.images[0]}
-                  alt="Location image"
+                  alt={t('location.imageAlt')}
                 />
               </div>
             </div>
@@ -111,13 +128,13 @@ const LocationMobile = ({
               className="mt-5 w-full rounded-[10px] border border-[#118FF0] py-3 text-lg font-bold text-[#118FF0]"
               onClick={() => setEstablishmentsOverview(locationData)}
             >
-              Establishment details
+                {t('location.details')}
             </button>
             <button
               className="mt-2 w-full rounded-[10px] bg-[#118FF0] py-3 text-lg font-bold text-white"
               onClick={() => handleCalculateDirections(locationData)}
             >
-              Get directions
+                {t('location.directions')}
             </button>
           </>
         )}

@@ -16,6 +16,7 @@ import arrowDark from '../assets/icons/arrow.png'
 import Image from 'next/image'
 import { useLocationContext } from './LocationContext'
 import { useEstablishmentContext } from './EstablishmentsContext'
+import { useTranslation } from 'react-i18next'
 
 const MapFilterDesktop = () => {
   const [emblaRef, emblaApi] = useEmblaCarousel({ skipSnaps: true })
@@ -105,9 +106,11 @@ const MapFilterDesktop = () => {
     }
   }
 
+  const { t } = useTranslation()
+
   return (
     <section className="hidden max-w-[362px] pl-[20px] pr-[25px] md:block">
-      <h2 className="mb-[18px] mt-[10px] text-lg">Establishments</h2>
+      <h2 className="mb-[18px] mt-[10px] text-lg">{t('establishments')}</h2>
       <div className="relative">
         <div className="embla" ref={emblaRef}>
           <div className="embla__container">
@@ -116,28 +119,28 @@ const MapFilterDesktop = () => {
                 <div onClick={() => handleTypeSelect('caffe')}>
                   <Place
                     icon={cafeIcon}
-                    description={'Cafe'}
+                    description={t('cafe')}
                     active={selectedType === 'caffe'}
                   />
                 </div>
                 <div onClick={() => handleTypeSelect('bakery')}>
                   <Place
                     icon={bakeryIcon}
-                    description={'Bakery'}
+                    description={t('bakery')}
                     active={selectedType === 'bakery'}
                   />
                 </div>
                 <div onClick={() => handleTypeSelect('restaurant')}>
                   <Place
                     icon={restaurantIcon}
-                    description={'Restaurant'}
+                    description={t('restaurant')}
                     active={selectedType === 'restaurant'}
                   />
                 </div>
                 <div onClick={() => handleTypeSelect('souvenirs')}>
                   <Place
                     icon={souvenirsIcon}
-                    description={'Souvenirs'}
+                    description={t('souvenirs')}
                     active={selectedType === 'souvenirs'}
                   />
                 </div>
@@ -148,28 +151,28 @@ const MapFilterDesktop = () => {
                 <div onClick={() => handleTypeSelect('hotel')}>
                   <Place
                     icon={hotelIcon}
-                    description={'Hotel'}
+                    description={t('hotel')}
                     active={selectedType === 'hotel'}
                   />
                 </div>
                 <div onClick={() => handleTypeSelect('hospital')}>
                   <Place
                     icon={hospitalIcon}
-                    description={'Hospital'}
+                    description={t('hospital')}
                     active={selectedType === 'hospital'}
                   />
                 </div>
                 <div onClick={() => handleTypeSelect('mall')}>
                   <Place
                     icon={mallIcon}
-                    description={'Mall'}
+                    description={t('mall')}
                     active={selectedType === 'mall'}
                   />
                 </div>
                 <div onClick={() => handleTypeSelect('airport')}>
                   <Place
                     icon={airportIcon}
-                    description={'Airport'}
+                    description={t('airport.airport')}
                     active={selectedType === 'airport'}
                   />
                 </div>
@@ -207,7 +210,7 @@ const MapFilterDesktop = () => {
         )}
       </div>
       <div className="mb-[35px] mt-[13px]">
-        <p className="text-lg">Average price (BAM)</p>
+        <p className="text-lg">{t('averagePrice')} (BAM)</p>
         <input
           type="number"
           name="price"
@@ -219,7 +222,7 @@ const MapFilterDesktop = () => {
         />
       </div>
       <div>
-        <p className="text-lg">Maximum distance (km) </p>
+        <p className="text-lg">{t('maxDistance')} (km) </p>
         <div className="mb-[40px] flex items-center justify-between gap-5">
           <input
             type="range"
@@ -227,7 +230,7 @@ const MapFilterDesktop = () => {
             min="0"
             max="250"
             step="0.1"
-            defaultValue="20"
+            defaultValue="40"
             className="z-50 flex-1 accent-black"
             disabled={!location}
             onChange={handleDistanceChange}
@@ -253,7 +256,7 @@ const MapFilterDesktop = () => {
         className="dark:border-[hsla(0, 0%, 100%, .3)] mb-4 w-full rounded-[20px] bg-black py-[14px] text-[16px] text-white dark:border dark:bg-white/20"
         onClick={clearAllFilters}
       >
-        Clear filters
+        {t('clearFilters')}
       </button>
     </section>
   )

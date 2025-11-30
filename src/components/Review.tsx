@@ -8,13 +8,13 @@ import StartIconFill from '@/assets/icons/star-fill.png'
 import StartIconOutline from '@/assets/icons/star-outline.png'
 import { type Establishment } from '@/types/types'
 import { AnimatePresence, motion } from 'framer-motion'
+import { useTranslation } from 'react-i18next'
 
 interface ReviewProps {
   post?: Establishment
-  onRate?: (newRating: number) => void 
 }
 
-export default function Review({ post, onRate }: ReviewProps) {
+export default function Review({ post }: ReviewProps) {
   const [review, setReview] = useState<number>(0)
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const [showSaved, setShowSaved] = useState<boolean>(false)
@@ -86,7 +86,6 @@ export default function Review({ post, onRate }: ReviewProps) {
       }
 
       setReview(value)
-      onRate?.(value) 
       setShowSaved(true)
       setTimeout(() => setShowSaved(false), 2000)
     } catch (error) {
@@ -95,6 +94,8 @@ export default function Review({ post, onRate }: ReviewProps) {
       setIsLoading(false)
     }
   }
+
+  const { t } = useTranslation() 
 
   return (
     <div className="relative flex flex-col items-start">
@@ -126,7 +127,7 @@ export default function Review({ post, onRate }: ReviewProps) {
               transition={{ duration: 0.3 }}
               className="absolute left-0 top-[28px] text-sm font-medium text-green-600 dark:text-green-400"
             >
-              ✓ Review saved
+              ✓ {t('review.saved')}
             </motion.div>
           )}
         </AnimatePresence>

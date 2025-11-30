@@ -1,4 +1,5 @@
 import type { Dispatch, FC } from 'react'
+import { useTranslation } from 'react-i18next'
 
 interface LoginFormProps {
   setEmail: Dispatch<React.SetStateAction<string>>
@@ -7,15 +8,18 @@ interface LoginFormProps {
 }
 
 const LoginForm: FC<LoginFormProps> = ({ setEmail, setPassword, error }) => {
+ 
+  const { t } = useTranslation()
+
   return (
     <form className="space-y-2">
       {error && (
         <div className="mb-2 rounded border border-red-600 p-2 text-sm text-red-500">
-          {error}
+          {t(error)}
         </div>
       )}
       <div>
-        <label htmlFor="email">E-mail</label>
+        <label htmlFor="email">{t('login.emailLabel')}</label>
         <input
           type="email"
           id="email"
@@ -25,7 +29,7 @@ const LoginForm: FC<LoginFormProps> = ({ setEmail, setPassword, error }) => {
       </div>
       <div>
         <label htmlFor="password" className="text-black dark:text-white">
-          Password
+          {t('login.passwordLabel')}
         </label>
         <input
           type="password"

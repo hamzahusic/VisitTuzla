@@ -10,6 +10,7 @@ import {
 } from '@/types/types'
 import { useEffect, useState } from 'react'
 import { createClient } from '@/utils/supabase/client'
+import { useTranslation } from 'react-i18next'
 
 const PostComments = ({ post }: { post: Establishment | undefined }) => {
   const { data: session } = useSession()
@@ -44,6 +45,7 @@ const PostComments = ({ post }: { post: Establishment | undefined }) => {
         )
         .eq('location_id', post?.id)
         .eq('type', 'comment')
+        .order('created_at', { ascending: false })
 
       if (error) {
         console.error('Error fetching comments:', error)
@@ -117,6 +119,8 @@ const PostComments = ({ post }: { post: Establishment | undefined }) => {
     }
   }
 
+  const { t } = useTranslation()
+
   return (
     <div className="w-full">
       {/* Leave a comment interface*/}
@@ -132,10 +136,7 @@ const PostComments = ({ post }: { post: Establishment | undefined }) => {
             ) : (
               <div className="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-[#6b7279]">
                 <p className="text-xl font-semibold text-white">
-                  {session.user.name
-                    ?.split(' ')
-                    .map((part) => part[0]?.toLocaleUpperCase())
-                    .join('') ?? '?'}
+                  {`${session.user.first_name?.[0] ?? ''}${session.user.last_name?.[0] ?? ''}`}
                 </p>
               </div>
             )}
@@ -144,7 +145,9 @@ const PostComments = ({ post }: { post: Establishment | undefined }) => {
             type="text"
             value={newComment}
             onChange={(e) => setNewComment(e.target.value)}
-            placeholder="Share your thoughts"
+            placeholder={t('comment.placeholder', {
+              defaultValue: 'Share your thoughts',
+            })}
             className="flex-1 rounded-[10px] border border-black/20 bg-[#F9F9F9] px-[10px] py-[8px] text-sm font-light outline-none dark:bg-[#4f5c6e]"
           />
           <button
@@ -152,7 +155,9 @@ const PostComments = ({ post }: { post: Establishment | undefined }) => {
             disabled={isLoading || !newComment.trim()}
             className="rounded-[10px] bg-[#118FF0] px-[20px] py-[8px] text-sm text-white disabled:bg-[#118FF0]/50"
           >
-            {isLoading ? 'Sending...' : 'Send'}
+            {isLoading
+              ? t('comment.sending', { defaultValue: 'Sending...' })
+              : t('comment.send')}
           </button>
         </div>
       ) : (
@@ -170,7 +175,9 @@ const PostComments = ({ post }: { post: Establishment | undefined }) => {
           ))
         ) : (
           <p className="w-full text-center text-gray-500">
-            No comments on this post!
+            {t('comment.noComments', {
+              defaultValue: 'No comments on this post!',
+            })}
           </p>
         )}
       </div>

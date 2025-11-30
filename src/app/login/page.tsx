@@ -12,45 +12,65 @@ import LoginLink from '@/components/textLinkRegister'
 import { signIn, useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import { useTranslation } from 'react-i18next'
+import ModalContainer from '@/components/ModalContainer'
+import { Lock } from 'lucide-react'
 
 const Login = () => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
+  const [showModal, setShowModal] = useState(false)
+  const [timedOutUntil, setTimedOutUntil] = useState<string | null>(null)
+
+  const closeModal = () => setShowModal(false)
+
   const router = useRouter()
+
+  const { t } = useTranslation()
 
   const { data: session, status } = useSession()
 
-   useEffect(() => {
+  useEffect(() => {
     if (!session) return
 
     if (session.user.role === 'admin') {
-      router.push('/dashboard') 
+      router.push('/dashboard')
     } else {
-      router.push('/map') 
+      router.push('/map')
     }
   }, [session, router])
-
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
     setError(null)
+    setTimedOutUntil(null)
 
     if (!email.trim() || !password.trim()) {
-      setError('Please fill in both fields.')
+      setError(t('login.fillFields'))
       return
     }
 
-    const result = await signIn('credentials', {
-      redirect: false,
-      email,
-      password,
-    })
+    try {
+      const result = await signIn('credentials', {
+        redirect: false,
+        email,
+        password,
+      })
 
-    if (!result?.ok) {
-      setError('Invalid credentials, please verify them and try again.')
-    } else {
-      router.push('/map')
+      if (result?.error) {
+        if (result.error.startsWith('TIMEDOUT:')) {
+          const timeoutDate = result.error.split('TIMEDOUT:')[1]
+          setTimedOutUntil(timeoutDate ?? null)
+          setShowModal(true)
+        } else if (result.error === 'invalid credentials') {
+          setError(t('login.invalidCredentials'))
+        } else {
+          setError('An unexpected error occurred. Please try again.')
+        }
+      }
+    } catch (_err) {
+      setError('An unexpected error occurred')
     }
   }
 
@@ -116,9 +136,31 @@ const Login = () => {
           <LoginLink />
         </div>
       </div>
+      <ModalContainer
+        modalState={showModal}
+        closeModal={closeModal}
+        modalTitle="User Timeout"
+      >
+        <div className="min-w-[300px] space-y-4 py-4 text-center">
+          <p className="flex items-center justify-center rounded-md border border-red-400 bg-red-50 px-4 py-2 text-lg font-semibold text-red-600">
+            Account Temporarily Locked
+            <Lock className="ml-2 inline-block" size={20} />
+          </p>
+          <p>For security reasons, your account has been temporarily locked.</p>
+          <p>
+            You can try again after:{' '}
+            <b>
+              {timedOutUntil ? new Date(timedOutUntil).toLocaleString() : '-'}
+            </b>
+          </p>
+          <p className="text-sm text-gray-500">
+            If you believe this is a mistake, please contact support.
+          </p>
+        </div>
+      </ModalContainer>
     </div>
   ) : (
-    <div>You are already logged in</div>
+    <div>{t('login.alreadyLogged')}</div>
   )
 }
 

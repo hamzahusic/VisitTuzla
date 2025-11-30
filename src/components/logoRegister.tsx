@@ -1,18 +1,12 @@
-
-import LogoImage from '@/assets/icons/logo.png';
-import Image from 'next/image';
+import LogoImage from '@/assets/icons/logo.png'
+import Image from 'next/image'
 
 const Logo = () => {
   return (
-    <div className="md:ml-24 md:mt-32 ml-4 mt-2 lg:ml-52">
-      <Image
-        src={LogoImage}
-        alt="Logo"
-        width={50}
-        height={50}
-      />
+    <div className="ml-4 mt-2 md:ml-24 md:mt-32 lg:ml-52">
+      <Image src={LogoImage} alt="Logo" width={40} height={40} />
     </div>
-  );
-};
+  )
+}
 
-export default Logo;
+export default Logo

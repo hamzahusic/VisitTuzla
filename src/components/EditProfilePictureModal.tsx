@@ -3,6 +3,7 @@
 import { useState, useRef } from 'react'
 import { createClient } from '../utils/supabase/client'
 import { X, Upload, Loader2 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 const supabase = createClient()
 
@@ -19,6 +20,9 @@ const EditProfilePictureModal = ({
   onClose,
   onUpdate,
 }: EditProfilePictureModalProps) => {
+
+  const { t } = useTranslation()
+
   const [uploading, setUploading] = useState(false)
   const [previewImage, setPreviewImage] = useState<string | null>(null)
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
@@ -136,7 +140,7 @@ const EditProfilePictureModal = ({
       >
         <div className="mb-6 flex items-center justify-between">
           <h2 className="text-lg font-semibold dark:text-white">
-            Edit Profile Picture
+            {t('profile.editProfilePicture')}
           </h2>
           <button
             onClick={handleCancel}
@@ -201,7 +205,7 @@ const EditProfilePictureModal = ({
             disabled={uploading}
             className="rounded-lg bg-gray-200 px-4 py-2 text-sm font-medium transition-colors hover:bg-gray-300 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-gray-700 dark:text-white dark:hover:bg-gray-600"
           >
-            Cancel
+            {t('comment.cancel')}
           </button>
 
           <button

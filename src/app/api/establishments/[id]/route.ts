@@ -92,10 +92,18 @@ export async function PUT(
     .single<Establishment>()
 
   if (updateError ?? !updatedEst) {
-    return NextResponse.json(
-      { error: updateError?.message ?? 'Update failed' },
-      { status: 400 }
+    if (
+      updateError.message ==
+      'duplicate key value violates unique constraint "unique_name_address"'
     )
+      return NextResponse.json(
+        {
+          error:
+            'An establishment with the same name and address already exists.',
+        },
+        { status: 400 }
+      )
+    else return NextResponse.json({ error: 'Update Failed' }, { status: 400 })
   }
 
   const image = formData.get('image') as File | null
