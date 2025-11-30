@@ -1,4 +1,5 @@
 import { type Dispatch, type FC } from 'react'
+import { useTranslation } from 'react-i18next'
 
 interface RegisterFormProps {
   setUsername: Dispatch<React.SetStateAction<string>>
@@ -21,13 +22,17 @@ const RegisterForm: FC<RegisterFormProps> = ({
   setConfirmPassword,
   error,
 }) => {
+
+  const { t } = useTranslation()
+
+
   return (
-    <form className="space-y-1">
+    <form className="space-y-2 md:mt-4">
       {error.allFieldsMissing != '' && (
-        <div className="text-sm text-red-500">{error.allFieldsMissing}</div>
+        <div className="text-sm text-red-500">{t(error.allFieldsMissing)}</div>
       )}
       <div>
-        <label htmlFor="name">Username</label>
+        <label htmlFor="name">{t('register.username')}</label>
         <input
           type="text"
           id="name"
@@ -35,11 +40,11 @@ const RegisterForm: FC<RegisterFormProps> = ({
           onChange={(e) => setUsername(e.target.value)}
         />
         {error.username != '' && (
-          <div className="text-sm text-red-500">{error.username}</div>
+          <div className="text-sm text-red-500">{t(error.username)}</div>
         )}
       </div>
       <div>
-        <label htmlFor="email">E-mail</label>
+        <label htmlFor="email">{t('register.email')}</label>
         <input
           type="email"
           id="email"
@@ -47,11 +52,11 @@ const RegisterForm: FC<RegisterFormProps> = ({
           onChange={(e) => setEmail(e.target.value)}
         />
         {error.email != '' && (
-          <div className="text-sm text-red-500">{error.email}</div>
+          <div className="text-sm text-red-500">{t(error.email)}</div>
         )}
       </div>
       <div>
-        <label htmlFor="password">Password</label>
+        <label htmlFor="password">{t('register.password')}</label>
         <input
           type="password"
           id="password"
@@ -59,11 +64,11 @@ const RegisterForm: FC<RegisterFormProps> = ({
           onChange={(e) => setPassword(e.target.value)}
         />
         {error.password != '' && (
-          <div className="text-sm text-red-500">{error.password}</div>
+          <div className="text-sm text-red-500">{t(error.password)}</div>
         )}
       </div>
       <div>
-        <label htmlFor="confirmPassword">Re-enter password</label>
+        <label htmlFor="confirmPassword">{t('register.confirmPassword')}</label>
         <input
           type="password"
           id="confirmPassword"
@@ -71,7 +76,7 @@ const RegisterForm: FC<RegisterFormProps> = ({
           onChange={(e) => setConfirmPassword(e.target.value)}
         />
         {error.confirmPassword != '' && (
-          <div className="text-sm text-red-500">{error.confirmPassword}</div>
+          <div className="text-sm text-red-500">{t(error.confirmPassword)}</div>
         )}
       </div>
     </form>

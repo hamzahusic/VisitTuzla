@@ -16,6 +16,7 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { Upload, X, MapPin, Clock, DollarSign, ImageIcon } from 'lucide-react'
 import type { Establishment } from '@/types/types'
+import { useTranslation } from 'react-i18next'
 
 interface FormData {
   name: string
@@ -55,6 +56,8 @@ export function EstablishmentForm({
   const [imagePreview, setImagePreview] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
+
+  const { t } = useTranslation()
 
   useEffect(() => {
     if (mode === 'update' && establishmentId) {
@@ -116,7 +119,7 @@ export function EstablishmentForm({
     try {
       const body = new FormData()
       Object.entries(formData).forEach(([key, value]) => {
-        if (key !== 'image') body.append(key, value as string)
+        if (key !== 'image') body.append(key, String(value).trim())
       })
       if (formData.image) body.append('image', formData.image)
 
@@ -207,13 +210,13 @@ export function EstablishmentForm({
         <CardTitle className="flex items-center gap-2">
           <MapPin className="h-5 w-5" />
           {mode === 'create'
-            ? 'Create New Establishment'
-            : 'Update Establishment'}
+            ? t('admin.create_title')
+            : t('admin.update_title')}
         </CardTitle>
         <CardDescription>
           {mode === 'create'
-            ? 'Add a new establishment with all required details and optional image.'
-            : 'Update the establishment details and image.'}
+            ? t('admin.create_description')
+            : t('admin.update_description')}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -221,24 +224,24 @@ export function EstablishmentForm({
           {/* Basic Information */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="name">Name *</Label>
+              <Label htmlFor="name">{t('admin.name')} *</Label>
               <Input
                 id="name"
                 type="text"
                 value={formData.name}
                 onChange={(e) => handleInputChange('name', e.target.value)}
-                placeholder="Enter establishment name"
+                placeholder={t('admin.placeholder_name')}
                 required
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="type">Type *</Label>
+              <Label htmlFor="type">{t('admin.type')} *</Label>
               <Input
                 id="type"
                 type="text"
                 value={formData.type}
                 onChange={(e) => handleInputChange('type', e.target.value)}
-                placeholder="e.g., Restaurant, Cafe, Bar"
+                placeholder={t('admin.placeholder_type')}
                 required
               />
             </div>
@@ -246,13 +249,13 @@ export function EstablishmentForm({
 
           {/* Address */}
           <div className="space-y-2">
-            <Label htmlFor="address">Address *</Label>
+            <Label htmlFor="address">{t('admin.address')} *</Label>
             <Input
               id="address"
               type="text"
               value={formData.address}
               onChange={(e) => handleInputChange('address', e.target.value)}
-              placeholder="Enter full address"
+              placeholder={t('admin.placeholder_address')}
               required
             />
           </div>
@@ -261,7 +264,7 @@ export function EstablishmentForm({
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="open_time" className="flex items-center gap-2">
-                <Clock className="h-4 w-4" /> Opening Time *
+                <Clock className="h-4 w-4" /> {t('admin.opening_time')} *
               </Label>
               <Input
                 id="open_time"
@@ -273,7 +276,7 @@ export function EstablishmentForm({
             </div>
             <div className="space-y-2">
               <Label htmlFor="close_time" className="flex items-center gap-2">
-                <Clock className="h-4 w-4" /> Closing Time *
+                <Clock className="h-4 w-4" /> {t('admin.closing_time')} *
               </Label>
               <Input
                 id="close_time"
@@ -290,7 +293,7 @@ export function EstablishmentForm({
           {/* Average Price */}
           <div className="space-y-2">
             <Label htmlFor="average_price" className="flex items-center gap-2">
-              <DollarSign className="h-4 w-4" /> Average Price *
+              <DollarSign className="h-4 w-4" /> {t('admin.average_price')} *
             </Label>
             <Input
               id="average_price"
@@ -308,12 +311,12 @@ export function EstablishmentForm({
 
           {/* Description */}
           <div className="space-y-2">
-            <Label htmlFor="description">Description *</Label>
+            <Label htmlFor="description">{t('admin.description')} *</Label>
             <Textarea
               id="description"
               value={formData.description}
               onChange={(e) => handleInputChange('description', e.target.value)}
-              placeholder="Describe the establishment..."
+              placeholder={t('admin.placeholder_description')}
               rows={4}
               required
             />
@@ -322,26 +325,26 @@ export function EstablishmentForm({
           {/* Coordinates */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="latitude">Latitude *</Label>
+              <Label htmlFor="latitude">{t('admin.latitude')} *</Label>
               <Input
                 id="latitude"
                 type="number"
                 step="any"
                 value={formData.latitude}
                 onChange={(e) => handleInputChange('latitude', e.target.value)}
-                placeholder="e.g., 40.7128"
+                placeholder={t('admin.placeholder_latitude')}
                 required
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="longitude">Longitude *</Label>
+              <Label htmlFor="longitude">{t('admin.longitude')} *</Label>
               <Input
                 id="longitude"
                 type="number"
                 step="any"
                 value={formData.longitude}
                 onChange={(e) => handleInputChange('longitude', e.target.value)}
-                placeholder="e.g., -74.0060"
+                placeholder={t('admin.placeholder_longitude')}
                 required
               />
             </div>
@@ -350,7 +353,7 @@ export function EstablishmentForm({
           {/* Image Upload */}
           <div className="space-y-4">
             <Label className="flex items-center gap-2">
-              <ImageIcon className="h-4 w-4" /> Establishment Image
+              <ImageIcon className="h-4 w-4" /> {t('admin.image')} *
             </Label>
 
             {!imagePreview ? (
@@ -362,11 +365,13 @@ export function EstablishmentForm({
                   <div className="flex flex-col items-center justify-center pb-6 pt-5">
                     <Upload className="mb-2 h-8 w-8 text-muted-foreground" />
                     <p className="mb-2 text-sm text-muted-foreground">
-                      <span className="font-semibold">Click to upload</span> or
-                      drag and drop
+                      <span className="font-semibold">
+                        {t('admin.click_to_upload')}
+                      </span>{' '}
+                      {t('admin.or_drag')}
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      PNG, JPG or JPEG (MAX. 10MB)
+                      {t('admin.file_types')}
                     </p>
                   </div>
                   <input
@@ -406,7 +411,7 @@ export function EstablishmentForm({
                 className="flex-1 bg-transparent"
                 onClick={handleReset}
               >
-                Reset Form
+                {t('admin.reset_form')}
               </Button>
             ) : (
               <Button
@@ -415,7 +420,7 @@ export function EstablishmentForm({
                 variant="outline"
                 className="flex-1 bg-transparent"
               >
-                <Link href="/dashboard">Cancel</Link>
+                <Link href="/dashboard">{t('admin.cancel')}</Link>
               </Button>
             )}
             <Button
@@ -439,11 +444,11 @@ export function EstablishmentForm({
             >
               {isSubmitting
                 ? mode === 'create'
-                  ? 'Creating Establishment...'
-                  : 'Updating Establishment...'
+                  ? t('admin.creating_establishment')
+                  : t('admin.updating_establishment')
                 : mode === 'create'
-                  ? 'Create Establishment'
-                  : 'Update Establishment'}
+                  ? t('admin.create_establishment')
+                  : t('admin.update_establishment')}
             </Button>
           </div>
         </form>

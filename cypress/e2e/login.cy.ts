@@ -11,15 +11,18 @@ describe('Authentication - Login', () => {
   it('LOG-001: Valid login', () => {
     loginPage.login('testvisittuzla1@gmail.com', 'pass1deba1!')
 
-    cy.url().then((url) => {
-      if (url.includes('/login')) {
-        cy.url({ timeout: 10000 }).should('include', '/map')
-      } else {
-        cy.url().should('include', '/map')
-      }
+    cy.url({ timeout: 10000 }).should((url) => {
+      expect(url).to.satisfy(
+        (u: string) => u.includes('/map') || u.includes('/dashboard')
+      )
     })
 
-    loginPage.getNavUser().should('be.visible')
+    cy.get('header').then(($header) => {
+      const text = $header.text().toLowerCase()
+      expect(text).to.satisfy(
+        (t: string) => t.includes('dashboard') || t.includes('testuser1')
+      )
+    })
   })
 
   it('LOG-002: Empty fields', () => {

@@ -1,6 +1,6 @@
 'use client'
 
-import { Home, Inbox } from 'lucide-react'
+import { Home, Inbox, Star, User } from 'lucide-react'
 import { useSession } from 'next-auth/react'
 
 import {
@@ -18,22 +18,35 @@ import {
 import { NavUser } from './NavUser'
 import Image from 'next/image'
 import Link from 'next/link'
+import { useTranslation } from 'react-i18next'
+//import { title } from 'process'
 
 export function AppSidebar() {
+  const { t } = useTranslation()
   const { data: session } = useSession()
 
-  if (!session?.user) return null 
+  if (!session?.user) return null
 
   const items = [
     {
-      title: 'Establishments',
+      title: t('establishments'),
       url: '/dashboard',
       icon: Home,
     },
     {
-      title: 'Add Establishment',
+      title: t('add_establishment'),
       url: '/dashboard/add',
       icon: Inbox,
+    },
+    {
+      title: t('users'),
+      url: '/dashboard/users',
+      icon: User,
+    },
+    {
+      title: t('Review'),
+      url: '/dashboard/rating',
+      icon: Star,
     },
   ]
 
@@ -43,7 +56,7 @@ export function AppSidebar() {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
-              <Link href="/dashboard">
+              <Link href="/map">
                 <div className="flex aspect-square size-8 items-center justify-center rounded-lg text-sidebar-primary-foreground">
                   <Image
                     src="/goaTZ.png"
@@ -63,7 +76,7 @@ export function AppSidebar() {
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Platform options</SidebarGroupLabel>
+          <SidebarGroupLabel>{t('platform_options')}</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {items.map((item) => (

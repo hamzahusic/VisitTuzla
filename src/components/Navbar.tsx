@@ -12,6 +12,8 @@ import { ThemeToggle } from './ThemeToggle'
 import Link from 'next/link'
 import { useEstablishmentContext } from './EstablishmentsContext'
 import { type Establishment } from '@/types/types'
+import { Languages } from './LanguageOptions'
+import { useTranslation } from 'react-i18next'
 
 const Navbar = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
@@ -24,9 +26,35 @@ const Navbar = () => {
   const { filteredEstablishments, setEstablishmentsOverview } =
     useEstablishmentContext()
 
+  const { t } = useTranslation()
+
   const toggleDropdown = () => {
     setIsDropdownOpen(!isDropdownOpen)
   }
+
+  // Function to get translated type
+  const getTranslatedType = useCallback(
+    (type: string) => {
+      const typeKey = type.toLowerCase()
+
+      // Map establishment types to translation keys
+      const typeTranslationMap: Record<string, string> = {
+        caffe: 'cafe',
+        cafe: 'cafe',
+        bakery: 'bakery',
+        restaurant: 'restaurant',
+        souvenirs: 'souvenirs',
+        hotel: 'hotel',
+        mall: 'mall',
+        hospital: 'hospital',
+        airport: 'airport.airport',
+      }
+
+      const translationKey = typeTranslationMap[typeKey]
+      return translationKey ? t(translationKey) : type
+    },
+    [t]
+  )
 
   // Close search dropdown when clicking outside
   useEffect(() => {
@@ -48,12 +76,16 @@ const Navbar = () => {
     if (!searchQuery) return []
 
     const query = searchQuery.toLowerCase()
-    return filteredEstablishments.filter(
-      (establishment) =>
+    return filteredEstablishments.filter((establishment) => {
+      const translatedType = getTranslatedType(establishment.type).toLowerCase()
+
+      return (
         establishment.name.toLowerCase().includes(query) ||
-        establishment.type.toLowerCase().includes(query)
-    )
-  }, [searchQuery, filteredEstablishments])
+        establishment.type.toLowerCase().includes(query) ||
+        translatedType.includes(query)
+      )
+    })
+  }, [searchQuery, filteredEstablishments, t])
 
   const handleSearch = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value
@@ -83,8 +115,8 @@ const Navbar = () => {
   )
 
   return (
-    <nav className="navbar-container z-[300] mx-auto flex max-w-[1440px] items-center gap-[10px] px-2 pb-[18px] pt-[13px] lg:gap-[19px] lg:px-5 lg:pb-[25px] lg:pt-[15px]">
-      <div className="flex flex-1 items-center gap-2">
+    <nav className="navbar-container z-[300] mx-auto flex max-w-[1440px] items-center gap-[5px] px-2 pb-[18px] pt-[13px] lg:gap-[19px] lg:px-5 lg:pb-[25px] lg:pt-[15px]">
+      <div className="flex flex-auto items-center gap-2 sm:flex-1">
         <Link href="/" className="shrink-0">
           <Image
             src={logo}
@@ -108,7 +140,7 @@ const Navbar = () => {
               type="search"
               name="search-bar"
               id="searchBarInput"
-              placeholder="Search best coffee..."
+              placeholder={t('searchPlaceholder')}
               className="w-full bg-transparent text-lg placeholder-black/50 outline-none dark:placeholder-white/50 md:flex-1"
               value={searchQuery}
               onChange={handleSearch}
@@ -146,7 +178,7 @@ const Navbar = () => {
                       {establishment.name}
                     </h3>
                     <p className="text-sm text-black/60 dark:text-white/60">
-                      {establishment.type}
+                      {getTranslatedType(establishment.type)}
                     </p>
                     <p className="truncate text-xs text-black/50 dark:text-white/50">
                       {establishment.address}
@@ -169,15 +201,17 @@ const Navbar = () => {
           {isSearchOpen && searchQuery && searchResults.length === 0 && (
             <div className="hide-no-focus absolute left-0 right-0 top-full z-[55] mt-2 rounded-[16px] border border-black/20 bg-white px-4 py-6 text-center shadow-lg dark:border-white/30 dark:bg-[#1e293b]">
               <p className="text-black/60 dark:text-white/60">
-                No establishments found for &quot;{searchQuery}&quot;.
+                {t('noResults', { query: searchQuery })}
               </p>
             </div>
           )}
         </div>
       </div>
-      <div className="z-[50]">
+      <div className="z-[50] flex items-center gap-0">
         <ThemeToggle />
+        <Languages />
       </div>
+
       {!session?.user ? (
         <LoginAndRegisterLinks />
       ) : (
@@ -192,9 +226,9 @@ const Navbar = () => {
           signOut={signOut}
         />
       )}
-      <Link href="/get-around" className="hide-on-focus">
+      <Link href="/get-around" className="hide-on-focus px-3">
         <button className="hidden w-full rounded-[20px] border border-black bg-black p-4 py-[14px] text-[16px] text-white dark:border-white/50 dark:bg-white/20 md:block">
-          Get around
+          {t('getAround')}
         </button>
       </Link>
     </nav>

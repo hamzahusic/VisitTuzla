@@ -1,17 +1,13 @@
 'use client'
 import '@/styles/globals.css'
 import React, { useEffect, useState } from 'react'
-
-import RegisterImage from '@/components/imageRegister'
-import Logo from '@/components/logoRegister'
-import TextComponent from '@/components/textOneRegister'
-import Divider from '@/components/dividerLine'
-import RegisterForm from '@/components/formRegister'
-import RegisterButton from '@/components/registerButton'
-import RegisterLink from '@/components/textLinkLogin'
+import Image from 'next/image'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useSession } from 'next-auth/react'
-import Link from 'next/link'
+import { useTranslation } from 'react-i18next'
+import ImageReg from '@/assets/register_image.png'
+import LogoImage from '@/assets/icons/logo.png'
 
 const Register = () => {
   const [username, setUsername] = useState<string>('')
@@ -34,6 +30,7 @@ const Register = () => {
 
   const router = useRouter()
   const { data: session, status } = useSession()
+  const { t } = useTranslation()
 
   useEffect(() => {
     if (session) {
@@ -42,18 +39,25 @@ const Register = () => {
   }, [session, status, router])
 
   if (status === 'loading') {
-    return <div>Loading...</div>
+    return (
+      <div className="flex h-screen items-center justify-center">
+        <div className="loader"></div>
+      </div>
+    )
   }
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault()
-    setError({
+
+    // Clear all errors first
+    const emptyErrors = {
       username: '',
       email: '',
       password: '',
       confirmPassword: '',
       allFieldsMissing: '',
-    })
+    }
+    setError(emptyErrors)
 
     if (
       !username.trim() ||
@@ -61,13 +65,16 @@ const Register = () => {
       !password.trim() ||
       !confirmPassword.trim()
     ) {
-      setError({ ...error, allFieldsMissing: 'All fields are required' })
+      setError({
+        ...emptyErrors,
+        allFieldsMissing: 'Please fill in all fields.',
+      })
       return
     }
 
     if (username.trim().length < 3) {
       setError({
-        ...error,
+        ...emptyErrors,
         username: '*Username must be at least 3 characters',
       })
       return
@@ -76,13 +83,13 @@ const Register = () => {
     if (
       !/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email.trim())
     ) {
-      setError({ ...error, email: '*Invalid email format' })
+      setError({ ...emptyErrors, email: '*Invalid email format' })
       return
     }
 
     if (password.trim().length < 8) {
       setError({
-        ...error,
+        ...emptyErrors,
         password: '*Password must be at least 8 characters long',
       })
       return
@@ -92,7 +99,7 @@ const Register = () => {
       password.trim().length >= 8 &&
       password.trim() !== confirmPassword.trim()
     ) {
-      setError({ ...error, confirmPassword: '*Passwords do not match' })
+      setError({ ...emptyErrors, confirmPassword: '*Passwords do not match' })
       return
     }
 
@@ -110,7 +117,10 @@ const Register = () => {
 
     if (!response.ok) {
       setError({
-        ...error,
+        username: '',
+        email: '',
+        password: '',
+        confirmPassword: '',
         allFieldsMissing:
           'Registration failed. Please try again. (Check if email already exists)',
       })
@@ -118,78 +128,190 @@ const Register = () => {
     }
 
     const data: unknown = await response.json()
-
     console.log(data)
     router.push('/login')
   }
 
-  return !session ? (
-    <div className="overflow-y: auto flex h-screen flex-col">
-      <div className="overflow-y: auto md:flex md:h-full md:flex-row">
-        <div
-          className={`absolute z-10 hidden space-y-0 md:mb-0 md:ml-24 ${error.email !== '' || error.password !== '' || error.confirmPassword !== '' ? 'md:mt-[270px]' : 'md:mt-52'} md:block md:w-1/3 lg:mb-0 lg:ml-52 lg:w-1/4`}
-        >
-          <RegisterButton onClick={(e) => handleRegister(e)} />
-        </div>
-        <div className="overflow-y: auto flex w-full justify-end md:h-1/2 md:w-full">
-          <RegisterImage />
-        </div>
-        <div className="bottom-50 absolute left-0 top-0 z-50 space-y-0">
-          <Link href="/">
-            <Logo />
-          </Link>
-        </div>
-        <div className="absolute bottom-0 left-0 top-0 hidden md:mt-0 md:block md:w-1/2">
-          <TextComponent />
-        </div>
-        {/*small*/}
-        <div className="relative block md:hidden md:w-1/2">
-          <TextComponent />
-        </div>
-        <div className="absolute hidden md:ml-5 md:mt-60 md:block md:w-1/3 lg:w-1/4">
-          <Divider />
-        </div>
-        {/*small*/}
-        <div className="md:mt-50 relative block px-5 md:hidden md:w-1/3">
-          <Divider />
-        </div>
-        <div className="absolute z-10 hidden md:mb-0 md:ml-24 md:mt-[270px] md:block md:w-1/3 lg:mb-0 lg:ml-52 lg:w-1/4">
-          <RegisterForm
-            setUsername={setUsername}
-            setEmail={setEmail}
-            setPassword={setPassword}
-            setConfirmPassword={setConfirmPassword}
-            error={error}
-          />
-        </div>
-        {/*small*/}
-        <div className="md:mt-50 relative block w-full px-5 md:hidden">
-          <RegisterForm
-            setUsername={setUsername}
-            setEmail={setEmail}
-            setPassword={setPassword}
-            setConfirmPassword={setConfirmPassword}
-            error={error}
-          />
+  if (session) {
+    return (
+      <div className="flex h-screen items-center justify-center">
+        <p className="text-lg">You are already logged in</p>
+      </div>
+    )
+  }
+
+  return (
+    <div className="flex min-h-screen">
+      {/* Left Column - Form */}
+      <div className="flex w-full flex-col lg:w-1/2">
+        {/* Mobile Image */}
+        <div className="p-5 lg:hidden">
+          <div className="relative h-48 w-full overflow-hidden rounded-lg">
+            <Image
+              src={ImageReg}
+              alt="Register"
+              fill
+              className="object-cover"
+              priority
+            />
+          </div>
         </div>
 
-        {/*small*/}
-        <div className="relative mr-5 mt-4 block w-full px-5 md:hidden">
-          <RegisterButton onClick={(e) => handleRegister(e)} />
-        </div>
-        <div
-          className={`absolute hidden md:ml-24 ${error.email !== '' || error.password !== '' || error.confirmPassword !== '' ? 'md:mt-[420px]' : 'md:mt-[390px]'} md:block md:w-1/3 lg:ml-52 lg:w-1/4`}
-        >
-          <RegisterLink />
-        </div>
-        {/*small*/}
-        <div className="relative mt-2 block w-full px-5 md:hidden">
-          <RegisterLink />
+        {/* Form Container */}
+        <div className="flex flex-1 flex-col justify-center px-6 pb-12 pt-5 sm:px-12 lg:px-16 xl:px-24">
+          <div className="mx-auto w-full max-w-md lg:mx-0">
+            {/* Logo */}
+            <div className="mb-4">
+              <Link href="/">
+                <Image src={LogoImage} alt="Logo" width={50} height={50} />
+              </Link>
+            </div>
+
+            {/* Header */}
+            <div className="mb-6">
+              <h2 className="mb-2 text-2xl font-bold">
+                {t('register.getStarted')}
+              </h2>
+              <p className="text-sm text-gray-600 dark:text-white/50">
+                {t('register.subtitle')}
+              </p>
+            </div>
+
+            {/* Divider */}
+            <div className="mb-6 h-px w-full bg-gray-300 dark:bg-white/20"></div>
+
+            {/* Form */}
+            <form onSubmit={handleRegister} className="space-y-4">
+              {error.allFieldsMissing && (
+                <div className="mb-2 rounded border border-red-600 p-2 text-sm text-red-500">
+                  {t(error.allFieldsMissing)}
+                </div>
+              )}
+
+              {/* Username */}
+              <div>
+                <label
+                  htmlFor="username"
+                  className="mb-1 block text-sm font-medium"
+                >
+                  {t('register.username')}
+                </label>
+                <input
+                  type="text"
+                  id="username"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  className="w-full rounded-2xl border border-gray-300 bg-white p-2 text-sm text-black placeholder:text-gray-400 focus:border-black focus:outline-none dark:border-gray-600 dark:bg-white/10 dark:text-white dark:placeholder:text-gray-300 dark:focus:border-white"
+                />
+                {error.username && (
+                  <div className="pt-2 text-sm text-red-500">
+                    {t(error.username)}
+                  </div>
+                )}
+              </div>
+
+              {/* Email */}
+              <div>
+                <label
+                  htmlFor="email"
+                  className="mb-1 block text-sm font-medium"
+                >
+                  {t('register.email')}
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full rounded-2xl border border-gray-300 bg-white p-2 text-sm text-black placeholder:text-gray-400 focus:border-black focus:outline-none dark:border-gray-600 dark:bg-white/10 dark:text-white dark:placeholder:text-gray-300 dark:focus:border-white"
+                />
+                {error.email && (
+                  <div className="pt-2 text-sm text-red-500">
+                    {t(error.email)}
+                  </div>
+                )}
+              </div>
+
+              {/* Password */}
+              <div>
+                <label
+                  htmlFor="password"
+                  className="mb-1 block text-sm font-medium"
+                >
+                  {t('register.password')}
+                </label>
+                <input
+                  type="password"
+                  id="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="w-full rounded-2xl border border-gray-300 bg-white p-2 text-sm text-black placeholder:text-gray-400 focus:border-black focus:outline-none dark:border-gray-600 dark:bg-white/10 dark:text-white dark:placeholder:text-gray-300 dark:focus:border-white"
+                />
+                {error.password && (
+                  <div className="pt-2 text-sm text-red-500">
+                    {t(error.password)}
+                  </div>
+                )}
+              </div>
+
+              {/* Confirm Password */}
+              <div>
+                <label
+                  htmlFor="confirmPassword"
+                  className="mb-1 block text-sm font-medium"
+                >
+                  {t('register.confirmPassword')}
+                </label>
+                <input
+                  type="password"
+                  id="confirmPassword"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  className="w-full rounded-2xl border border-gray-300 bg-white p-2 text-sm text-black placeholder:text-gray-400 focus:border-black focus:outline-none dark:border-gray-600 dark:bg-white/10 dark:text-white dark:placeholder:text-gray-300 dark:focus:border-white"
+                />
+                {error.confirmPassword && (
+                  <div className="pt-2 text-sm text-red-500">
+                    {t(error.confirmPassword)}
+                  </div>
+                )}
+              </div>
+
+              {/* Submit Button */}
+              <button
+                type="submit"
+                className="w-full rounded-2xl bg-black px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200"
+              >
+                {t('register.button')}
+              </button>
+            </form>
+
+            {/* Login Link */}
+            <div className="mt-6 text-center text-sm">
+              <span className="text-gray-600 dark:text-white/50">
+                {t('register.alreadyHaveAccount')}{' '}
+              </span>
+              <Link
+                href="/login"
+                className="font-bold text-black hover:text-blue-500 dark:text-white dark:hover:text-blue-400"
+              >
+                {t('register.login')}
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
+
+      {/* Right Column - Image (Desktop only) */}
+      <div className="relative hidden w-1/2 lg:block">
+        <Image
+          src={ImageReg}
+          alt="Register"
+          fill
+          className="object-cover"
+          priority
+        />
+      </div>
     </div>
-  ) : (
-    <div>You are already logged in</div>
   )
 }
 
