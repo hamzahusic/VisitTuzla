@@ -10,7 +10,6 @@ import { isOpen } from '@/utils/calculateIsOpen'
 import { useTranslation } from 'react-i18next'
 import { useTranslatedDescription } from '@/hooks/useTranslatedDescription'
 
-
 const LocationMobile = ({
   locationData,
   isLocationView,
@@ -20,11 +19,13 @@ const LocationMobile = ({
   isLocationView: boolean
   setLocationView: Dispatch<SetStateAction<boolean>>
 }) => {
-  const { setCurrentEstablishment, setEstablishmentsOverview, triggerRateUsCheck } =
-    useEstablishmentContext()
+  const {
+    setCurrentEstablishment,
+    setEstablishmentsOverview,
+    triggerRateUsCheck,
+  } = useEstablishmentContext()
 
   const translatedDescription = useTranslatedDescription(locationData)
-
 
   const toggleLocationView = () => {
     if (isLocationView) {
@@ -47,12 +48,10 @@ const LocationMobile = ({
 
   const { t } = useTranslation()
   if (!locationData) return null
-  
-
 
   return (
     <div
-      className={`w-full bg-white transition-all duration-300 ease-in-out ${isLocationView ? 'h-auto' : 'h-[100px]'} overflow-hidden dark:bg-slate-800`}
+      className={`w-full bg-white transition-all duration-300 ease-in-out ${isLocationView ? 'h-auto max-[375px]:h-[100dvh] max-[375px]:overflow-y-scroll' : 'h-[100px]'} overflow-hidden dark:bg-slate-800`}
     >
       {isLocationView && (
         <div className="w-full bg-[#118FF0] py-2 text-center text-white">
@@ -60,7 +59,10 @@ const LocationMobile = ({
         </div>
       )}
       <div className="p-5">
-        <button className="flex items-center gap-2" onClick={toggleLocationView}>
+        <button
+          className="flex items-center gap-2"
+          onClick={toggleLocationView}
+        >
           <Image
             src={arrowIcon}
             width={20}
@@ -86,9 +88,13 @@ const LocationMobile = ({
                     : 'text-[#F01115]'
                 }
               >
-                {isOpen(locationData.close_time) ? t('location.openNow'): t('location.closedNow')}
+                {isOpen(locationData.close_time)
+                  ? t('location.openNow')
+                  : t('location.closedNow')}
               </span>
-              { ' ' + t('location.until') + ' ' +
+              {' ' +
+                t('location.until') +
+                ' ' +
                 (isOpen(locationData.close_time)
                   ? String(locationData.close_time).slice(0, 5) + 'PM'
                   : String(locationData.open_time).slice(0, 5) + 'AM')}
@@ -105,9 +111,10 @@ const LocationMobile = ({
               </span>
             </p>
           </div>
-          <p className="rounded-[20px] bg-[#D9D9D9]/30 p-5">
-            <span className="font-bold">{t('location.avg')}</span> {locationData.average_price}
-            KM
+          <p className="rounded-[20px] bg-[#D9D9D9]/30 px-[10px] py-[20px] min-[375px]:p-5">
+            {locationData.average_price
+              ? `${t('location.avg')} ${locationData.average_price}KM`
+              : 'No price'}
           </p>
         </div>
         {isLocationView && (
@@ -128,13 +135,13 @@ const LocationMobile = ({
               className="mt-5 w-full rounded-[10px] border border-[#118FF0] py-3 text-lg font-bold text-[#118FF0]"
               onClick={() => setEstablishmentsOverview(locationData)}
             >
-                {t('location.details')}
+              {t('location.details')}
             </button>
             <button
               className="mt-2 w-full rounded-[10px] bg-[#118FF0] py-3 text-lg font-bold text-white"
               onClick={() => handleCalculateDirections(locationData)}
             >
-                {t('location.directions')}
+              {t('location.directions')}
             </button>
           </>
         )}

@@ -133,7 +133,7 @@ const Navbar = () => {
               width={22}
               height={22}
               alt="Search icon"
-              className="block dark:invert"
+              className="block min-w-[22px] dark:invert"
             />
             <input
               ref={inputRef}

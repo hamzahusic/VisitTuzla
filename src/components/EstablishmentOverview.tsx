@@ -46,16 +46,15 @@ const EstablishmentOverview = () => {
   const { t } = useTranslation()
   const translatedDescription = useTranslatedDescription(establishmentOverview)
 
-
   return (
-    <div className="scrollbar-hide max-h-[600px] overflow-scroll pt-[20px]">
+    <div className="scrollbar-hide max-h-[600px] overflow-scroll px-4 pb-4 pt-[20px] max-[767px]:max-h-[82vh] max-[375px]:max-w-[300px] max-[375px]:pl-1 max-[375px]:pr-1">
       {establishmentOverview && establishmentOverview.type === 'airport' ? (
         <div className="mb-4 flex w-full items-center justify-center">
           <Link
             href="/airport"
             className="flex flex-1 items-center justify-start gap-1 rounded-[10px] border border-[#118FF0] bg-[#E0F3FF] p-4 px-[10px] py-[5px] text-[#118FF0] hover:underline"
           >
-             {t('location.airportMessage')}
+            {t('location.airportMessage')}
             <ArrowRight size={20} />
           </Link>
         </div>
@@ -113,7 +112,9 @@ const EstablishmentOverview = () => {
           )}
           <div className="mt-3 w-full max-w-[330px] md:mt-0">
             <div>
-              <p className="mb-[14px] font-semibold">{t('location.descriptionTitle')}</p>
+              <p className="mb-[14px] font-semibold">
+                {t('location.descriptionTitle')}
+              </p>
               <p>
                 {translatedDescription
                   ? translatedDescription
@@ -144,7 +145,7 @@ const EstablishmentOverview = () => {
           onClick={handleGetDirection}
           disabled={location ? false : true}
         >
-             {t('location.getDirections')}
+          {t('location.getDirections')}
           <Image
             src={NavigationIcon}
             width={18}
@@ -158,10 +159,3 @@ const EstablishmentOverview = () => {
 }
 
 export default EstablishmentOverview
-
-
-
-
-
-
-

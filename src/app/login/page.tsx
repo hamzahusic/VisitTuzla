@@ -75,7 +75,11 @@ const Login = () => {
   }
 
   if (status === 'loading') {
-    return <div>Loading...</div>
+    return (
+      <div className="flex h-screen w-full items-center justify-center">
+        <div className="loader"></div>
+      </div>
+    )
   }
 
   return !session ? (
@@ -160,7 +164,9 @@ const Login = () => {
       </ModalContainer>
     </div>
   ) : (
-    <div>{t('login.alreadyLogged')}</div>
+    <div className="flex h-screen w-full items-center justify-center">
+      <div className="loader"></div>
+    </div>
   )
 }
 
