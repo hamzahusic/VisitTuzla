@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import logo from '../../assets/icons/logo.png'
 import {
   Plane,
   Search,
@@ -267,17 +268,17 @@ export default function AirportPage() {
     <div className="min-h-screen bg-white dark:bg-[#213343] dark:text-white">
       {/* Navbar with map icon and button */}
       <nav className="relative z-30 border-b border-gray-200 bg-white/80 backdrop-blur-md dark:border-gray-600 dark:bg-[#213343]/80">
-        <div className="container mx-auto flex items-center justify-between px-1 py-3">
+        <div className="container mx-auto flex items-center justify-between px-2 py-3 sm:px-4">
           <Link
             href="/map"
             className="flex items-center gap-2 rounded-lg p-2 transition-colors hover:bg-gray-100 dark:hover:bg-[#384856]"
           >
             <Image
-              src="/goaTZ.png"
+              src={logo}
               alt="GOATZ Logo"
-              width={30}
-              height={30}
-              className="h-8 min-w-8"
+              width={38}
+              height={38}
+              className="min-w-[38px]"
             />
           </Link>
 
