@@ -28,7 +28,7 @@ const LocationPermission = () => {
   return (
     <>
       <ModalContainer closeModal={handleCloseModal} modalState={modal}>
-        <div className="mb-2 flex w-full max-w-[671px] flex-col items-center justify-center gap-5 dark:bg-slate-700">
+        <div className="mb-2 flex w-full max-w-[671px] flex-col items-center justify-center gap-5 dark:bg-transparent">
           {!attemptedPermission ? (
             <>
               <Image
