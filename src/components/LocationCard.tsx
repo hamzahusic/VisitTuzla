@@ -23,7 +23,6 @@ const LocationCard = ({
   rating,
   price,
 }: LocationCardProps) => {
-
   const { t } = useTranslation()
 
   return (
@@ -47,20 +46,20 @@ const LocationCard = ({
           </p>
           <div className="flex items-center gap-2">
             <button className="flex items-center gap-1 font-semibold">
-                {t('location.openComments')}
+              {t('location.openComments')}
               <Image
                 src={arrowIcon}
                 width={15}
                 height={15}
                 alt="Open comments icon"
-                className="-rotate-90 block dark:hidden"
+                className="block -rotate-90 dark:hidden"
               />
               <Image
                 src={arrowIconWhite}
                 width={15}
                 height={15}
                 alt="Open comments icon white"
-                className="-rotate-90 hidden dark:block"
+                className="hidden -rotate-90 dark:block"
               />
             </button>
             <p className="flex items-center">
@@ -75,7 +74,7 @@ const LocationCard = ({
           </div>
         </div>
         <p className="rounded-[20px] bg-[#D9D9D9]/30 p-5">
-          <span className="font-bold">{t('location.avg')}</span> {price}KM
+          {price ? `${t('location.avg')} ${price}KM` : 'No price'}
         </p>
       </div>
     </div>

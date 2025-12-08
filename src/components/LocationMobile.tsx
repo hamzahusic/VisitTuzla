@@ -111,10 +111,10 @@ const LocationMobile = ({
               </span>
             </p>
           </div>
-          <p className="rounded-[20px] bg-[#D9D9D9]/30 p-5">
-            <span className="font-bold">{t('location.avg')}</span>{' '}
-            {locationData.average_price}
-            KM
+          <p className="rounded-[20px] bg-[#D9D9D9]/30 px-[10px] py-[20px] min-[375px]:p-5">
+            {locationData.average_price
+              ? `${t('location.avg')} ${locationData.average_price}KM`
+              : 'No price'}
           </p>
         </div>
         {isLocationView && (
