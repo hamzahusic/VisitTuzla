@@ -95,7 +95,7 @@ const MapFilterMobile = () => {
         </button>
         <button
           className={`rounded-[10px] p-2 ${selectedType === 'hospital' ? 'bg-black text-white' : 'bg-[#f2f2f2] text-black dark:bg-[#384856] dark:text-white'}`}
-          onClick={() => handleTypeSelect('airport')}
+          onClick={() => handleTypeSelect('hospital')}
         >
           {t('hospital')}
         </button>
